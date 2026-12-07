@@ -36,7 +36,10 @@ tema → datos verificados → guion → escenas → voz → MP4 + descripción.
   - `hacer_video.py` — valida (escenas, países, marcas y **cada cifra en pantalla contra datos.json**), genera la
     voz, renderiza y escribe `descripcion.txt` (fuentes + atribución de la voz).
   - `voz.py` — Chatterbox + Whisper por tomas; rearma pausas según la puntuación y borra ruidos entre frases
-    (verificando con Whisper que ningún recorte se coma una palabra). ~4–5 s de CPU por segundo de audio.
+    (verificando con Whisper que ningún recorte se coma una palabra). **La voz nunca se puede trabar:** las pausas solo se
+    insertan o recortan dentro de un silencio real (≥ 70 ms, medido por energía, no por los tiempos de Whisper, que caen
+    adentro de las palabras), y una toma donde Whisper oye una traba ("ar argentina", palabra repetida) se descarta.
+    ~4–5 s de CPU por segundo de audio.
   - `render.py` — arma la página (`pagina.html` + `motor.js` + `escenas.js` + escenas del video), saca un JPEG por
     cuadro con Playwright, arma el MP4 y mezcla voz + música (cambia por video) + whoosh. `CHROME_PATH` opcional.
   - `motor.js` — primitivas de dibujo, personaje y bandera de cualquier país, subtítulos, fuente en pantalla.

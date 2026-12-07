@@ -161,6 +161,37 @@ def quietest(s, t0, t1, win=0.03):
     return float(ts[int(np.argmin(e))] + win / 2)
 
 
+SIL_THR, SIL_MIN = 0.03, 0.07   # silencio = energía < 3 % de la voz normal, durante al menos 70 ms
+
+
+def _frames(s, hop=0.01):
+    n = int(hop * SR)
+    fr = np.sqrt(np.add.reduceat(s[: len(s) // n * n] ** 2, np.arange(0, len(s) // n * n, n)) / n)
+    return fr / max(1e-9, float(np.percentile(fr, 95))), hop
+
+
+def silent_runs(s, t0, t1, min_len=SIL_MIN):
+    """Tramos de silencio real (no el cierre de una t o una p dentro de una palabra) entre t0 y t1."""
+    fr, hop = _frames(s)
+    i0, i1 = max(0, int(t0 / hop)), min(len(fr), int(t1 / hop))
+    runs, start = [], None
+    for i in range(i0, i1 + 1):
+        quiet = i < i1 and fr[i] < SIL_THR
+        if quiet and start is None:
+            start = i
+        elif not quiet and start is not None:
+            if (i - start) * hop >= min_len:
+                runs.append((start * hop, i * hop))
+            start = None
+    return runs
+
+
+def is_silent(s, t, half=0.02):
+    fr, hop = _frames(s)
+    a, b = max(0, int((t - half) / hop)), min(len(fr), int((t + half) / hop) + 1)
+    return a < b and float(fr[a:b].max()) < SIL_THR
+
+
 def plan_pauses(s, words):
     """Lista de cambios de pausa: ("cut", a, b, silencio) reemplaza [a, b] por silencio; ("add", t, dur) inserta."""
     ops = []
@@ -171,17 +202,23 @@ def plan_pauses(s, words):
             # más silencioso junto a cada palabra
             a = quietest(s, w[2] - 0.15, w[2] + 0.25) + 0.03
             b = quietest(s, nxt[1] - 0.3, nxt[1] + 0.05) - 0.03
-            if b - a > 0.05:
+            # solo si los dos bordes caen en silencio de verdad: si no, el corte se come parte de una palabra
+            if b - a > 0.05 and is_silent(s, a) and is_silent(s, b):
                 ops.append(("cut", a, b, target))
         elif gap > max(target, 2 * KEEP) + 0.08 and w[0] not in NUM_WORDS and nxt[0] not in NUM_WORDS:
             # cortar donde de verdad termina/empieza el sonido (Whisper suele marcar el fin de palabra antes de tiempo)
             a = voiced_edge(s, w[2], min(nxt[1], w[2] + 0.45), forward=True) + KEEP
             b = voiced_edge(s, max(a, nxt[1] - 0.3), nxt[1], forward=False) - KEEP
-            if b - a > 0.05:
+            if b - a > 0.05 and is_silent(s, a) and is_silent(s, b):
                 ops.append(("cut", a, b, max(0.0, target - 2 * KEEP)))
         elif w[3] in (".", "?", "!", ":", "...", "…") and gap < target - 0.08:
-            # pausa corta para el signo: se estira en el punto más silencioso entre las dos palabras
-            ops.append(("add", quietest(s, w[2] - 0.12, nxt[1] + 0.12), target - gap))
+            # pausa corta para el signo: se estira en el medio del silencio más largo entre las dos palabras.
+            # Whisper ubica mal los finales de palabra, así que solo vale un silencio real de 70 ms o más;
+            # si no lo hay, no se toca (insertar en el cierre de una t, como en "Argenti|na", suena trabado)
+            runs = silent_runs(s, w[2] - 0.15, nxt[1] + 0.25)
+            if runs:
+                a, b = max(runs, key=lambda r: r[1] - r[0])
+                ops.append(("add", (a + b) / 2, target - gap))
     return ops
 
 
@@ -207,6 +244,17 @@ def trim_edges(s, words):
     a = max(0.0, words[0][1] - KEEP) if words else 0.0
     b = min(len(s) / SR, words[-1][2] + 0.3) if words else len(s) / SR
     return s[int(a * SR):int(b * SR)]
+
+
+def stutters(words, target):
+    """Trabas que Whisper llega a escuchar: un pedazo de palabra antes de la palabra entera ("ar argentina")
+    o una palabra repetida que el guion no repite."""
+    toks, out = [w[0] for w in words], []
+    pares = set(zip(target, target[1:]))
+    for a, b in zip(toks, toks[1:]):
+        if (len(a) >= 2 and a != b and b.startswith(a) and a not in target) or (a == b and (a, a) not in pares):
+            out.append(f"{a} {b}")
+    return out
 
 
 def take(text, label):
@@ -238,7 +286,11 @@ def take(text, label):
                     kept, s2, w2 = kept + [op], ts, tw
             print(f"  (pausas: apliqué {len(kept)} de {len(ops)} cambios; el resto tapaba palabras)", flush=True)
         s = trim_edges(s2, w2); words = transcribe(s); score = sim(words)
-        print(f"  toma {label} intento {attempt + 1}: {len(s) / SR:.1f}s, coincide {score:.0%}", flush=True)
+        st = stutters(words, target)
+        print(f"  toma {label} intento {attempt + 1}: {len(s) / SR:.1f}s, coincide {score:.0%}"
+              + (f", TRABA: {', '.join(st)}" if st else ""), flush=True)
+        if st:
+            score -= 0.2    # una toma trabada nunca gana: se prueba otra
         if best is None or score > best[0]:
             best = (score, s, words)
         if score >= MIN_MATCH:
