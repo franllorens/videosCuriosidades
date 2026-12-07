@@ -133,16 +133,24 @@ PAUSE = {"...": 0.6, "…": 0.6, ".": 0.42, "?": 0.45, "!": 0.42, ":": 0.35, ";"
 KEEP = 0.1   # margen de audio que se conserva al final/inicio de cada palabra
 
 
-def voiced_edge(s, t0, t1, forward, thr=0.03, win=0.03):
-    """Recorre [t0, t1] y devuelve dónde se apaga (forward) o arranca (backward) el sonido."""
+def voiced_edge(s, t0, t1, forward, thr=0.03, win=0.03, quiet=0.12):
+    """Recorre [t0, t1] y devuelve dónde se apaga (forward) o arranca (backward) el sonido.
+    Exige `quiet` segundos seguidos de silencio: el cierre de una t, p o k (~50 ms) no cuenta como final."""
     n = int(win * SR)
-    rng = np.arange(t0, t1, win) if forward else np.arange(t1, t0, -win)
     peak = max(1e-6, float(np.max(np.abs(s))))
+    rms = lambda t: np.sqrt(np.mean(s[max(0, int(t * SR)):max(0, int(t * SR)) + n] ** 2)) / peak if int(t * SR) + n <= len(s) else 0.0
+    need = int(round(quiet / win))
+    rng = np.arange(t0, t1, win) if forward else np.arange(t1 - win, t0 - win, -win)
+    run = 0
     for t in rng:
-        seg = s[int(t * SR):int(t * SR) + n] if forward else s[max(0, int(t * SR) - n):int(t * SR)]
-        if len(seg) == 0 or np.sqrt(np.mean(seg ** 2)) / peak < thr:
-            return float(t)
+        run = run + 1 if rms(t) < thr else 0
+        if run >= need:
+            return float(t - (need - 1) * win) if forward else float(t + need * win)
     return float(t1 if forward else t0)
+
+
+# palabras de números: Whisper ubica mal sus tiempos, así que no se recortan pausas pegadas a ellas
+NUM_WORDS = set(spoken_tokens(" ".join(num2words(i, lang="es") for i in list(range(0, 101)) + [200, 300, 400, 500, 600, 700, 800, 900, 1000, 10 ** 6, 2 * 10 ** 6]))) - {"y"}
 
 
 def quietest(s, t0, t1, win=0.03):
@@ -165,14 +173,15 @@ def plan_pauses(s, words):
             b = quietest(s, nxt[1] - 0.3, nxt[1] + 0.05) - 0.03
             if b - a > 0.05:
                 ops.append(("cut", a, b, target))
-        elif gap > max(target, 2 * KEEP) + 0.08:
+        elif gap > max(target, 2 * KEEP) + 0.08 and w[0] not in NUM_WORDS and nxt[0] not in NUM_WORDS:
             # cortar donde de verdad termina/empieza el sonido (Whisper suele marcar el fin de palabra antes de tiempo)
             a = voiced_edge(s, w[2], min(nxt[1], w[2] + 0.45), forward=True) + KEEP
             b = voiced_edge(s, max(a, nxt[1] - 0.3), nxt[1], forward=False) - KEEP
             if b - a > 0.05:
                 ops.append(("cut", a, b, max(0.0, target - 2 * KEEP)))
         elif w[3] in (".", "?", "!", ":", "...", "…") and gap < target - 0.08:
-            ops.append(("add", w[2] + gap / 2, target - gap))   # pausa corta para el signo: se estira
+            # pausa corta para el signo: se estira en el punto más silencioso entre las dos palabras
+            ops.append(("add", quietest(s, w[2] - 0.12, nxt[1] + 0.12), target - gap))
     return ops
 
 
