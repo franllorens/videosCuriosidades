@@ -79,6 +79,11 @@ tema → datos verificados → guion → escenas → voz → MP4 + descripción.
   Venezuela pierde habitantes desde 2016. España tenía 1,95× la población de Colombia en 1960; hijos por mujer
   1960 Colombia 6,74 vs España 2,86, 2024: 1,63 vs 1,10. Colombia es 2.º país de habla hispana en habitantes (2025).
 
+- Proyecciones de población (ONU WPP 2024, variante media, `datos.py poblacion_onu`; son proyecciones, decirlo): los 20
+  países de Latinoamérica llegan a su máximo antes de 2100. Cuba ya llegó (2012: 11,3 M) y en 2100 tendría 5,58 M, menos
+  que en 1950 (5,92 M); Uruguay 2020; Brasil 2042 (219,3 M → 163,4 M en 2100, −25,5 %); México 2058; el último, Honduras
+  2090. Hijos por mujer 2023: 11 de 20 por debajo de 2 (Chile 1,17, el más bajo; Haití 2,66, el más alto).
+
 ## Requisitos
 Python 3.11+, ffmpeg, fuentes **Anton** y **Fira Sans** instaladas en el sistema. `bash setup.sh` crea `.venv`
 con todo (Chatterbox fija su versión de torch; la primera corrida baja ~3 GB de modelos de Hugging Face).
@@ -88,7 +93,7 @@ con todo (Chatterbox fija su versión de torch; la primera corrida baja ~3 GB de
 2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). ~~Elegir voz del canal~~ (co_h1).
 3. ~~Convertir el pipeline en una skill~~ (hecho: `video-datos-latam`; Venezuela vs España migrado a `videos/`).
 4. ~~Videos de la prueba~~: Venezuela, Corea, Panamá, Población (`videos/poblacion-colombia`) y Sueldo mínimo
-   (`videos/sueldo-minimo`) hechos. Siguiente: la cola de ideas (Esperanza de vida hecho: `videos/esperanza-vida`).
+   (`videos/sueldo-minimo`) hechos. Siguiente: la cola de ideas (hechos: Esperanza de vida `videos/esperanza-vida`, Población 2100 `videos/poblacion-2100`).
 
 ## Cola de ideas (lista de Francisco, 7 dic 2026)
 Antes de usar cualquier cifra de la lista, verificarla con `motor/datos.py`: varias venían de datos viejos.
@@ -110,8 +115,7 @@ Dinero y bolsillo (falta fuente; hay que sumarla a `datos.py`):
    históricas de Ámbito o Bluelytics) y citarla en pantalla. Tema solo argentino.
 
 Gente y demografía (OWID / ONU, ya se pueden bajar con `datos.py owid:<slug>`):
-9. Países de Latinoamérica que pierden población antes de 2100 (ONU, World Population Prospects; son proyecciones:
-   decirlo en la voz).
+9. ~~Países de Latinoamérica que pierden población antes de 2100~~ (hecho: `videos/poblacion-2100`).
 10. ~~Esperanza de vida~~ (hecho: `videos/esperanza-vida`).
 11. Dónde nacieron los latinoamericanos que viven en España o EE. UU. (ONU, International Migrant Stock; INE para
     España). Requiere una escena nueva de mapa con flujos.

@@ -68,13 +68,28 @@ S.grafico = (lt, d, p) => {
   for (let v = step; v < VMAX; v += step) s += `<line x1="${X0}" x2="${X1}" y1="${py(v)}" y2="${py(v)}" stroke="#22324A" stroke-width="3"/>` + txt(X0 - 14, py(v) + 10, lab(v), 30, "#7D8BA3", { font: "Fira Sans", anchor: "end" });
   const ystep = (hasta - desde) > 50 ? 20 : (hasta - desde) > 20 ? 10 : 5;
   for (let y = Math.ceil(desde / ystep) * ystep; y <= hasta; y += ystep) s += txt(px(y), Y0 + 50, y, 30, "#7D8BA3", { font: "Fira Sans" });
+  // proyección (opcional): desde ese año el fondo se sombrea y las líneas van punteadas
+  const pr = p.proyeccion;
+  if (pr && yr >= pr) {
+    const kp = prog(yr, pr, pr + 4);
+    s += `<rect x="${px(pr)}" y="${Y1 - 40}" width="${X1 - px(pr)}" height="${Y0 - Y1 + 40}" fill="#ffffff" opacity="${.06 * kp}"/>` +
+      `<line x1="${px(pr)}" x2="${px(pr)}" y1="${Y1 - 40}" y2="${Y0}" stroke="#7D8BA3" stroke-width="3" stroke-dasharray="10 10" opacity="${kp}"/>` +
+      g(txt(px(pr) + 16, Y0 - 18, "PROYECCIÓN ONU", 30, "#AFC3E0", { anchor: "start", font: "Fira Sans", weight: 700 }), "", kp);
+  }
   const heads = ser.map((arr, k) => {
     const col = colorClaro(codes[k]);
-    let path = "", last = null;
-    for (const [y, v] of arr) { if (y > yr) break; path += `${path ? "L" : "M"}${px(y)} ${py(v)}`; last = [y, v]; }
-    if (last && yr > last[0]) { const v = valorEn(arr, yr); path += `L${px(yr)} ${py(v)}`; last = [yr, v]; }
+    let path = "", dash = "", last = null;
+    for (const [y, v] of arr) {
+      if (y > yr) break;
+      const pt = `${px(y)} ${py(v)}`;
+      if (pr && y >= pr) dash += `${dash ? "L" : "M"}${pt}`;
+      if (!pr || y <= pr) path += `${path ? "L" : "M"}${pt}`;
+      last = [y, v];
+    }
+    if (last && yr > last[0]) { const v = valorEn(arr, yr), pt = `L${px(yr)} ${py(v)}`; if (pr && yr > pr) dash += dash ? pt : `M${px(last[0])} ${py(last[1])}${pt}`; else path += pt; last = [yr, v]; }
     if (!last) last = arr[0];
     s += `<path d="${path}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (dash) s += `<path d="${dash}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 18"/>`;
     return { x: px(last[0]), y: py(last[1]), v: last[1], col, code: codes[k] };
   });
   for (const h of heads) s += flag(h.code, h.x + 18, h.y - 16, 48, 32) + `<circle cx="${h.x}" cy="${h.y}" r="14" fill="${h.col}" stroke="#0E1A2B" stroke-width="5"/>`;

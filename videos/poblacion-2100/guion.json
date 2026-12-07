@@ -1,0 +1,308 @@
+{
+ "titulo": "En 2100, Cuba tendría menos habitantes que en 1950",
+ "descripcion": "Según las proyecciones de la ONU (World Population Prospects 2024, variante media), los 20 países de Latinoamérica llegan a su máximo de habitantes antes de 2100. Cuba ya llegó en 2012 y en 2100 tendría menos habitantes que en 1950. Brasil llegaría a su máximo en 2042 y México en 2058; el último sería Honduras, en 2090. La razón principal: cada vez nacen menos niños. En 11 de estos 20 países, una mujer tiene en promedio menos de 2 hijos (2023). Son proyecciones, no certezas: pueden cambiar. Puerto Rico, territorio de Estados Unidos, no entra en la cuenta.",
+ "hashtags": [
+  "cuba",
+  "brasil",
+  "poblacion",
+  "latinoamerica",
+  "datos",
+  "shorts"
+ ],
+ "fuente_pantalla": "Fuente: ONU, World Population Prospects 2024 (vía Our World in Data)",
+ "musica": {
+  "animo": "tensa"
+ },
+ "escenas": [
+  {
+   "key": "hook",
+   "tipo": "pueblo",
+   "params": {
+    "pais": "CUB",
+    "proyeccion": 2024,
+    "puntos": [
+     {
+      "año": 1950,
+      "valor": 5924519
+     },
+     {
+      "año": 2012,
+      "valor": 11303172
+     },
+     {
+      "año": 2100,
+      "valor": 5577282
+     }
+    ]
+   },
+   "voz": "Según las proyecciones de la ONU, en dos mil cien, Cuba tendría menos habitantes que en mil novecientos cincuenta. Y ya empezó a bajar.",
+   "texto": "Según las proyecciones de la ONU, en 2100, Cuba tendría menos habitantes que en 1950. Y ya empezó a bajar.",
+   "marcas": {
+    "p1": "cuba",
+    "p2": "menos"
+   }
+  },
+  {
+   "key": "grafico",
+   "tipo": "grafico",
+   "params": {
+    "series": [
+     "BRA",
+     "MEX"
+    ],
+    "fuente": "poblacion_onu",
+    "desde": 1950,
+    "hasta": 2100,
+    "pausa": 2042,
+    "proyeccion": 2024,
+    "etiqueta": "2042: máximo de Brasil",
+    "unidad": "Habitantes"
+   },
+   "voz": "Y no es solo Cuba. Brasil llegaría a su máximo en dos mil cuarenta y dos. México, en dos mil cincuenta y ocho. Y después... los dos bajan.",
+   "texto": "Y no es solo Cuba. Brasil llegaría a su máximo en 2042. México, en 2058. Y después, los dos bajan.",
+   "marcas": {
+    "pausa": "máximo"
+   }
+  },
+  {
+   "key": "cumbres",
+   "tipo": "cumbres",
+   "params": {
+    "items": [
+     {
+      "pais": "URY",
+      "año": 2020
+     },
+     {
+      "pais": "ARG",
+      "año": 2050
+     },
+     {
+      "pais": "CUB",
+      "año": 2012
+     },
+     {
+      "pais": "PRY",
+      "año": 2078
+     },
+     {
+      "pais": "CRI",
+      "año": 2044
+     },
+     {
+      "pais": "PAN",
+      "año": 2080
+     },
+     {
+      "pais": "CHL",
+      "año": 2041
+     },
+     {
+      "pais": "VEN",
+      "año": 2057
+     },
+     {
+      "pais": "BRA",
+      "año": 2042
+     },
+     {
+      "pais": "ECU",
+      "año": 2063
+     },
+     {
+      "pais": "COL",
+      "año": 2050
+     },
+     {
+      "pais": "PER",
+      "año": 2066
+     },
+     {
+      "pais": "SLV",
+      "año": 2047
+     },
+     {
+      "pais": "DOM",
+      "año": 2061
+     },
+     {
+      "pais": "MEX",
+      "año": 2058
+     },
+     {
+      "pais": "HND",
+      "año": 2090
+     },
+     {
+      "pais": "BOL",
+      "año": 2086
+     },
+     {
+      "pais": "NIC",
+      "año": 2071
+     },
+     {
+      "pais": "GTM",
+      "año": 2077
+     },
+     {
+      "pais": "HTI",
+      "año": 2076
+     }
+    ],
+    "desde": 2010,
+    "hasta": 2100,
+    "titulo": "Año del máximo",
+    "subtitulo": "de habitantes, según la ONU",
+    "destacar": [
+     "CUB",
+     "BRA",
+     "MEX",
+     "HND"
+    ]
+   },
+   "voz": "De hecho, los veinte países de Latinoamérica llegarían a su máximo antes de dos mil cien. El último sería Honduras... en dos mil noventa.",
+   "texto": "De hecho, los 20 países de Latinoamérica llegarían a su máximo antes de 2100. El último sería Honduras, en 2090.",
+   "marcas": {
+    "fin": "noventa"
+   }
+  },
+  {
+   "key": "hijos",
+   "tipo": "hijos20",
+   "params": {
+    "items": [
+     {
+      "pais": "HTI",
+      "valor": 2.656
+     },
+     {
+      "pais": "BOL",
+      "valor": 2.547
+     },
+     {
+      "pais": "HND",
+      "valor": 2.5
+     },
+     {
+      "pais": "PRY",
+      "valor": 2.422
+     },
+     {
+      "pais": "GTM",
+      "valor": 2.311
+     },
+     {
+      "pais": "DOM",
+      "valor": 2.243
+     },
+     {
+      "pais": "NIC",
+      "valor": 2.218
+     },
+     {
+      "pais": "PAN",
+      "valor": 2.119
+     },
+     {
+      "pais": "VEN",
+      "valor": 2.079
+     },
+     {
+      "pais": "PER",
+      "valor": 1.98
+     },
+     {
+      "pais": "MEX",
+      "valor": 1.91
+     },
+     {
+      "pais": "ECU",
+      "valor": 1.823
+     },
+     {
+      "pais": "SLV",
+      "valor": 1.775
+     },
+     {
+      "pais": "COL",
+      "valor": 1.645
+     },
+     {
+      "pais": "BRA",
+      "valor": 1.619
+     },
+     {
+      "pais": "ARG",
+      "valor": 1.5
+     },
+     {
+      "pais": "CUB",
+      "valor": 1.439
+     },
+     {
+      "pais": "URY",
+      "valor": 1.409
+     },
+     {
+      "pais": "CRI",
+      "valor": 1.33
+     },
+     {
+      "pais": "CHL",
+      "valor": 1.167
+     }
+    ],
+    "umbral": 2,
+    "titulo": "Hijos por mujer",
+    "subtitulo": "Promedio en 2023",
+    "conteo": "11 de 20: menos de 2",
+    "resaltar": "CHL"
+   },
+   "voz": "¿La razón? Cada vez nacen menos niños. En once de estos veinte países, una mujer tiene, en promedio, menos de dos hijos. En Chile... poco más de uno.",
+   "texto": "¿La razón? Cada vez nacen menos niños. En 11 de estos 20 países, una mujer tiene, en promedio, menos de 2 hijos. En Chile, poco más de 1.",
+   "marcas": {
+    "menos": "once",
+    "resaltar": "chile"
+   }
+  },
+  {
+   "key": "final",
+   "tipo": "pueblo",
+   "params": {
+    "pais": "BRA",
+    "proyeccion": 2024,
+    "puntos": [
+     {
+      "año": 2042,
+      "valor": 219319762
+     },
+     {
+      "año": 2100,
+      "valor": 163364063
+     }
+    ],
+    "pregunta": "¿Se va a cumplir?"
+   },
+   "voz": "Brasil, por ejemplo, perdería uno de cada cuatro habitantes. Son proyecciones, y pueden cambiar. ¿Crees que se van a cumplir? Escríbelo en los comentarios.",
+   "texto": "Brasil, por ejemplo, perdería 1 de cada 4 habitantes. Son proyecciones, y pueden cambiar. ¿Crees que se van a cumplir? Escríbelo en los comentarios.",
+   "marcas": {
+    "p1": "perdería",
+    "pregunta": "crees"
+   }
+  }
+ ],
+ "tomas": [
+  [
+   "hook",
+   "grafico"
+  ],
+  [
+   "cumbres",
+   "hijos"
+  ],
+  [
+   "final"
+  ]
+ ]
+}

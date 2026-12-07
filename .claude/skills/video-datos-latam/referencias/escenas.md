@@ -11,7 +11,7 @@ Países siempre por ISO3 (`motor/paises.json`).
 |---|---|---|---|
 | `duelo` | gancho: dos países frente a frente sobre pilas de monedas | `a`, `b`, `titulo` (p. ej. el año), `pregunta`, `monedas: [na, nb]` (más monedas = más rico; el que tiene más festeja con anteojos), `cielo`: dia\|tarde\|noche, `gafas` | — |
 | `petroleo` | riqueza por un recurso: pozo, barriles, monedas a la bolsa | `pais`, `titulo`, `subtitulo`, `cielo` | — |
-| `grafico` | líneas que avanzan año a año, se frenan en el año clave con un cartel | `series: [ISO3…]` (2–3), `fuente` (p. ej. `pib_pc`), `desde`, `hasta`, `pausa` (año clave), `etiqueta`, `unidad`, `miles` | `pausa`: llega al año clave |
+| `grafico` | líneas que avanzan año a año, se frenan en el año clave con un cartel | `series: [ISO3…]` (2–3), `fuente` (p. ej. `pib_pc`), `desde`, `hasta`, `pausa` (año clave), `etiqueta`, `unidad`, `miles`, `proyeccion` (año desde el que la serie es proyección: fondo sombreado, línea punteada y "PROYECCIÓN ONU") | `pausa`: llega al año clave |
 | `hito` | un año que cambia todo (tratado, reforma, mundial) | `año`, `linea1`, `linea2`, `pais`, `decor`: estrellas\|confeti\|ninguno, `edificios`, `fondo: [color, color]` | — |
 | `cifra` | un número grande que cuenta (caída o subida) y el personaje reacciona | `pais`, `valor` (negativo = caída, lluvia, cara triste; positivo = sol, festejo), `sufijo` ("%"), `dec` (decimales), `rango` ("2013 → 2022"), `etiqueta`, `aviso` (texto antes del golpe), `objeto`: pozo\|ninguno, `monedas: [desde, hasta]` | `cambio`: arranca la cuenta |
 | `veces` | cierre: "X VECES MÁS…" con bolsas de dinero y pregunta | `ganador`, `perdedor`, `titulo` ("HOY"), `numero` ("6 veces"), `texto`, `pregunta`, `bolsas: [perdedor, ganador]` | `pregunta` |
@@ -28,7 +28,9 @@ Los valores de `items`, `valores` y `valor` tienen que salir de `datos.json` (la
 `balanza`, `fabrica`, `torres`, `laboratorio` (videos/corea-argentina) · `tabla` (ranking en papel viejo), `canal`
 (videos/panama-argentina) · `familias` (hijos por mujer, videos/poblacion-colombia) · `billetes` (sueldo del mes),
 `carrera` (carrera de barras año a año desde una serie, videos/sueldo-minimo) · `camino` (carriles con los años de
-vida sobre una regla), `cien` (grilla de 100 personas, antes y después; videos/esperanza-vida). Si una se repite mucho, pasala a la
+vida sobre una regla), `cien` (grilla de 100 personas, antes y después; videos/esperanza-vida) · `pueblo` (casas que se prenden o apagan
+según los habitantes, varios años con marcas p1, p2…), `cumbres` (línea del tiempo con banderas en el año de cada
+máximo), `hijos20` (grilla de 20 fichas con umbral; videos/poblacion-2100). Si una se repite mucho, pasala a la
 biblioteca, pero cambiale algo al reusarla para que los videos no se vean iguales.
 
 ## Escenas propias del video (`videos/<slug>/escenas.js`)

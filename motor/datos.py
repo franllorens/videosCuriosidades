@@ -3,7 +3,10 @@
 Fuentes (se bajan solas y quedan en data/cache/):
   pib_pc       PBI por habitante, Maddison Project Database 2023 (vía Our World in Data), US$ internacionales de 2011
   poblacion    Población total, Banco Mundial (SP.POP.TOTL)
-  owid:<slug>  cualquier gráfico de Our World in Data (el slug de ourworldindata.org/grapher/<slug>)
+  owid:<slug>  cualquier gráfico de Our World in Data (el slug de ourworldindata.org/grapher/<slug>);
+               owid:<slug>#col1,col2 elige columnas (la primera con dato gana)
+  poblacion_onu  población 1950–2100, ONU World Population Prospects 2024 (vía OWID): estimación hasta 2023,
+               proyección variante media desde 2024 (son proyecciones: decirlo en el video)
   wb:<código>  cualquier indicador del Banco Mundial (p. ej. wb:NY.GDP.PCAP.PP.KD, wb:SP.DYN.LE00.IN)
   ilo:<dataset>[:<clasificación>]  cualquier dataset de ILOSTAT (OIT), p. ej. ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_USD
   sueldo_min_usd / sueldo_min_local / sueldo_min_ppa
@@ -28,7 +31,10 @@ CACHE = os.path.join(ROOT, "data", "cache")
 PAISES = json.load(open(os.path.join(ROOT, "motor", "paises.json")))
 ALIAS = {"pib_pc": "owid:gdp-per-capita-maddison-project-database", "poblacion": "wb:SP.POP.TOTL",
          "sueldo_min_usd": "ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_USD", "sueldo_min_local": "ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_LCU",
-         "sueldo_min_ppa": "ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_PPP"}
+         "sueldo_min_ppa": "ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_PPP",
+         # estimaciones hasta 2023 y proyección (variante media) 2024–2100, en una sola serie
+         "poblacion_onu": "owid:population-with-un-projections#population__sex_all__age_all__variant_estimates,"
+                          "population__sex_all__age_all__variant_medium__projected"}
 
 
 def _norm(s):
@@ -65,18 +71,26 @@ def cargar(fuente):
     fuente = ALIAS.get(fuente, fuente)
     kind, _, key = fuente.partition(":")
     if kind == "owid":
+        key, _, cols = key.partition("#")       # owid:<slug>#col1,col2: columnas a usar (la primera con dato gana)
         base = f"https://ourworldindata.org/grapher/{key}"
         q = "?v=1&csvType=full&useColumnShortNames=true"
         p = _get(base + ".csv" + q, os.path.join(CACHE, f"owid_{key}.csv"))
         m = json.load(open(_get(base + ".metadata.json" + q, os.path.join(CACHE, f"owid_{key}.meta.json"))))
         rows = list(csv.DictReader(open(p, encoding="utf-8")))
-        col = [c for c in rows[0] if c not in ("entity", "code", "year")][0]
-        data = {}
+        todas = [c for c in rows[0] if c not in ("entity", "code", "year")]
+        usar = cols.split(",") if cols else todas[:1]
+        if any(c not in todas for c in usar):
+            sys.exit(f"{key}: columnas disponibles: {', '.join(todas)}")
+        data, proy = {}, None
         for r in rows:
-            if r["code"] and r[col] not in ("", None):
-                data.setdefault(r["code"], {})[int(r["year"])] = float(r[col])
-        c = m["columns"][col]
-        info = {"fuente": fuente, "titulo": c.get("titleLong") or c.get("titleShort"),
+            for col in usar:
+                if r["code"] and r[col] not in ("", None):
+                    data.setdefault(r["code"], {})[int(r["year"])] = float(r[col])
+                    if "projected" in col:
+                        proy = min(proy or 9999, int(r["year"]))
+                    break
+        c = m["columns"].get(usar[0]) or next(iter(m["columns"].values()))
+        info = {"fuente": fuente, "titulo": (c.get("titleLong") or c.get("titleShort")) + (f"; proyección (variante media) desde {proy}" if proy else ""),
                 "unidad": " ".join(x for x in (c.get("unit", ""), m["chart"].get("note", "")) if x), "cita": m["chart"].get("citation") or c.get("citationShort", ""),
                 "url": base}
         return data, info

@@ -44,7 +44,9 @@ $D ranking  pib_pc 2022 ARG CHL URY MEX BRA --video $V # orden y valores (para b
 $D serie    poblacion COL ARG --desde 1960 --video $V  # serie completa (para el gráfico)
 ```
 Fuentes: `pib_pc` (Maddison 2023 vía OWID), `poblacion` (Banco Mundial), `owid:<slug-del-gráfico>` (cualquier
-gráfico de ourworldindata.org/grapher/…) y `wb:<código>` (cualquier indicador del Banco Mundial: esperanza de
+gráfico de ourworldindata.org/grapher/…; con `#col1,col2` se eligen columnas), `poblacion_onu` (ONU WPP 2024: estimación
+hasta 2023 y proyección 2024–2100; **si se usan años futuros, la voz tiene que decir que son proyecciones** y el gráfico
+lleva `proyeccion: 2024`) y `wb:<código>` (cualquier indicador del Banco Mundial: esperanza de
 vida `wb:SP.DYN.LE00.IN`, exportaciones de combustibles `wb:TX.VAL.FUEL.ZS.UN`, etc.).
 `sueldo_min_usd` / `sueldo_min_local` / `sueldo_min_ppa` (sueldo mínimo mensual de la OIT) y `ilo:<dataset>[:<clasif>]`
 (cualquier dataset de ILOSTAT).
@@ -91,6 +93,8 @@ no la saltees con `--forzar` para un video que se va a publicar.
 **Revisá los previews antes del render** (abrí las imágenes): un cuadro en el medio de cada escena y uno
 justo después de cada marca. Buscá textos que se pisan o que tapan el subtítulo (zona y = 1400–1530),
 banderas o personajes cortados, números que no coinciden con lo que dice la voz en ese momento.
+**La voz nunca se puede trabar.** `voz.py` descarta solo las tomas donde Whisper oye una traba ("TRABA:" en el log)
+y solo mete o saca pausas en silencios reales; igual, escuchá cada toma o mirá el log antes del render.
 Si algo de la voz suena mal (una toma con AVISO o coincidencia baja), cambiá la puntuación o partí la frase
 y volvé a generar solo la voz.
 
