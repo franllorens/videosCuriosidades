@@ -1,47 +1,221 @@
 {
- "total": 36.647,
+ "total": 43.108,
+ "voice": "pineda",
  "scenes": [
   {
    "key": "hook",
    "start": 0.35,
-   "speech": 4.321,
+   "speech": 4.421,
    "caption": "En 1970, un venezolano promedio era más rico que un español.",
-   "end": 4.971
+   "match": 0.96,
+   "caps": [
+    {
+     "text": "En 1970,",
+     "a": 0.35,
+     "b": 1.79
+    },
+    {
+     "text": "un venezolano promedio",
+     "a": 1.79,
+     "b": 3.33
+    },
+    {
+     "text": "era más rico que un",
+     "a": 3.33,
+     "b": 4.29
+    },
+    {
+     "text": "español.",
+     "a": 4.29,
+     "b": 4.54
+    }
+   ],
+   "end": 5.071
   },
   {
    "key": "petroleo",
-   "start": 4.971,
-   "speech": 5.159,
+   "start": 5.071,
+   "speech": 6.196,
    "caption": "¿El secreto? Petróleo. Venezuela le vendía petróleo al mundo, y cada barril era plata que entraba.",
-   "end": 10.43
+   "match": 0.968,
+   "caps": [
+    {
+     "text": "¿El secreto?",
+     "a": 5.071,
+     "b": 5.831
+    },
+    {
+     "text": "Petróleo.",
+     "a": 5.831,
+     "b": 6.431
+    },
+    {
+     "text": "Venezuela le vendía",
+     "a": 6.431,
+     "b": 8.111
+    },
+    {
+     "text": "petróleo al mundo,",
+     "a": 8.111,
+     "b": 9.111
+    },
+    {
+     "text": "y cada barril era",
+     "a": 9.111,
+     "b": 10.271
+    },
+    {
+     "text": "plata que entraba.",
+     "a": 10.271,
+     "b": 11.231
+    }
+   ],
+   "end": 11.567
   },
   {
    "key": "grafico",
-   "start": 10.43,
-   "speech": 4.555,
+   "start": 11.567,
+   "speech": 5.158,
    "caption": "Pero en 1983, España la pasó. Y nunca más la volvió a alcanzar.",
-   "end": 15.285
+   "match": 1.0,
+   "caps": [
+    {
+     "text": "Pero en 1983,",
+     "a": 11.567,
+     "b": 13.347
+    },
+    {
+     "text": "España la pasó.",
+     "a": 13.347,
+     "b": 14.667
+    },
+    {
+     "text": "Y nunca más la volvió",
+     "a": 14.667,
+     "b": 16.067
+    },
+    {
+     "text": "a alcanzar.",
+     "a": 16.067,
+     "b": 16.687
+    }
+   ],
+   "end": 17.025
   },
   {
    "key": "europa",
-   "start": 15.285,
-   "speech": 5.565,
+   "start": 17.025,
+   "speech": 6.145,
    "caption": "España entró a la Comunidad Europea en 1986, y su economía siguió creciendo.",
-   "end": 21.15
+   "match": 1.0,
+   "caps": [
+    {
+     "text": "España entró a la",
+     "a": 17.025,
+     "b": 17.925
+    },
+    {
+     "text": "Comunidad Europea",
+     "a": 17.925,
+     "b": 19.225
+    },
+    {
+     "text": "en 1986,",
+     "a": 19.225,
+     "b": 20.545
+    },
+    {
+     "text": "y su economía siguió",
+     "a": 20.545,
+     "b": 22.565
+    },
+    {
+     "text": "creciendo.",
+     "a": 22.565,
+     "b": 23.045
+    }
+   ],
+   "end": 23.47
   },
   {
    "key": "caida",
-   "start": 21.15,
-   "speech": 7.941,
+   "start": 23.47,
+   "speech": 9.453,
    "caption": "Venezuela dependía del petróleo para casi todo lo que exportaba. Y desde 2013, el ingreso por persona cayó un 71%.",
-   "end": 29.392
+   "match": 1.0,
+   "caps": [
+    {
+     "text": "Venezuela dependía",
+     "a": 23.47,
+     "b": 24.61
+    },
+    {
+     "text": "del petróleo para",
+     "a": 24.61,
+     "b": 25.51
+    },
+    {
+     "text": "casi todo lo que exportaba.",
+     "a": 25.51,
+     "b": 27.03
+    },
+    {
+     "text": "Y desde 2013,",
+     "a": 27.03,
+     "b": 28.43
+    },
+    {
+     "text": "el ingreso por persona",
+     "a": 28.43,
+     "b": 29.93
+    },
+    {
+     "text": "cayó un 71%.",
+     "a": 29.93,
+     "b": 31.53
+    }
+   ],
+   "end": 33.223
   },
   {
    "key": "final",
-   "start": 29.392,
-   "speech": 5.355,
+   "start": 33.223,
+   "speech": 7.985,
    "caption": "Hoy, un español promedio es 6 veces más rico. ¿Cómo pudo pasar algo así? Te leo en los comentarios.",
-   "end": 36.647
+   "match": 1.0,
+   "caps": [
+    {
+     "text": "Hoy,",
+     "a": 33.223,
+     "b": 33.473
+    },
+    {
+     "text": "un español promedio",
+     "a": 33.473,
+     "b": 34.703
+    },
+    {
+     "text": "es 6 veces más rico.",
+     "a": 34.703,
+     "b": 35.943
+    },
+    {
+     "text": "¿Cómo pudo pasar algo",
+     "a": 35.943,
+     "b": 37.823
+    },
+    {
+     "text": "así?",
+     "a": 37.823,
+     "b": 38.073
+    },
+    {
+     "text": "Te leo en los comentarios.",
+     "a": 38.073,
+     "b": 39.503
+    }
+   ],
+   "end": 43.108
   }
  ]
 }

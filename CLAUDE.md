@@ -14,9 +14,12 @@ código; la voz se genera con TTS.
   escenas de ejemplo (petróleo, Europa, la caída) + un solo tramo de gráfico + subtítulos grandes sincronizados
   + barra de progreso + música sintetizada que baja con la voz + whoosh en cada corte.
   Variar el estilo de escena entre videos (no siempre gráficos).
-- **Voz:** Kokoro (local, gratis) NO le gustó, suena artificial. Quiere una voz que parezca una persona:
-  **usar ElevenLabs** (plan Starter o superior, que incluye licencia comercial). La clave va en la variable
-  de entorno `ELEVENLABS_API_KEY`; nunca escribirla en archivos del repo.
+- **Voz (decidido 7 dic 2026):** tiene que ser **gratis y sin límite**, porque el canal se automatiza y se hacen
+  muchos videos por día. **Nada de ElevenLabs, Kie ni APIs pagas o con cuota diaria.** Kokoro se descartó por
+  sonar artificial. Se usa **Chatterbox Multilingual** (Resemble AI, licencia MIT, corre local) clonando una voz de
+  referencia de dominio público con acento latino neutro (`voces/`, ver `voces/CREDITOS.md`). Whisper local
+  (faster-whisper) verifica que la voz dijo el guion (reintenta si no coincide ≥ 88 %) y da los tiempos por
+  palabra para los subtítulos.
 - **Datos:** siempre verificados contra la fuente y citados en pantalla. Nada de cifras de memoria.
 - **Política de YouTube (jul 2026):** no se monetiza contenido genérico o repetitivo, ni el que incomoda al
   espectador, ni personajes de IA hablando de temas sensibles. Por eso cada video tiene que
@@ -24,14 +27,14 @@ código; la voz se genera con TTS.
 
 ## Estructura
 - `cartoon/` — formato animado con narración (el bueno).
-  - `tts.py` genera `voice.wav` + `timings.json` (inicio y duración de cada escena + subtítulos).
-    **Próximo paso:** reemplazar Kokoro por ElevenLabs y obtener los tiempos por escena
-    (la API de ElevenLabs con timestamps devuelve alineación por carácter: usarla para los subtítulos).
+  - `tts.py` genera `voice.wav` + `timings.json` (inicio y duración de cada escena + subtítulos con tiempos reales
+    por palabra en `caps`). `python3 tts.py [voz]` (voz = archivo en `voces/`, por defecto `pineda`).
+    En CPU tarda ~4–5 s por segundo de audio (un Short ≈ 3–4 min); con GPU NVIDIA usa CUDA solo.
   - `scene.html` dibuja cada frame en SVG (`renderFrame(t)`): personajes, monedas, pozo petrolero,
     barriles, estrellas, edificios, gráfico. Las escenas están en el objeto `S` por clave.
   - `capture.py` abre `scene.html` con Playwright, saca un JPEG por frame, arma el MP4 con ffmpeg
     y mezcla voz + música + whoosh. `python3 capture.py preview 2.5,12` para ver cuadros sueltos;
-    `python3 capture.py render "salida.mp4"` para el video completo.
+    `python3 capture.py render "salida.mp4"` para el video completo. `CHROME_PATH` opcional para usar otro Chrome.
 - `shorts/` — formato solo datos (gráficos de líneas, barras, duelo de columnas), sin voz. 4 videos hechos.
   `python3 shorts.py venezuela|corea|panama|poblacion render`
 - `short1/` — el primer Short (PBI Argentina vs vecinos).
@@ -49,10 +52,11 @@ código; la voz se genera con TTS.
 
 ## Requisitos
 Python 3.11+, ffmpeg, Google Chrome (o `playwright install chromium`), fuentes **Anton** y **Fira Sans**
-instaladas en el sistema. `pip install -r requirements.txt`.
+instaladas en el sistema. `pip install -r requirements.txt` (conviene un venv: Chatterbox fija su versión de torch;
+la primera corrida baja ~3 GB de modelos de Hugging Face).
 
 ## Siguiente trabajo
-1. Integrar ElevenLabs en `cartoon/tts.py` (con timestamps por carácter para subtítulos exactos).
-2. Volver a renderizar "Venezuela vs España" con la voz nueva.
+1. ~~Voz natural gratis en `cartoon/tts.py`~~ (hecho: Chatterbox + Whisper).
+2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). Elegir voz definitiva del canal.
 3. Convertir el pipeline en una skill: tema → investigar y verificar datos → guion → elegir escenas → voz → MP4.
 4. Producir los demás videos de la prueba (Corea, Panamá, Población, sueldo mínimo) en el formato animado.

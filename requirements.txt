@@ -4,4 +4,8 @@ matplotlib
 pillow
 soundfile
 playwright
-kokoro-onnx
+# voz local y gratis (ver cartoon/tts.py)
+chatterbox-tts
+faster-whisper
+num2words
+librosa

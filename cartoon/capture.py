@@ -55,7 +55,7 @@ def music(path_voice, out_wav):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(args=["--no-sandbox"])
+    b = p.chromium.launch(args=["--no-sandbox"], executable_path=os.environ.get("CHROME_PATH") or None)  # CHROME_PATH: Chrome propio (opcional)
     pg = b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
     pg.goto(f"file://{D}/build.html")
     pg.wait_for_timeout(500)

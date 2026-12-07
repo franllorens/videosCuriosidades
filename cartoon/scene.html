@@ -254,6 +254,7 @@ S.final = (lt, d) => {
 
 // ---------- captions ----------
 function captionChunks(sc) {
+  if (sc.caps) return sc.caps;  // tiempos reales por palabra (Whisper)
   const words = sc.caption.split(" ");
   const chunks = []; let cur = [];
   for (const w of words) { cur.push(w); if (cur.join(" ").length > 16 || /[.?!,]$/.test(w)) { chunks.push(cur.join(" ")); cur = []; } }

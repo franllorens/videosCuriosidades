@@ -16,3 +16,7 @@ short1/out/
 .env
 __pycache__/
 .venv/
+
+# Voces de referencia (sí se versionan)
+!voces/*.wav
+out/
