@@ -1,5 +1,5 @@
 {
- "total": 42.73,
+ "total": 42.27,
  "voice": "co_h1",
  "scenes": [
   {
@@ -11,16 +11,16 @@
     {
      "text": "Según las proyecciones",
      "a": 0.35,
-     "b": 1.35
+     "b": 1.33
     },
     {
      "text": "de la ONU,",
-     "a": 1.35,
-     "b": 2.03
+     "a": 1.33,
+     "b": 2.01
     },
     {
      "text": "en 2100,",
-     "a": 2.03,
+     "a": 2.01,
      "b": 2.79
     },
     {
@@ -31,11 +31,11 @@
     {
      "text": "habitantes que en 1950.",
      "a": 3.65,
-     "b": 5.23
+     "b": 5.29
     },
     {
      "text": "Y ya empezó a bajar.",
-     "a": 5.23,
+     "a": 5.29,
      "b": 7.41
     }
    ],
@@ -49,7 +49,7 @@
   {
    "key": "grafico",
    "start": 7.41,
-   "speech": 8.0,
+   "speech": 7.24,
    "caption": "Y no es solo Cuba. Brasil llegaría a su máximo en 2042. México, en 2058. Y después, los dos bajan.",
    "caps": [
     {
@@ -60,195 +60,195 @@
     {
      "text": "Brasil llegaría a",
      "a": 8.19,
-     "b": 9.45
+     "b": 9.29
     },
     {
      "text": "su máximo en 2042.",
-     "a": 9.45,
-     "b": 10.99
+     "a": 9.29,
+     "b": 10.83
     },
     {
      "text": "México,",
-     "a": 10.99,
-     "b": 11.99
+     "a": 10.83,
+     "b": 11.83
     },
     {
      "text": "en 2058.",
-     "a": 11.99,
-     "b": 12.99
+     "a": 11.83,
+     "b": 12.83
     },
     {
      "text": "Y después,",
-     "a": 12.99,
-     "b": 13.85
+     "a": 12.83,
+     "b": 13.71
     },
     {
      "text": "los dos bajan.",
-     "a": 13.85,
-     "b": 15.41
+     "a": 13.71,
+     "b": 14.65
     }
    ],
    "marks": {
-    "pausa": 9.49
+    "pausa": 9.33
    },
    "match": 1.0,
-   "end": 16.14
+   "end": 15.4
   },
   {
    "key": "cumbres",
-   "start": 16.14,
-   "speech": 7.94,
+   "start": 15.4,
+   "speech": 7.6,
    "caption": "De hecho, los 20 países de Latinoamérica llegarían a su máximo antes de 2100. El último sería Honduras, en 2090.",
    "caps": [
     {
      "text": "De hecho,",
-     "a": 16.14,
-     "b": 16.6
+     "a": 15.4,
+     "b": 15.88
     },
     {
      "text": "los 20 países de Latinoamérica",
-     "a": 16.6,
-     "b": 18.42
+     "a": 15.88,
+     "b": 17.68
     },
     {
      "text": "llegarían a su máximo",
-     "a": 18.42,
-     "b": 19.42
+     "a": 17.68,
+     "b": 18.68
     },
     {
      "text": "antes de 2100.",
-     "a": 19.42,
-     "b": 20.5
+     "a": 18.68,
+     "b": 20.2
     },
     {
      "text": "El último sería Honduras,",
-     "a": 20.5,
-     "b": 22.18
+     "a": 20.2,
+     "b": 21.44
     },
     {
      "text": "en 2090.",
-     "a": 22.18,
-     "b": 24.08
+     "a": 21.44,
+     "b": 23.0
     }
    ],
    "marks": {
-    "fin": 23.34
+    "fin": 22.767
    },
-   "match": 0.962,
-   "end": 24.32
+   "match": 0.951,
+   "end": 23.26
   },
   {
    "key": "hijos",
-   "start": 24.32,
-   "speech": 7.84,
+   "start": 23.26,
+   "speech": 8.46,
    "caption": "¿La razón? Cada vez nacen menos niños. En 11 de estos 20 países, una mujer tiene, en promedio, menos de 2 hijos. En Chile, poco más de 1.",
    "caps": [
     {
      "text": "¿La razón?",
-     "a": 24.32,
-     "b": 24.64
+     "a": 23.26,
+     "b": 23.62
     },
     {
      "text": "Cada vez nacen menos niños.",
-     "a": 24.64,
-     "b": 26.32
+     "a": 23.62,
+     "b": 25.26
     },
     {
      "text": "En 11 de estos 20 países,",
-     "a": 26.32,
-     "b": 28.02
+     "a": 25.26,
+     "b": 27.02
     },
     {
      "text": "una mujer tiene,",
-     "a": 28.02,
-     "b": 28.92
+     "a": 27.02,
+     "b": 27.86
     },
     {
      "text": "en promedio,",
-     "a": 28.92,
-     "b": 29.68
+     "a": 27.86,
+     "b": 28.62
     },
     {
      "text": "menos de 2 hijos.",
-     "a": 29.68,
-     "b": 30.58
+     "a": 28.62,
+     "b": 29.52
     },
     {
      "text": "En Chile,",
-     "a": 30.58,
-     "b": 31.34
+     "a": 29.52,
+     "b": 30.28
     },
     {
      "text": "poco más de 1.",
-     "a": 31.34,
-     "b": 32.16
+     "a": 30.28,
+     "b": 31.72
     }
    ],
    "marks": {
-    "menos": 26.86,
-    "resaltar": 31.12
+    "menos": 25.82,
+    "resaltar": 30.06
    },
-   "match": 0.962,
-   "end": 32.91
+   "match": 0.951,
+   "end": 32.45
   },
   {
    "key": "final",
-   "start": 32.91,
+   "start": 32.45,
    "speech": 7.88,
    "caption": "Brasil, por ejemplo, perdería 1 de cada 4 habitantes. Son proyecciones, y pueden cambiar. ¿Crees que se van a cumplir? Escríbelo en los comentarios.",
    "caps": [
     {
      "text": "Brasil,",
-     "a": 32.91,
-     "b": 33.31
+     "a": 32.45,
+     "b": 32.85
     },
     {
      "text": "por ejemplo,",
-     "a": 33.31,
-     "b": 33.83
+     "a": 32.85,
+     "b": 33.37
     },
     {
      "text": "perdería 1 de cada",
-     "a": 33.83,
-     "b": 34.93
+     "a": 33.37,
+     "b": 34.47
     },
     {
      "text": "4 habitantes.",
-     "a": 34.93,
-     "b": 35.79
+     "a": 34.47,
+     "b": 35.33
     },
     {
      "text": "Son proyecciones,",
-     "a": 35.79,
-     "b": 36.95
+     "a": 35.33,
+     "b": 36.49
     },
     {
      "text": "y pueden cambiar.",
-     "a": 36.95,
-     "b": 37.75
+     "a": 36.49,
+     "b": 37.29
     },
     {
      "text": "¿Crees que se van",
-     "a": 37.75,
-     "b": 38.87
+     "a": 37.29,
+     "b": 38.41
     },
     {
      "text": "a cumplir?",
-     "a": 38.87,
-     "b": 39.39
+     "a": 38.41,
+     "b": 38.93
     },
     {
      "text": "Escríbelo en los comentarios.",
-     "a": 39.39,
-     "b": 40.79
+     "a": 38.93,
+     "b": 40.33
     }
    ],
    "marks": {
-    "p1": 34.05,
-    "pregunta": 38.27
+    "p1": 33.59,
+    "pregunta": 37.81
    },
    "match": 1.0,
-   "end": 42.73
+   "end": 42.27
   }
  ]
 }
