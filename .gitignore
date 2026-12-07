@@ -1,0 +1,18 @@
+# Datos descargados (setup.sh)
+data/*.csv
+# Modelos de voz Kokoro
+tts/*.onnx
+tts/*.bin
+# Salidas generadas
+cartoon/build.html
+cartoon/frames/
+*.wav
+*.mp4
+*.jpg
+*.png
+shorts/out/
+short1/out/
+# Secretos y entorno
+.env
+__pycache__/
+.venv/

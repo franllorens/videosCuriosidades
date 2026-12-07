@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+svg{display:block}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const TIM = __TIMINGS__;
+const DATA = __DATA__;
+const OUT = "#1b1b2f";               // outline color
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eio = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const eob = k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const fmt = v => Math.round(v / 100) * 100 >= 1000 ? (Math.round(v / 100) * 100).toLocaleString('es-AR') : String(Math.round(v));
+
+// ---------- primitives ----------
+function txt(x, y, s, size, fill, o = {}) {
+  const font = o.font || "Anton", anchor = o.anchor || "middle";
+  const stroke = o.stroke ? `stroke="${o.stroke}" stroke-width="${o.sw || 10}" paint-order="stroke" stroke-linejoin="round"` : "";
+  return `<text x="${x}" y="${y}" font-family="${font}" font-weight="${o.weight || 400}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" ${stroke} opacity="${o.op ?? 1}" ${o.extra || ""}>${s}</text>`;
+}
+const g = (inner, tr = "", op = 1) => `<g transform="${tr}" opacity="${op}">${inner}</g>`;
+
+function flag(kind, x, y, w = 48, h = 32) {
+  if (kind === "ve") return `<g transform="translate(${x},${y})"><rect width="${w}" height="${h}" rx="5" fill="#FFCC00" stroke="${OUT}" stroke-width="4"/><rect y="${h / 3}" width="${w}" height="${h / 3}" fill="#00247D"/><rect y="${2 * h / 3}" width="${w}" height="${h / 3}" rx="4" fill="#CF142B"/><rect width="${w}" height="${h}" rx="5" fill="none" stroke="${OUT}" stroke-width="4"/></g>`;
+  return `<g transform="translate(${x},${y})"><rect width="${w}" height="${h}" rx="5" fill="#C60B1E"/><rect y="${h / 4}" width="${w}" height="${h / 2}" fill="#FFC400"/><rect width="${w}" height="${h}" rx="5" fill="none" stroke="${OUT}" stroke-width="4"/></g>`;
+}
+
+// Character: origin at feet center. o: {kind, mood, bounce, armL, armR (deg), glasses, t}
+function person(x, y, sc, o) {
+  const ve = o.kind === "ve";
+  const shirt = ve ? "#FFCC00" : "#E63946", skin = ve ? "#D99A6C" : "#F2C6A0", hair = ve ? "#24160E" : "#3B2A1E";
+  const pants = "#2D3047";
+  const by = -(o.bounce || 0);
+  const aL = (o.armL ?? 200) * Math.PI / 180, aR = (o.armR ?? -20) * Math.PI / 180;
+  const arm = (sx, a) => { const ex = sx + Math.cos(a) * 120, ey = -235 + by + Math.sin(a) * 120;
+    return `<line x1="${sx}" y1="${-235 + by}" x2="${ex}" y2="${ey}" stroke="${OUT}" stroke-width="40" stroke-linecap="round"/>
+            <line x1="${sx}" y1="${-235 + by}" x2="${ex}" y2="${ey}" stroke="${shirt}" stroke-width="26" stroke-linecap="round"/>
+            <circle cx="${ex}" cy="${ey}" r="20" fill="${skin}" stroke="${OUT}" stroke-width="6"/>`; };
+  const mood = o.mood || "happy";
+  let face = "";
+  const ey = -352 + by;
+  if (mood === "sad") {
+    face += `<ellipse cx="-32" cy="${ey + 6}" rx="9" ry="12" fill="${OUT}"/><ellipse cx="32" cy="${ey + 6}" rx="9" ry="12" fill="${OUT}"/>
+             <path d="M-55 ${ey - 30} L-15 ${ey - 18} M55 ${ey - 30} L15 ${ey - 18}" stroke="${OUT}" stroke-width="7" stroke-linecap="round"/>
+             <path d="M-30 ${ey + 62} Q0 ${ey + 38} 30 ${ey + 62}" stroke="${OUT}" stroke-width="8" fill="none" stroke-linecap="round"/>
+             <path d="M42 ${ey + 22} q8 22 0 30 q-8 -8 0 -30" fill="#5BC0EB"/>`;
+  } else if (mood === "wow") {
+    face += `<circle cx="-32" cy="${ey}" r="13" fill="${OUT}"/><circle cx="32" cy="${ey}" r="13" fill="${OUT}"/>
+             <path d="M-52 ${ey - 34} Q-32 ${ey - 46} -14 ${ey - 34} M52 ${ey - 34} Q32 ${ey - 46} 14 ${ey - 34}" stroke="${OUT}" stroke-width="7" fill="none" stroke-linecap="round"/>
+             <ellipse cx="0" cy="${ey + 52}" rx="20" ry="24" fill="#7A1F2B" stroke="${OUT}" stroke-width="6"/>`;
+  } else {
+    face += `<path d="M-46 ${ey + 4} Q-32 ${ey - 14} -18 ${ey + 4} M18 ${ey + 4} Q32 ${ey - 14} 46 ${ey + 4}" stroke="${OUT}" stroke-width="8" fill="none" stroke-linecap="round"/>
+             <path d="M-40 ${ey + 36} Q0 ${ey + 86} 40 ${ey + 36} Z" fill="#7A1F2B" stroke="${OUT}" stroke-width="6" stroke-linejoin="round"/>
+             <path d="M-22 ${ey + 40} L22 ${ey + 40}" stroke="#fff" stroke-width="8"/>`;
+  }
+  face += `<circle cx="-58" cy="${ey + 30}" r="13" fill="#FF8A8A" opacity=".55"/><circle cx="58" cy="${ey + 30}" r="13" fill="#FF8A8A" opacity=".55"/>`;
+  if (o.glasses) face += `<g><rect x="-74" y="${ey - 22}" width="62" height="40" rx="14" fill="${OUT}"/><rect x="12" y="${ey - 22}" width="62" height="40" rx="14" fill="${OUT}"/><line x1="-12" y1="${ey - 8}" x2="12" y2="${ey - 8}" stroke="${OUT}" stroke-width="7"/><rect x="-64" y="${ey - 16}" width="18" height="8" rx="4" fill="#fff" opacity=".6"/></g>`;
+  const hairSvg = ve
+    ? [-60, -30, 0, 30, 60].map((hx, i) => `<circle cx="${hx}" cy="${-430 + by + (i % 2) * 10}" r="${38}" fill="${hair}"/>`).join("") + `<circle cx="-82" cy="${-395 + by}" r="26" fill="${hair}"/><circle cx="82" cy="${-395 + by}" r="26" fill="${hair}"/>`
+    : `<path d="M-96 ${-360 + by} Q-100 ${-462 + by} 0 ${-458 + by} Q100 ${-462 + by} 96 ${-360 + by} Q60 ${-410 + by} -10 ${-405 + by} Q-60 ${-402 + by} -96 ${-360 + by} Z" fill="${hair}"/>`;
+  const body = `
+    <rect x="-46" y="-115" width="36" height="110" rx="16" fill="${pants}" stroke="${OUT}" stroke-width="6"/>
+    <rect x="10" y="-115" width="36" height="110" rx="16" fill="${pants}" stroke="${OUT}" stroke-width="6"/>
+    <ellipse cx="-30" cy="-6" rx="34" ry="16" fill="#1b1b2f"/><ellipse cx="30" cy="-6" rx="34" ry="16" fill="#1b1b2f"/>
+    <g transform="translate(0,${by})">
+      <rect x="-78" y="-270" width="156" height="175" rx="54" fill="${shirt}" stroke="${OUT}" stroke-width="7"/>
+      ${flag(o.kind, 12, -235, 44, 30)}
+    </g>
+    ${arm(-66, aL)}${arm(66, aR)}
+    <circle cx="0" cy="${-352 + by}" r="98" fill="${skin}" stroke="${OUT}" stroke-width="7"/>
+    ${hairSvg}
+    <circle cx="0" cy="${-352 + by}" r="98" fill="none" stroke="${OUT}" stroke-width="7"/>
+    ${face}`;
+  return g(body, `translate(${x},${y}) scale(${sc})`);
+}
+
+function coinStack(x, y, n, sc = 1, dropK = 1) {
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const appear = clamp(dropK * n - i);       // drop-in sequence
+    if (appear <= 0) break;
+    const off = (1 - eob(appear)) * -220;
+    s += `<g transform="translate(0,${off})" opacity="${Math.min(1, appear * 3)}"><ellipse cx="0" cy="${-i * 16}" rx="62" ry="20" fill="#E0A21B" stroke="${OUT}" stroke-width="5"/><ellipse cx="0" cy="${-i * 16 - 7}" rx="62" ry="20" fill="#FFC83D" stroke="${OUT}" stroke-width="5"/></g>`;
+  }
+  return g(s, `translate(${x},${y}) scale(${sc})`);
+}
+
+function moneyBag(x, y, sc) {
+  return g(`<path d="M-70 0 Q-95 -120 -30 -150 L-45 -185 Q0 -200 45 -185 L30 -150 Q95 -120 70 0 Z" fill="#7BC67E" stroke="${OUT}" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="-40" y="-162" width="80" height="16" rx="8" fill="#4E8F52" stroke="${OUT}" stroke-width="5"/>
+            ${txt(0, -40, "$", 92, "#fff", { stroke: OUT, sw: 8 })}`, `translate(${x},${y}) scale(${sc})`);
+}
+
+function pumpJack(x, y, ang, sc = 1, broken = false) {
+  const beam = `<g transform="rotate(${ang})">
+     <rect x="-230" y="-18" width="400" height="36" rx="12" fill="#F28C28" stroke="${OUT}" stroke-width="7"/>
+     <path d="M-230 -18 Q-300 -10 -290 70 L-240 70 Q-245 20 -230 18 Z" fill="#F28C28" stroke="${OUT}" stroke-width="7" stroke-linejoin="round"/>
+     <rect x="140" y="-50" width="90" height="100" rx="16" fill="#3C4A5C" stroke="${OUT}" stroke-width="7"/></g>`;
+  const headX = -265 * Math.cos(ang * Math.PI / 180), headY = -265 * Math.sin(ang * Math.PI / 180) + 70;
+  return g(`
+    <rect x="-360" y="150" width="600" height="40" rx="10" fill="#3C4A5C" stroke="${OUT}" stroke-width="7"/>
+    <path d="M-80 160 L0 -10 L80 160" fill="none" stroke="#3C4A5C" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M-80 160 L0 -10 L80 160" fill="none" stroke="${OUT}" stroke-width="7" stroke-linejoin="round" opacity=".5"/>
+    <line x1="${-headX}" y1="${headY}" x2="${-265}" y2="150" stroke="${OUT}" stroke-width="8"/>
+    <rect x="-290" y="120" width="50" height="40" fill="#5D6D7E" stroke="${OUT}" stroke-width="6"/>
+    <g transform="translate(0,-10)">${beam}</g>
+    <circle cx="0" cy="-10" r="16" fill="#FFCC00" stroke="${OUT}" stroke-width="6"/>
+    ${broken ? `<path d="M-120 -60 l30 30 m0 -30 l-30 30" stroke="#E63946" stroke-width="10" stroke-linecap="round"/>` : ""}`,
+    `translate(${x},${y}) scale(${sc})`);
+}
+
+function barrel(x, y, rot, sc = 1) {
+  return g(`<rect x="-45" y="-60" width="90" height="120" rx="16" fill="#1F1F1F" stroke="${OUT}" stroke-width="6"/>
+            <rect x="-45" y="-30" width="90" height="12" fill="#F28C28"/><rect x="-45" y="18" width="90" height="12" fill="#F28C28"/>
+            <ellipse cx="0" cy="-60" rx="45" ry="10" fill="#333" stroke="${OUT}" stroke-width="5"/>`,
+    `translate(${x},${y}) rotate(${rot}) scale(${sc})`);
+}
+
+function star(cx, cy, r, fill = "#FFCC00", rot = 0) {
+  let p = "";
+  for (let i = 0; i < 10; i++) {
+    const a = (i * 36 - 90 + rot) * Math.PI / 180, rr = i % 2 ? r * 0.45 : r;
+    p += `${i ? "L" : "M"}${cx + Math.cos(a) * rr} ${cy + Math.sin(a) * rr}`;
+  }
+  return `<path d="${p}Z" fill="${fill}"/>`;
+}
+
+function bgGrad(id, a, b) {
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#${id})"/>`;
+}
+const ground = (c, y = 1250) => `<rect x="0" y="${y}" width="1080" height="${1920 - y}" fill="${c}"/><rect x="0" y="${y}" width="1080" height="10" fill="${OUT}" opacity=".25"/>`;
+
+// ---------- scenes (lt = local time, d = duration) ----------
+const S = {};
+S.hook = (lt, d) => {
+  const pop = eob(prog(lt, 0, .45));
+  let s = bgGrad("gh", "#9AD8FF", "#E8F7FF") + `<circle cx="900" cy="330" r="${90 + 6 * Math.sin(lt * 3)}" fill="#FFE066"/>` + ground("#8BD17C");
+  s += g(txt(540, 330, "1970", 230, "#fff", { stroke: OUT, sw: 18 }), `translate(540,250) scale(${pop}) translate(-540,-250)`);
+  s += g(txt(540, 440, "¿QUIÉN ERA MÁS RICO?", 74, "#FFCC00", { stroke: OUT, sw: 14 }), "", prog(lt, .4, .8));
+  const k = prog(lt, .3, 2.2);
+  s += coinStack(250, 1235, 14, 1, k) + coinStack(830, 1235, 10, 1, k);
+  const hv = clamp(k * 14, 0, 14) * 16, he = clamp(k * 10, 0, 10) * 16;
+  s += person(250, 1250 - hv - 20, 0.95, { kind: "ve", mood: "happy", glasses: lt > 1.6, bounce: Math.abs(Math.sin(lt * 6)) * 18, armL: 210, armR: -60 });
+  s += person(830, 1250 - he - 20, 0.95, { kind: "es", mood: lt > 2 ? "wow" : "happy", armL: 150, armR: 30 });
+  s += g(txt(250, 1345, "VENEZUELA", 62, "#FFCC00", { stroke: OUT, sw: 12 }) + txt(830, 1345, "ESPAÑA", 62, "#E63946", { stroke: "#fff", sw: 12 }), "", prog(lt, 1, 1.4));
+  return s;
+};
+S.petroleo = (lt, d) => {
+  let s = bgGrad("gp", "#FF9F5A", "#FFE3B3") + `<circle cx="540" cy="560" r="170" fill="#FFD166" opacity=".8"/>` + ground("#E0B070", 1300);
+  s += g(txt(540, 300, "PETRÓLEO", 150, "#1F1F1F", { stroke: "#fff", sw: 16 }), `translate(540,250) scale(${eob(prog(lt, 0, .4))}) translate(-540,-250)`);
+  s += g(txt(540, 400, "= PLATA QUE ENTRA", 66, "#fff", { stroke: OUT, sw: 12 }), "", prog(lt, 1.2, 1.6));
+  s += pumpJack(360, 1110, 16 * Math.sin(lt * 3.2), 1.05);
+  // barrels rolling to the right
+  for (let i = 0; i < 4; i++) {
+    const p = ((lt * 0.45 + i * 0.25) % 1);
+    s += barrel(470 + p * 500, 1240, p * 360, 0.75);
+  }
+  // coins flying up into the bag
+  for (let i = 0; i < 6; i++) {
+    const p = ((lt * 0.7 + i / 6) % 1);
+    const cx = lerp(700, 880, p), cy = 1180 - Math.sin(p * Math.PI) * 420 - p * 40;
+    s += `<g opacity="${p < .9 ? 1 : (1 - p) * 10}"><ellipse cx="${cx}" cy="${cy}" rx="${30 * Math.abs(Math.cos(lt * 8 + i))}" ry="30" fill="#FFC83D" stroke="${OUT}" stroke-width="5"/></g>`;
+  }
+  s += moneyBag(880, 1180, 0.9 + 0.35 * prog(lt, 0, d));
+  s += person(150, 1310, 0.62, { kind: "ve", mood: "happy", bounce: Math.abs(Math.sin(lt * 7)) * 14, armL: 230, armR: -50 });
+  return s;
+};
+S.grafico = (lt, d) => {
+  let s = `<rect width="1080" height="1920" fill="#0E1A2B"/>`;
+  // year clock: race to 1983 by 1.3s, hold to 2.6s, then to 2022 by d-0.6
+  const yr = lt < 1.3 ? lerp(1950, 1983, eio(lt / 1.3)) : lt < 2.6 ? 1983 : lerp(1983, 2022, eio(prog(lt, 2.6, d - .6)));
+  const X0 = 110, X1 = 900, Y0 = 1240, Y1 = 600, VMAX = 36000;
+  const px = y => X0 + (y - 1950) / 72 * (X1 - X0), py = v => Y0 - v / VMAX * (Y0 - Y1);
+  for (const v of [10000, 20000, 30000]) s += `<line x1="${X0}" x2="${X1}" y1="${py(v)}" y2="${py(v)}" stroke="#22324A" stroke-width="3"/>` + txt(X0 - 14, py(v) + 10, (v / 1000) + "k", 30, "#7D8BA3", { font: "Fira Sans", anchor: "end" });
+  for (const y of [1950, 1970, 1990, 2010]) s += txt(px(y), Y0 + 50, y, 30, "#7D8BA3", { font: "Fira Sans" });
+  const series = (arr, col) => {
+    let p = "", n = Math.floor(yr - 1950);
+    for (let i = 0; i <= n; i++) p += `${i ? "L" : "M"}${px(1950 + i)} ${py(arr[i])}`;
+    const f = yr - 1950 - n, vv = n < 72 ? lerp(arr[n], arr[n + 1], f) : arr[72];
+    p += `L${px(yr)} ${py(vv)}`;
+    return { path: `<path d="${p}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`, x: px(yr), y: py(vv), v: vv };
+  };
+  const a = series(DATA.ve, "#FFCC00"), b = series(DATA.es, "#E63946");
+  s += a.path + b.path;
+  s += flag("ve", a.x + 18, a.y - 16, 48, 32) + flag("es", b.x + 18, b.y - 16, 48, 32);
+  s += `<circle cx="${a.x}" cy="${a.y}" r="14" fill="#FFCC00" stroke="#0E1A2B" stroke-width="5"/><circle cx="${b.x}" cy="${b.y}" r="14" fill="#E63946" stroke="#0E1A2B" stroke-width="5"/>`;
+  if (lt > 1.2 && lt < 3.4) {
+    const k = prog(lt, 1.2, 1.6), cx = px(1983), cy = py(DATA.es[33]);
+    s += `<circle cx="${cx}" cy="${cy}" r="${30 + 60 * k}" fill="none" stroke="#fff" stroke-width="6" opacity="${1 - k * .6}"/>`;
+    s += g(`<rect x="${cx - 320}" y="${cy - 230}" width="640" height="110" rx="24" fill="#E63946" stroke="#fff" stroke-width="6"/>` + txt(cx, cy - 155, "1983: ESPAÑA PASA ADELANTE", 46, "#fff"), "", prog(lt, 1.3, 1.6) * (1 - prog(lt, 3.1, 3.4)));
+  }
+  s += txt(540, 330, Math.floor(yr), 200, "#fff", { stroke: "#0E1A2B", sw: 1 });
+  s += txt(540, 420, "INGRESO POR PERSONA (US$ DE 2011)", 44, "#7D8BA3");
+  s += txt(300, 1400, "VENEZUELA " + fmt(a.v), 52, "#FFCC00") + txt(780, 1400, "ESPAÑA " + fmt(b.v), 52, "#E63946");
+  return s;
+};
+S.europa = (lt, d) => {
+  let s = bgGrad("ge", "#1B3FA0", "#3E6BE0") + ground("#2A2F5A", 1290);
+  // skyline rising
+  const B = [[60, 120, 330], [190, 110, 460], [310, 140, 380], [460, 120, 560], [590, 130, 420], [730, 120, 510], [860, 160, 360]];
+  B.forEach(([x, w, h], i) => {
+    const hh = h * eob(prog(lt, .6 + i * .12, 1.4 + i * .12));
+    s += `<rect x="${x}" y="${1290 - hh}" width="${w}" height="${hh}" fill="#22306E" stroke="${OUT}" stroke-width="5"/>`;
+    for (let wy = 1290 - hh + 30; wy < 1270; wy += 60) for (let wx = x + 22; wx < x + w - 30; wx += 44) s += `<rect x="${wx}" y="${wy}" width="22" height="30" fill="#FFE066" opacity=".75"/>`;
+  });
+  // stars ring assembling
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * 2 * Math.PI - Math.PI / 2, k = eob(prog(lt, .1 + i * .07, .7 + i * .07));
+    const tx = 540 + Math.cos(a) * 210, ty = 620 + Math.sin(a) * 210;
+    const sx = 540 + Math.cos(a) * 900, sy = 620 + Math.sin(a) * 900;
+    s += star(lerp(sx, tx, k), lerp(sy, ty, k), 34, "#FFCC00", lt * 40);
+  }
+  s += g(txt(540, 660, "1986", 120, "#fff", { stroke: OUT, sw: 12 }), `translate(540,620) scale(${eob(prog(lt, .9, 1.3))}) translate(-540,-620)`);
+  s += g(txt(540, 230, "ESPAÑA ENTRA A", 70, "#fff", { stroke: OUT, sw: 12 }) + txt(540, 315, "LA COMUNIDAD EUROPEA", 70, "#FFCC00", { stroke: OUT, sw: 12 }), "", prog(lt, 1.4, 1.8));
+  s += person(540, 1300, 0.78, { kind: "es", mood: "happy", bounce: Math.abs(Math.sin(lt * 6)) * 40, armL: 220, armR: -40 });
+  // rising arrow
+  return s;
+};
+S.caida = (lt, d) => {
+  let s = bgGrad("gc", "#4A4E5A", "#7C808C") + ground("#5E5448", 1290);
+  for (let i = 0; i < 40; i++) {           // rain
+    const x = (i * 97) % 1080, y = ((lt * 900 + i * 173) % 1400) + 100;
+    s += `<line x1="${x}" y1="${y}" x2="${x - 12}" y2="${y + 50}" stroke="#AFC6DD" stroke-width="4" opacity=".5"/>`;
+  }
+  s += pumpJack(760, 1150, 22, 0.8, true);
+  const k = eio(prog(lt, 3.6, d - 1.0));      // drop happens on "desde 2013..."
+  const n = Math.round(lerp(18, 5, k));
+  s += coinStack(300, 1290, n, 1);
+  s += person(300, 1290 - n * 16 - 24, 0.8, { kind: "ve", mood: lt > 3.8 ? "sad" : "wow", armL: 120, armR: 60 });
+  s += g(txt(540, 330, "2013 → 2022", 90, "#fff", { stroke: OUT, sw: 12 }), "", prog(lt, 3.4, 3.8));
+  s += g(txt(540, 640, `−${Math.round(71 * k)}%`, 260, "#FF4D5E", { stroke: "#fff", sw: 16 }), `translate(540,560) scale(${0.8 + 0.2 * eob(prog(lt, 3.6, 4))}) translate(-540,-560)`, prog(lt, 3.6, 3.9));
+  s += g(txt(540, 740, "INGRESO POR PERSONA", 56, "#fff", { stroke: OUT, sw: 10 }), "", prog(lt, 3.8, 4.2));
+  s += g(txt(540, 330, "TODO DEPENDÍA DEL PETRÓLEO", 64, "#FFCC00", { stroke: OUT, sw: 12 }), "", prog(lt, 0.2, .5) * (1 - prog(lt, 3.2, 3.4)));
+  return s;
+};
+S.final = (lt, d) => {
+  let s = bgGrad("gf", "#FFF4E0", "#FFE2B8") + ground("#F4C27A", 1290);
+  s += g(txt(540, 360, "HOY", 110, "#1b1b2f"), "", prog(lt, 0, .3));
+  s += g(txt(540, 560, "6 VECES", 200, "#E63946", { stroke: OUT, sw: 14 }), `translate(540,480) scale(${eob(prog(lt, .4, .9))}) translate(-540,-480)`);
+  s += g(txt(540, 650, "MÁS RICO EL ESPAÑOL", 66, "#1b1b2f"), "", prog(lt, .7, 1));
+  for (let i = 0; i < 6; i++) s += g(moneyBag(0, 0, .55), `translate(${480 + (i % 3) * 120},${1290 - Math.floor(i / 3) * 110}) scale(${eob(prog(lt, .6 + i * .12, 1 + i * .12))})`);
+  s += g(moneyBag(0, 0, .55), `translate(200,1290) scale(${eob(prog(lt, .5, .9))})`);
+  s += person(200, 1180, 0.55, { kind: "ve", mood: "sad", armL: 120, armR: 60 });
+  s += person(900, 1290, 0.55, { kind: "es", mood: "wow", bounce: Math.abs(Math.sin(lt * 5)) * 16, armL: 210, armR: -30 });
+  const ck = prog(lt, 2.3, 2.7);
+  s += g(`<rect x="140" y="760" width="800" height="120" rx="30" fill="#1b1b2f"/>` + txt(540, 842, "¿CÓMO PUDO PASAR?", 70, "#FFCC00"), `translate(540,820) scale(${eob(ck)}) translate(-540,-820)`, ck > 0 ? 1 : 0);
+  return s;
+};
+
+// ---------- captions ----------
+function captionChunks(sc) {
+  const words = sc.caption.split(" ");
+  const chunks = []; let cur = [];
+  for (const w of words) { cur.push(w); if (cur.join(" ").length > 16 || /[.?!,]$/.test(w)) { chunks.push(cur.join(" ")); cur = []; } }
+  if (cur.length) chunks.push(cur.join(" "));
+  const total = chunks.reduce((a, c) => a + c.length + 4, 0);
+  let t0 = sc.start; const out = [];
+  for (const c of chunks) { const dd = sc.speech * (c.length + 4) / total; out.push({ text: c, a: t0, b: t0 + dd }); t0 += dd; }
+  return out;
+}
+const CAPS = TIM.scenes.flatMap(captionChunks);
+
+function caption(t) {
+  const c = CAPS.find(c => t >= c.a && t < c.b + 0.08);
+  if (!c) return "";
+  const k = eob(prog(t, c.a, c.a + .12));
+  return g(txt(540, 1500, c.text.toUpperCase(), 76, "#fff", { stroke: "#000", sw: 16 }), `translate(540,1475) scale(${0.85 + 0.15 * k}) translate(-540,-1475)`);
+}
+
+window.renderFrame = function (t) {
+  const sc = TIM.scenes;
+  let i = sc.length - 1;
+  for (let j = 0; j < sc.length; j++) { const st = j === 0 ? 0 : sc[j].start - 0.15; if (t >= st) i = j; }
+  const cur = sc[i], st = i === 0 ? 0 : cur.start - 0.15, en = i === sc.length - 1 ? TIM.total : sc[i + 1].start - 0.15;
+  let s = S[cur.key](t - st, en - st);
+  // whip transition: white flash at each cut
+  const since = t - st;
+  if (i > 0 && since < 0.12) s += `<rect width="1080" height="1920" fill="#fff" opacity="${1 - since / 0.12}"/>`;
+  s += caption(t);
+  s += `<rect x="0" y="0" width="${1080 * t / TIM.total}" height="10" fill="#FFCC00"/>`;
+  document.getElementById("s").innerHTML = s;
+  return true;
+};
+renderFrame(0);
+</script>
+</body></html>
