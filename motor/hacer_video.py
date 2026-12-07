@@ -102,6 +102,8 @@ def validar(V, forzar=False):
             errores.append(f"[{e['key']}] escena '{tipo}' no existe (hay: {', '.join(sorted(tipos))})")
         p = e.get("params", {})
         for k, v in p.items():
+            if k in VISIBLES and k != "items":     # textos en pantalla ("HOY") no son códigos de país
+                continue
             vals = v if isinstance(v, list) else [v]
             for x in vals:
                 codes = [x] if isinstance(x, str) else [x.get("pais")] if isinstance(x, dict) else []

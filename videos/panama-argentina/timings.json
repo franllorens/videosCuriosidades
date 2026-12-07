@@ -1,0 +1,258 @@
+{
+ "total": 41.53,
+ "voice": "co_h1",
+ "scenes": [
+  {
+   "key": "hook",
+   "start": 0.35,
+   "speech": 3.4,
+   "caption": "Hoy, un panameño promedio es más rico que un argentino.",
+   "caps": [
+    {
+     "text": "Hoy,",
+     "a": 0.35,
+     "b": 0.67
+    },
+    {
+     "text": "un panameño promedio",
+     "a": 0.67,
+     "b": 1.85
+    },
+    {
+     "text": "es más rico que un",
+     "a": 1.85,
+     "b": 3.25
+    },
+    {
+     "text": "argentino.",
+     "a": 3.25,
+     "b": 3.75
+    }
+   ],
+   "marks": {},
+   "match": 1.0,
+   "end": 4.15
+  },
+  {
+   "key": "pasado",
+   "start": 4.15,
+   "speech": 6.74,
+   "caption": "Pero en 1950, era todo lo contrario. Argentina era 3 veces más rica, y Panamá estaba en el puesto 13 de Latinoamérica.",
+   "caps": [
+    {
+     "text": "Pero en 1950,",
+     "a": 4.15,
+     "b": 5.05
+    },
+    {
+     "text": "era todo lo contrario.",
+     "a": 5.05,
+     "b": 6.51
+    },
+    {
+     "text": "Argentina era 3 veces",
+     "a": 6.51,
+     "b": 7.91
+    },
+    {
+     "text": "más rica,",
+     "a": 7.91,
+     "b": 8.39
+    },
+    {
+     "text": "y Panamá estaba en",
+     "a": 8.39,
+     "b": 9.37
+    },
+    {
+     "text": "el puesto 13 de Latinoamérica.",
+     "a": 9.37,
+     "b": 10.89
+    }
+   ],
+   "marks": {
+    "argentina": 6.79,
+    "trece": 9.75
+   },
+   "match": 1.0,
+   "end": 11.64
+  },
+  {
+   "key": "canal",
+   "start": 11.64,
+   "speech": 7.32,
+   "caption": "¿Qué tiene Panamá? Un canal, por donde pasan barcos de todo el mundo. Y en 1999, pasó a manejarlo por completo.",
+   "caps": [
+    {
+     "text": "¿Qué tiene Panamá?",
+     "a": 11.64,
+     "b": 12.52
+    },
+    {
+     "text": "Un canal,",
+     "a": 12.52,
+     "b": 13.34
+    },
+    {
+     "text": "por donde pasan barcos",
+     "a": 13.34,
+     "b": 14.46
+    },
+    {
+     "text": "de todo el mundo.",
+     "a": 14.46,
+     "b": 15.2
+    },
+    {
+     "text": "Y en 1999,",
+     "a": 15.2,
+     "b": 16.86
+    },
+    {
+     "text": "pasó a manejarlo por",
+     "a": 16.86,
+     "b": 18.54
+    },
+    {
+     "text": "completo.",
+     "a": 18.54,
+     "b": 18.96
+    }
+   ],
+   "marks": {
+    "año": 16.32
+   },
+   "match": 1.0,
+   "end": 19.78
+  },
+  {
+   "key": "grafico",
+   "start": 19.78,
+   "speech": 5.84,
+   "caption": "Desde el 2000, su ingreso por persona se multiplicó por más de 2. Y en 2014, pasó a Argentina.",
+   "caps": [
+    {
+     "text": "Desde el 2000,",
+     "a": 19.78,
+     "b": 20.6
+    },
+    {
+     "text": "su ingreso por persona",
+     "a": 20.6,
+     "b": 21.74
+    },
+    {
+     "text": "se multiplicó por",
+     "a": 21.74,
+     "b": 22.64
+    },
+    {
+     "text": "más de 2.",
+     "a": 22.64,
+     "b": 23.18
+    },
+    {
+     "text": "Y en 2014,",
+     "a": 23.18,
+     "b": 24.8
+    },
+    {
+     "text": "pasó a Argentina.",
+     "a": 24.8,
+     "b": 25.62
+    }
+   ],
+   "marks": {
+    "pausa": 24.8
+   },
+   "match": 1.0,
+   "end": 26.41
+  },
+  {
+   "key": "estancada",
+   "start": 26.41,
+   "speech": 3.62,
+   "caption": "Mientras tanto, el ingreso de un argentino hoy es más bajo que en 2011.",
+   "caps": [
+    {
+     "text": "Mientras tanto,",
+     "a": 26.41,
+     "b": 27.09
+    },
+    {
+     "text": "el ingreso de un argentino",
+     "a": 27.09,
+     "b": 28.39
+    },
+    {
+     "text": "hoy es más bajo que",
+     "a": 28.39,
+     "b": 29.37
+    },
+    {
+     "text": "en 2011.",
+     "a": 29.37,
+     "b": 30.03
+    }
+   ],
+   "marks": {
+    "cambio": 27.25
+   },
+   "match": 0.976,
+   "end": 30.59
+  },
+  {
+   "key": "final",
+   "start": 30.59,
+   "speech": 9.02,
+   "caption": "Hoy, Panamá tiene el ingreso por persona más alto de Latinoamérica. ¿Qué país crees que será el próximo en pasar a Argentina? Escríbelo en los comentarios.",
+   "caps": [
+    {
+     "text": "Hoy,",
+     "a": 30.59,
+     "b": 31.79
+    },
+    {
+     "text": "Panamá tiene el ingreso",
+     "a": 31.79,
+     "b": 32.87
+    },
+    {
+     "text": "por persona más alto",
+     "a": 32.87,
+     "b": 33.87
+    },
+    {
+     "text": "de Latinoamérica.",
+     "a": 33.87,
+     "b": 34.73
+    },
+    {
+     "text": "¿Qué país crees que",
+     "a": 34.73,
+     "b": 36.47
+    },
+    {
+     "text": "será el próximo en",
+     "a": 36.47,
+     "b": 37.29
+    },
+    {
+     "text": "pasar a Argentina?",
+     "a": 37.29,
+     "b": 37.95
+    },
+    {
+     "text": "Escríbelo en los comentarios.",
+     "a": 37.95,
+     "b": 39.61
+    }
+   ],
+   "marks": {
+    "pregunta": 35.89
+   },
+   "match": 0.976,
+   "end": 41.53
+  }
+ ]
+}

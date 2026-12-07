@@ -139,8 +139,8 @@ S.cifra = (lt, d, p) => {
   s += coinStack(300, 1290, n, 1);
   s += person(300, 1290 - n * 16 - 24, 0.8, { pais: p.pais, mood: lt > b + .2 ? (baja ? "sad" : "happy") : "wow", armL: baja ? 120 : 220, armR: baja ? 60 : -40, bounce: !baja && lt > b ? Math.abs(Math.sin(lt * 6)) * 20 : 0 });
   if (p.rango) s += g(txt(540, 330, p.rango, 90, "#fff", { stroke: OUT, sw: 12 }), "", prog(lt, b - .2, b + .2));
-  const v = Math.round(Math.abs(p.valor) * k), sign = baja ? "−" : "+";
-  s += g(txt(540, 640, `${sign}${num(v)}${p.sufijo ?? "%"}`, 260, baja ? "#FF4D5E" : "#2EC27E", { stroke: "#fff", sw: 16 }), `translate(540,560) scale(${0.8 + 0.2 * eob(prog(lt, b, b + .4))}) translate(-540,-560)`, prog(lt, b, b + .3));
+  const dec = p.dec ?? 0, v = Math.round(Math.abs(p.valor) * k * 10 ** dec) / 10 ** dec, sign = baja ? "−" : "+";
+  s += g(txt(540, 640, `${sign}${num(v, dec)}${p.sufijo ?? "%"}`, 260, baja ? "#FF4D5E" : "#2EC27E", { stroke: "#fff", sw: 16 }), `translate(540,560) scale(${0.8 + 0.2 * eob(prog(lt, b, b + .4))}) translate(-540,-560)`, prog(lt, b, b + .3));
   if (p.etiqueta) s += g(txt(540, 740, up(p.etiqueta), 56, "#fff", { stroke: OUT, sw: 10 }), "", prog(lt, b + .2, b + .6));
   if (p.aviso) s += g(txt(540, 330, up(p.aviso), 64, "#FFCC00", { stroke: OUT, sw: 12 }), "", prog(lt, 0.2, .5) * (1 - prog(lt, b - .4, b - .2)));
   return s;
@@ -218,6 +218,12 @@ S.multitud = (lt, d, p) => {
 S.podio = (lt, d, p) => {
   let s = bgGrad("gpo", p.fondo || "#3A0CA3", "#7209B7") + ground("#240046", 1290);
   s += g(txt(540, 280, up(p.titulo || ""), 84, "#fff", { stroke: OUT, sw: 12 }), "", prog(lt, 0, .3));
+  if (p.subtitulo) s += g(txt(540, 350, up(p.subtitulo), 40, "#E0C3FC", { font: "Fira Sans", weight: 600 }), "", prog(lt, .2, .5));
+  if (p.pregunta) {
+    const tq = M("pregunta", d - 3), kq = eob(prog(lt, tq, tq + .4));
+    s += g(`<rect x="140" y="400" width="800" height="110" rx="30" fill="${OUT}"/>` + txt(540, 478, p.pregunta, 62, "#FFD60A"),
+      `translate(540,455) scale(${kq}) translate(-540,-455)`, prog(lt, tq, tq + .1));
+  }
   const pos = [[540, 380, 0], [230, 270, 1], [850, 190, 2]], cols = ["#FFD60A", "#CED4DA", "#CD7F32"];
   [2, 1, 0].forEach((rank, j) => {
     const [x, h] = pos[rank], code = p.items[rank]; if (!code) return;

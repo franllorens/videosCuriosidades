@@ -13,11 +13,11 @@ Países siempre por ISO3 (`motor/paises.json`).
 | `petroleo` | riqueza por un recurso: pozo, barriles, monedas a la bolsa | `pais`, `titulo`, `subtitulo`, `cielo` | — |
 | `grafico` | líneas que avanzan año a año, se frenan en el año clave con un cartel | `series: [ISO3…]` (2–3), `fuente` (p. ej. `pib_pc`), `desde`, `hasta`, `pausa` (año clave), `etiqueta`, `unidad`, `miles` | `pausa`: llega al año clave |
 | `hito` | un año que cambia todo (tratado, reforma, mundial) | `año`, `linea1`, `linea2`, `pais`, `decor`: estrellas\|confeti\|ninguno, `edificios`, `fondo: [color, color]` | — |
-| `cifra` | un número grande que cuenta (caída o subida) y el personaje reacciona | `pais`, `valor` (negativo = caída, lluvia, cara triste; positivo = sol, festejo), `sufijo` ("%"), `rango` ("2013 → 2022"), `etiqueta`, `aviso` (texto antes del golpe), `objeto`: pozo\|ninguno, `monedas: [desde, hasta]` | `cambio`: arranca la cuenta |
+| `cifra` | un número grande que cuenta (caída o subida) y el personaje reacciona | `pais`, `valor` (negativo = caída, lluvia, cara triste; positivo = sol, festejo), `sufijo` ("%"), `dec` (decimales), `rango` ("2013 → 2022"), `etiqueta`, `aviso` (texto antes del golpe), `objeto`: pozo\|ninguno, `monedas: [desde, hasta]` | `cambio`: arranca la cuenta |
 | `veces` | cierre: "X VECES MÁS…" con bolsas de dinero y pregunta | `ganador`, `perdedor`, `titulo` ("HOY"), `numero` ("6 veces"), `texto`, `pregunta`, `bolsas: [perdedor, ganador]` | `pregunta` |
 | `barras` | comparar 3–7 países en un año | `titulo`, `subtitulo`, `items: [{pais, valor, texto?}]` (de `datos.py ranking`), `resaltar` (ISO3), `dec`, `prefijo`, `sufijo`, `fondo` | `resaltar` |
 | `multitud` | población: dos grupos de personitas proporcionales | `a`, `b`, `valores: [va, vb]`, `titulo`, `año`, `unidad` ("MILLONES"), `divisor` (1e6), `dec` | `cuenta` |
-| `podio` | ranking 1-2-3 con personajes | `titulo`, `items: [1.º, 2.º, 3.º]`, `textos` opcionales | — |
+| `podio` | ranking 1-2-3 con personajes | `titulo`, `subtitulo`, `items: [1.º, 2.º, 3.º]`, `pregunta` (cartel para comentar), `textos` opcionales (caen en la zona del subtítulo: evitalos) | `pregunta` |
 | `calendario` | paso del tiempo entre dos años | `desde`, `hasta`, `texto`, `pais` opcional | — |
 
 Los valores de `items`, `valores` y `valor` tienen que salir de `datos.json` (la validación lo controla).

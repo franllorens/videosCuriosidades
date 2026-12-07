@@ -62,7 +62,9 @@ tema → datos verificados → guion → escenas → voz → MP4 + descripción.
 - Corea del Sur pasa a Brasil (1983), a México (1986) y a Argentina (1988). 1950→2022: Corea ×41,4, Argentina ×2,30.
   En 1950 Argentina era 7,96× más rica que Corea; en 2022 Corea es 2,26× más rica. Exportaciones de Corea
   2,6 % → 27,7 % del PBI (1960→1980); I+D 2023: Corea 4,94 % vs Argentina 0,60 % (Banco Mundial).
-- Panamá pasa a Argentina en 2016. En 1950 Argentina era 3,0× más rica.
+- Panamá pasa a Argentina en **2014** (no 2016: Maddison 2023) y no vuelve a quedar atrás. En 1950 Argentina era 3,08×
+  más rica y Panamá era 13.º de 20 países latinoamericanos; en 2022 es 1.º (Puerto Rico, territorio de EE. UU., queda afuera).
+  Argentina 2011→2022: −8,6 % (su máximo fue 2011).
 - Rep. Dominicana pasa a Brasil en 2017.
 - Población (Banco Mundial): Colombia pasa a Argentina (1992) y a España (2014); Perú pasa a Venezuela (2016),
   Venezuela pierde habitantes desde 2016.
@@ -75,5 +77,5 @@ con todo (Chatterbox fija su versión de torch; la primera corrida baja ~3 GB de
 1. ~~Voz natural gratis~~ (`motor/voz.py`) (hecho: Chatterbox + Whisper).
 2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). ~~Elegir voz del canal~~ (co_h1).
 3. ~~Convertir el pipeline en una skill~~ (hecho: `video-datos-latam`; Venezuela vs España migrado a `videos/`).
-4. Producir los demás videos de la prueba en el formato animado: ~~Corea~~ (`videos/corea-argentina`), Panamá,
+4. Producir los demás videos de la prueba en el formato animado: ~~Corea~~ (`videos/corea-argentina`), ~~Panamá~~ (`videos/panama-argentina`),
    Población, sueldo mínimo.

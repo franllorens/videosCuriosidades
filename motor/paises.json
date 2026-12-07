@@ -982,5 +982,39 @@
   "piel": "#F0C8A4",
   "pelo": "#2A1B12",
   "peinado": "lacio"
+ },
+ "HTI": {
+  "nombre": "Haití",
+  "alias": [
+   "haiti"
+  ],
+  "bandera": {
+   "franjas": [
+    "#00209F",
+    "#D21034"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "rect",
+     "x": 38,
+     "y": 22,
+     "w": 24,
+     "h": 22,
+     "c": "#FFFFFF"
+    },
+    {
+     "t": "circ",
+     "x": 50,
+     "y": 34,
+     "r": 5,
+     "c": "#016A16"
+    }
+   ]
+  },
+  "camisa": "#00209F",
+  "piel": "#5C3A21",
+  "pelo": "#1A120C",
+  "peinado": "rulos"
  }
 }
