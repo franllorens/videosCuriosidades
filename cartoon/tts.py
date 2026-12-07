@@ -8,7 +8,7 @@ Después se rearman las pausas según la puntuación del guion; eso también bor
 modelo a veces mete entre frases. Cada recorte se verifica con Whisper y se descarta si tapa una palabra.
 
 Entrada: cartoon/guion.json (ver ese archivo). Salida: cartoon/voice.wav + cartoon/timings.json.
-Uso: python3 tts.py [voz] [guion.json]      voz = archivo en voces/ (por defecto: pineda)
+Uso: python3 tts.py [voz] [guion.json]      voz = archivo en voces/ (por defecto: co_h1, la voz del canal)
 CPU: ~4-5 s de cómputo por segundo de audio. Con GPU NVIDIA usa CUDA solo.
 
 Consejos de guion (para que suene fluido):
@@ -23,7 +23,7 @@ import sys, json, re, difflib, unicodedata
 import numpy as np, soundfile as sf
 from num2words import num2words
 
-VOICE = sys.argv[1] if len(sys.argv) > 1 else "pineda"
+VOICE = sys.argv[1] if len(sys.argv) > 1 else "co_h1"
 GUION = sys.argv[2] if len(sys.argv) > 2 else _os.path.join(ROOT, "cartoon", "guion.json")
 REF = _os.path.join(ROOT, "voces", f"{VOICE}.wav")
 LEAD_IN, TAIL, TAKE_GAP = 0.35, 1.6, 0.45

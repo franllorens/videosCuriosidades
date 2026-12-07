@@ -17,7 +17,9 @@ código; la voz se genera con TTS.
 - **Voz (decidido 7 dic 2026):** tiene que ser **gratis y sin límite**, porque el canal se automatiza y se hacen
   muchos videos por día. **Nada de ElevenLabs, Kie ni APIs pagas o con cuota diaria.** Kokoro se descartó por
   sonar artificial. Se usa **Chatterbox Multilingual** (Resemble AI, licencia MIT, corre local) clonando una voz de
-  referencia de dominio público con acento latino neutro (`voces/`, ver `voces/CREDITOS.md`). Whisper local
+  referencia con acento latino neutro. **Voz del canal: `voces/co_h1.wav`** (elegida por Francisco el 7 dic 2026;
+  hablante colombiano del dataset de Google, CC BY-SA 4.0 → poner la atribución de `voces/CREDITOS.md` en la
+  descripción de cada video). `pineda` y `tux` quedan como alternativas. Whisper local
   (faster-whisper) verifica que la voz dijo el guion (reintenta si no coincide ≥ 88 %) y da los tiempos por
   palabra para los subtítulos.
 - **Datos:** siempre verificados contra la fuente y citados en pantalla. Nada de cifras de memoria.
@@ -31,7 +33,7 @@ código; la voz se genera con TTS.
     ve, con cifras), `marcas` opcionales (palabra que dispara una animación; en `scene.html` se lee con
     `M("nombre", segundosPorDefecto)`) y `tomas` (qué escenas se leen juntas en una sola generación).
   - `tts.py` lee `guion.json` y genera `voice.wav` + `timings.json` (inicio de cada escena, subtítulos con tiempos
-    reales por palabra en `caps`, marcas). `python3 tts.py [voz] [guion.json]` (voz = archivo en `voces/`).
+    reales por palabra en `caps`, marcas). `python3 tts.py [voz] [guion.json]` (voz = archivo en `voces/`, por defecto `co_h1`).
     Genera por tomas de 2 escenas para que la entonación fluya entre cortes; Whisper ubica los cortes.
     Después rearma las pausas según la puntuación del guion y borra ruidos/balbuceos que Chatterbox mete entre
     frases (verificando con Whisper que ningún recorte se coma una palabra: los tiempos de Whisper fallan en números).
@@ -70,6 +72,6 @@ la primera corrida baja ~3 GB de modelos de Hugging Face).
 
 ## Siguiente trabajo
 1. ~~Voz natural gratis en `cartoon/tts.py`~~ (hecho: Chatterbox + Whisper).
-2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). Elegir voz definitiva del canal.
+2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). ~~Elegir voz del canal~~ (co_h1).
 3. Convertir el pipeline en una skill: tema → investigar y verificar datos → guion → elegir escenas → voz → MP4.
 4. Producir los demás videos de la prueba (Corea, Panamá, Población, sueldo mínimo) en el formato animado.

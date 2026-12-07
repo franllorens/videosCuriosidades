@@ -1,5 +1,7 @@
 # Voces de referencia
 
+**Voz del canal: `co_h1.wav`.** Las demás quedan como alternativas.
+
 Chatterbox clona el timbre y el acento de un clip corto (10–15 s) de voz limpia.
 Todas las referencias tienen que ser de **dominio público** o con permiso explícito para uso comercial.
 
