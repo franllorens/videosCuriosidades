@@ -59,7 +59,9 @@ tema → datos verificados → guion → escenas → voz → MP4 + descripción.
 - Venezuela > España en ingreso por persona 1950–1982; España la pasa en 1983 y no vuelve a perder.
   Venezuela: máximo en 2012 (18.486; 2013 = 18.484), 2013→2022 −71,5 %. España/Venezuela en 2022: 6,48×.
   Combustibles = 76–98 % de las exportaciones de bienes de Venezuela 1980–2013 (Banco Mundial).
-- Corea del Sur pasa a Brasil (1983), a México (1986) y a Argentina (1988). 1950→2022: Corea ×39, Argentina ×2,35.
+- Corea del Sur pasa a Brasil (1983), a México (1986) y a Argentina (1988). 1950→2022: Corea ×41,4, Argentina ×2,30.
+  En 1950 Argentina era 7,96× más rica que Corea; en 2022 Corea es 2,26× más rica. Exportaciones de Corea
+  2,6 % → 27,7 % del PBI (1960→1980); I+D 2023: Corea 4,94 % vs Argentina 0,60 % (Banco Mundial).
 - Panamá pasa a Argentina en 2016. En 1950 Argentina era 3,0× más rica.
 - Rep. Dominicana pasa a Brasil en 2017.
 - Población (Banco Mundial): Colombia pasa a Argentina (1992) y a España (2014); Perú pasa a Venezuela (2016),
@@ -73,4 +75,5 @@ con todo (Chatterbox fija su versión de torch; la primera corrida baja ~3 GB de
 1. ~~Voz natural gratis~~ (`motor/voz.py`) (hecho: Chatterbox + Whisper).
 2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). ~~Elegir voz del canal~~ (co_h1).
 3. ~~Convertir el pipeline en una skill~~ (hecho: `video-datos-latam`; Venezuela vs España migrado a `videos/`).
-4. Producir los demás videos de la prueba (Corea, Panamá, Población, sueldo mínimo) en el formato animado.
+4. Producir los demás videos de la prueba en el formato animado: ~~Corea~~ (`videos/corea-argentina`), Panamá,
+   Población, sueldo mínimo.

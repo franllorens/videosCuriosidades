@@ -1,253 +1,253 @@
 {
- "total": 45.31,
+ "total": 45.67,
  "voice": "co_h1",
  "scenes": [
   {
    "key": "hook",
    "start": 0.35,
-   "speech": 4.58,
+   "speech": 4.88,
    "caption": "En 1970, un venezolano promedio era más rico que un español.",
    "caps": [
     {
      "text": "En 1970,",
      "a": 0.35,
-     "b": 1.37
+     "b": 1.45
     },
     {
      "text": "un venezolano promedio",
-     "a": 1.37,
-     "b": 3.03
+     "a": 1.45,
+     "b": 3.33
     },
     {
      "text": "era más rico que un",
-     "a": 3.03,
-     "b": 4.57
+     "a": 3.33,
+     "b": 4.87
     },
     {
      "text": "español.",
-     "a": 4.57,
-     "b": 4.93
+     "a": 4.87,
+     "b": 5.23
     }
    ],
    "marks": {},
    "match": 1.0,
-   "end": 5.37
+   "end": 5.67
   },
   {
    "key": "petroleo",
-   "start": 5.37,
+   "start": 5.67,
    "speech": 7.48,
    "caption": "¿Cuál era el secreto? El petróleo. Venezuela le vendía petróleo al mundo entero, y cada barril era dinero que entraba al país.",
    "caps": [
     {
      "text": "¿Cuál era el secreto?",
-     "a": 5.37,
-     "b": 6.43
+     "a": 5.67,
+     "b": 6.73
     },
     {
      "text": "El petróleo.",
-     "a": 6.43,
-     "b": 7.47
+     "a": 6.73,
+     "b": 7.75
     },
     {
      "text": "Venezuela le vendía",
-     "a": 7.47,
-     "b": 9.53
+     "a": 7.75,
+     "b": 9.81
     },
     {
      "text": "petróleo al mundo entero,",
-     "a": 9.53,
-     "b": 10.85
+     "a": 9.81,
+     "b": 11.13
     },
     {
      "text": "y cada barril era",
-     "a": 10.85,
-     "b": 11.81
+     "a": 11.13,
+     "b": 12.11
     },
     {
      "text": "dinero que entraba",
-     "a": 11.81,
-     "b": 12.61
+     "a": 12.11,
+     "b": 12.89
     },
     {
      "text": "al país.",
-     "a": 12.61,
-     "b": 12.86
+     "a": 12.89,
+     "b": 13.15
     }
    ],
    "marks": {},
    "match": 1.0,
-   "end": 13.6
+   "end": 13.92
   },
   {
    "key": "grafico",
-   "start": 13.6,
+   "start": 13.92,
    "speech": 5.84,
    "caption": "Pero en 1983, España la superó. Y Venezuela nunca más la volvió a alcanzar.",
    "caps": [
     {
      "text": "Pero en 1983,",
-     "a": 13.6,
-     "b": 15.04
+     "a": 13.92,
+     "b": 15.36
     },
     {
      "text": "España la superó.",
-     "a": 15.04,
-     "b": 17.44
+     "a": 15.36,
+     "b": 17.78
     },
     {
      "text": "Y Venezuela nunca",
-     "a": 17.44,
-     "b": 18.28
+     "a": 17.78,
+     "b": 18.6
     },
     {
      "text": "más la volvió a alcanzar.",
-     "a": 18.28,
-     "b": 19.44
+     "a": 18.6,
+     "b": 19.76
     }
    ],
    "marks": {
-    "pausa": 16.16
+    "pausa": 16.48
    },
    "match": 1.0,
-   "end": 19.92
+   "end": 20.24
   },
   {
    "key": "europa",
-   "start": 19.92,
+   "start": 20.24,
    "speech": 6.96,
    "caption": "Tres años después, en 1986, España entró a la Comunidad Europea. Y su economía siguió creciendo.",
    "caps": [
     {
      "text": "Tres años después,",
-     "a": 19.92,
-     "b": 21.16
+     "a": 20.24,
+     "b": 21.48
     },
     {
      "text": "en 1986,",
-     "a": 21.16,
-     "b": 22.52
+     "a": 21.48,
+     "b": 22.86
     },
     {
      "text": "España entró a la",
-     "a": 22.52,
-     "b": 23.86
+     "a": 22.86,
+     "b": 24.18
     },
     {
      "text": "Comunidad Europea.",
-     "a": 23.86,
-     "b": 25.26
+     "a": 24.18,
+     "b": 25.64
     },
     {
      "text": "Y su economía siguió",
-     "a": 25.26,
-     "b": 26.42
+     "a": 25.64,
+     "b": 26.74
     },
     {
      "text": "creciendo.",
-     "a": 26.42,
-     "b": 26.88
+     "a": 26.74,
+     "b": 27.2
     }
    ],
    "marks": {},
    "match": 1.0,
-   "end": 27.63
+   "end": 27.95
   },
   {
    "key": "caida",
-   "start": 27.63,
-   "speech": 9.6,
+   "start": 27.95,
+   "speech": 9.48,
    "caption": "Mientras tanto, Venezuela dependía del petróleo para casi todo lo que exportaba. Y desde 2013, el ingreso por persona se desplomó: cayó un 71%.",
    "caps": [
     {
      "text": "Mientras tanto,",
-     "a": 27.63,
-     "b": 28.29
+     "a": 27.95,
+     "b": 28.61
     },
     {
      "text": "Venezuela dependía",
-     "a": 28.29,
-     "b": 29.25
+     "a": 28.61,
+     "b": 29.57
     },
     {
      "text": "del petróleo para",
-     "a": 29.25,
-     "b": 30.09
+     "a": 29.57,
+     "b": 30.41
     },
     {
      "text": "casi todo lo que exportaba.",
-     "a": 30.09,
-     "b": 31.39
+     "a": 30.41,
+     "b": 31.71
     },
     {
      "text": "Y desde 2013,",
-     "a": 31.39,
-     "b": 33.17
+     "a": 31.71,
+     "b": 33.49
     },
     {
      "text": "el ingreso por persona",
-     "a": 33.17,
-     "b": 34.41
+     "a": 33.49,
+     "b": 34.73
     },
     {
      "text": "se desplomó:",
-     "a": 34.41,
-     "b": 35.13
+     "a": 34.73,
+     "b": 35.45
     },
     {
      "text": "cayó un 71%.",
-     "a": 35.13,
-     "b": 37.23
+     "a": 35.45,
+     "b": 37.43
     }
    ],
    "marks": {
-    "cambio": 32.35
+    "cambio": 32.67
    },
    "match": 1.0,
-   "end": 37.23
+   "end": 37.43
   },
   {
    "key": "final",
-   "start": 37.23,
-   "speech": 6.1,
+   "start": 37.43,
+   "speech": 6.28,
    "caption": "Hoy, un español promedio es 6 veces más rico que un venezolano. ¿Cómo pudo pasar algo así? Te leo en los comentarios.",
    "caps": [
     {
      "text": "Hoy,",
-     "a": 37.23,
-     "b": 37.95
+     "a": 37.43,
+     "b": 38.33
     },
     {
      "text": "un español promedio",
-     "a": 37.95,
-     "b": 38.99
+     "a": 38.33,
+     "b": 39.37
     },
     {
      "text": "es 6 veces más rico",
-     "a": 38.99,
-     "b": 39.83
+     "a": 39.37,
+     "b": 40.21
     },
     {
      "text": "que un venezolano.",
-     "a": 39.83,
-     "b": 40.65
+     "a": 40.21,
+     "b": 41.03
     },
     {
      "text": "¿Cómo pudo pasar algo así?",
-     "a": 40.65,
-     "b": 42.15
+     "a": 41.03,
+     "b": 42.55
     },
     {
      "text": "Te leo en los comentarios.",
-     "a": 42.15,
-     "b": 43.33
+     "a": 42.55,
+     "b": 43.71
     }
    ],
    "marks": {
-    "pregunta": 41.03
+    "pregunta": 41.41
    },
    "match": 1.0,
-   "end": 45.31
+   "end": 45.67
   }
  ]
 }

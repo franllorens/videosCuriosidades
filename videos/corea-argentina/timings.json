@@ -1,0 +1,251 @@
+{
+ "total": 40.47,
+ "voice": "co_h1",
+ "scenes": [
+  {
+   "key": "hook",
+   "start": 0.35,
+   "speech": 5.78,
+   "caption": "En 1950, un argentino promedio era casi 8 veces más rico que un coreano.",
+   "caps": [
+    {
+     "text": "En 1950,",
+     "a": 0.35,
+     "b": 1.57
+    },
+    {
+     "text": "un argentino promedio",
+     "a": 1.57,
+     "b": 3.15
+    },
+    {
+     "text": "era casi 8 veces más",
+     "a": 3.15,
+     "b": 4.87
+    },
+    {
+     "text": "rico que un coreano.",
+     "a": 4.87,
+     "b": 6.13
+    }
+   ],
+   "marks": {
+    "veces": 4.13
+   },
+   "match": 0.974,
+   "end": 6.17
+  },
+  {
+   "key": "fabrica",
+   "start": 6.17,
+   "speech": 7.52,
+   "caption": "¿Qué hizo Corea? Fabricar, y venderle al mundo. Sus exportaciones pasaron del 3% al 28% de su economía, en solo veinte años.",
+   "caps": [
+    {
+     "text": "¿Qué hizo Corea?",
+     "a": 6.17,
+     "b": 7.05
+    },
+    {
+     "text": "Fabricar,",
+     "a": 7.05,
+     "b": 8.17
+    },
+    {
+     "text": "y venderle al mundo.",
+     "a": 8.17,
+     "b": 9.03
+    },
+    {
+     "text": "Sus exportaciones",
+     "a": 9.03,
+     "b": 10.27
+    },
+    {
+     "text": "pasaron del 3% al",
+     "a": 10.27,
+     "b": 11.21
+    },
+    {
+     "text": "28% de su economía,",
+     "a": 11.21,
+     "b": 12.81
+    },
+    {
+     "text": "en solo veinte años.",
+     "a": 12.81,
+     "b": 13.69
+    }
+   ],
+   "marks": {
+    "sube": 10.27
+   },
+   "match": 0.974,
+   "end": 14.46
+  },
+  {
+   "key": "grafico",
+   "start": 14.46,
+   "speech": 5.0,
+   "caption": "Y en 1988, Corea pasó a Argentina. Nunca más volvió a quedar atrás.",
+   "caps": [
+    {
+     "text": "Y en 1988,",
+     "a": 14.46,
+     "b": 15.74
+    },
+    {
+     "text": "Corea pasó a Argentina.",
+     "a": 15.74,
+     "b": 17.4
+    },
+    {
+     "text": "Nunca más volvió a",
+     "a": 17.4,
+     "b": 18.96
+    },
+    {
+     "text": "quedar atrás.",
+     "a": 18.96,
+     "b": 19.46
+    }
+   ],
+   "marks": {
+    "pausa": 16.78
+   },
+   "match": 1.0,
+   "end": 19.9
+  },
+  {
+   "key": "multiplica",
+   "start": 19.9,
+   "speech": 7.04,
+   "caption": "Desde 1950, el ingreso de un coreano se multiplicó por 41. El de un argentino, por poco más de 2.",
+   "caps": [
+    {
+     "text": "Desde 1950,",
+     "a": 19.9,
+     "b": 21.02
+    },
+    {
+     "text": "el ingreso de un coreano",
+     "a": 21.02,
+     "b": 22.76
+    },
+    {
+     "text": "se multiplicó por 41.",
+     "a": 22.76,
+     "b": 24.02
+    },
+    {
+     "text": "El de un argentino,",
+     "a": 24.02,
+     "b": 25.68
+    },
+    {
+     "text": "por poco más de 2.",
+     "a": 25.68,
+     "b": 26.94
+    }
+   ],
+   "marks": {
+    "coreano": 22.42,
+    "argentino": 25.1
+   },
+   "match": 1.0,
+   "end": 27.69
+  },
+  {
+   "key": "laboratorio",
+   "start": 27.69,
+   "speech": 5.44,
+   "caption": "Hoy, Corea invierte en investigación casi el 5% de su economía. Argentina, el 0,6%.",
+   "caps": [
+    {
+     "text": "Hoy,",
+     "a": 27.69,
+     "b": 28.03
+    },
+    {
+     "text": "Corea invierte en",
+     "a": 28.03,
+     "b": 28.83
+    },
+    {
+     "text": "investigación casi",
+     "a": 28.83,
+     "b": 29.55
+    },
+    {
+     "text": "el 5% de su economía.",
+     "a": 29.55,
+     "b": 31.29
+    },
+    {
+     "text": "Argentina,",
+     "a": 31.29,
+     "b": 32.25
+    },
+    {
+     "text": "el 0,6%.",
+     "a": 32.25,
+     "b": 33.13
+    }
+   ],
+   "marks": {
+    "corea": 28.03,
+    "argentina": 31.49
+   },
+   "match": 0.963,
+   "end": 33.63
+  },
+  {
+   "key": "final",
+   "start": 33.63,
+   "speech": 4.9,
+   "caption": "Hoy, un coreano promedio es más del doble de rico que un argentino. ¿Qué crees que hizo la diferencia? Te leo en los comentarios.",
+   "caps": [
+    {
+     "text": "Hoy,",
+     "a": 33.63,
+     "b": 33.88
+    },
+    {
+     "text": "un coreano promedio",
+     "a": 33.88,
+     "b": 34.73
+    },
+    {
+     "text": "es más del doble de",
+     "a": 34.73,
+     "b": 35.45
+    },
+    {
+     "text": "rico que un argentino.",
+     "a": 35.45,
+     "b": 36.37
+    },
+    {
+     "text": "¿Qué crees que hizo",
+     "a": 36.37,
+     "b": 37.13
+    },
+    {
+     "text": "la diferencia?",
+     "a": 37.13,
+     "b": 37.59
+    },
+    {
+     "text": "Te leo en los comentarios.",
+     "a": 37.59,
+     "b": 38.53
+    }
+   ],
+   "marks": {
+    "pregunta": 36.65
+   },
+   "match": 0.963,
+   "end": 40.47
+  }
+ ]
+}
