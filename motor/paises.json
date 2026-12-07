@@ -1,0 +1,986 @@
+{
+ "VEN": {
+  "nombre": "Venezuela",
+  "alias": [
+   "venezuela, rb"
+  ],
+  "bandera": {
+   "franjas": [
+    "#FFCC00",
+    "#00247D",
+    "#CF142B"
+   ],
+   "o": "h"
+  },
+  "camisa": "#FFCC00",
+  "piel": "#D99A6C",
+  "pelo": "#24160E",
+  "peinado": "rulos"
+ },
+ "ESP": {
+  "nombre": "España",
+  "alias": [
+   "spain"
+  ],
+  "bandera": {
+   "franjas": [
+    "#C60B1E",
+    "#FFC400",
+    "#C60B1E"
+   ],
+   "o": "h",
+   "pesos": [
+    1,
+    2,
+    1
+   ]
+  },
+  "camisa": "#E63946",
+  "piel": "#F2C6A0",
+  "pelo": "#3B2A1E",
+  "peinado": "lacio"
+ },
+ "ARG": {
+  "nombre": "Argentina",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#74ACDF",
+    "#FFFFFF",
+    "#74ACDF"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "circ",
+     "x": 50,
+     "y": 33,
+     "r": 6,
+     "c": "#F6B40E"
+    }
+   ]
+  },
+  "camisa": "#74ACDF",
+  "piel": "#EDBB94",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "URY": {
+  "nombre": "Uruguay",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#FFFFFF",
+    "#0038A8",
+    "#FFFFFF",
+    "#0038A8",
+    "#FFFFFF",
+    "#0038A8",
+    "#FFFFFF",
+    "#0038A8",
+    "#FFFFFF"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 40,
+     "h": 36.7,
+     "c": "#FFFFFF"
+    },
+    {
+     "t": "circ",
+     "x": 20,
+     "y": 18,
+     "r": 8,
+     "c": "#FCD116"
+    }
+   ]
+  },
+  "camisa": "#5DA9E9",
+  "piel": "#EDBB94",
+  "pelo": "#2A1B12",
+  "peinado": "rulos"
+ },
+ "CHL": {
+  "nombre": "Chile",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#FFFFFF",
+    "#D52B1E"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 33,
+     "h": 33,
+     "c": "#0039A6"
+    },
+    {
+     "t": "star",
+     "x": 16.5,
+     "y": 16.5,
+     "r": 7,
+     "c": "#FFFFFF"
+    }
+   ]
+  },
+  "camisa": "#D52B1E",
+  "piel": "#DDA77C",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "BRA": {
+  "nombre": "Brasil",
+  "alias": [
+   "brazil"
+  ],
+  "bandera": {
+   "franjas": [
+    "#009C3B"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "path",
+     "d": "M50 6 L94 33 L50 60 L6 33 Z",
+     "c": "#FFDF00"
+    },
+    {
+     "t": "circ",
+     "x": 50,
+     "y": 33,
+     "r": 14,
+     "c": "#002776"
+    }
+   ]
+  },
+  "camisa": "#FFDF00",
+  "piel": "#B9774E",
+  "pelo": "#2A1B12",
+  "peinado": "rulos"
+ },
+ "MEX": {
+  "nombre": "México",
+  "alias": [
+   "mexico"
+  ],
+  "bandera": {
+   "franjas": [
+    "#006847",
+    "#FFFFFF",
+    "#CE1126"
+   ],
+   "o": "v",
+   "extras": [
+    {
+     "t": "circ",
+     "x": 50,
+     "y": 33,
+     "r": 6,
+     "c": "#8C5A2B"
+    }
+   ]
+  },
+  "camisa": "#006847",
+  "piel": "#C98B5E",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "COL": {
+  "nombre": "Colombia",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#FCD116",
+    "#003893",
+    "#CE1126"
+   ],
+   "o": "h",
+   "pesos": [
+    2,
+    1,
+    1
+   ]
+  },
+  "camisa": "#FCD116",
+  "piel": "#D49A6A",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "PER": {
+  "nombre": "Perú",
+  "alias": [
+   "peru"
+  ],
+  "bandera": {
+   "franjas": [
+    "#D91023",
+    "#FFFFFF",
+    "#D91023"
+   ],
+   "o": "v"
+  },
+  "camisa": "#D91023",
+  "piel": "#B98058",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "ECU": {
+  "nombre": "Ecuador",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#FFD100",
+    "#0072CE",
+    "#EF3340"
+   ],
+   "o": "h",
+   "pesos": [
+    2,
+    1,
+    1
+   ],
+   "extras": [
+    {
+     "t": "circ",
+     "x": 50,
+     "y": 33,
+     "r": 7,
+     "c": "#6B8E23"
+    }
+   ]
+  },
+  "camisa": "#FFD100",
+  "piel": "#C08559",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "BOL": {
+  "nombre": "Bolivia",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#D52B1E",
+    "#F9E300",
+    "#007934"
+   ],
+   "o": "h"
+  },
+  "camisa": "#007934",
+  "piel": "#B47A50",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "PRY": {
+  "nombre": "Paraguay",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#D52B1E",
+    "#FFFFFF",
+    "#0038A8"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "circ",
+     "x": 50,
+     "y": 33,
+     "r": 5,
+     "c": "#F4C430"
+    }
+   ]
+  },
+  "camisa": "#D52B1E",
+  "piel": "#C98B5E",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "CUB": {
+  "nombre": "Cuba",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#002A8F",
+    "#FFFFFF",
+    "#002A8F",
+    "#FFFFFF",
+    "#002A8F"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "path",
+     "d": "M0 0 L45 33 L0 66 Z",
+     "c": "#CF142B"
+    },
+    {
+     "t": "star",
+     "x": 15,
+     "y": 33,
+     "r": 7,
+     "c": "#FFFFFF"
+    }
+   ]
+  },
+  "camisa": "#002A8F",
+  "piel": "#A86B45",
+  "pelo": "#2A1B12",
+  "peinado": "rulos"
+ },
+ "DOM": {
+  "nombre": "República Dominicana",
+  "alias": [
+   "dominican republic",
+   "rep. dominicana",
+   "dominicana"
+  ],
+  "bandera": {
+   "franjas": [
+    "#FFFFFF"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 44,
+     "h": 28,
+     "c": "#002D62"
+    },
+    {
+     "t": "rect",
+     "x": 56,
+     "y": 0,
+     "w": 44,
+     "h": 28,
+     "c": "#CE1126"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 38,
+     "w": 44,
+     "h": 28,
+     "c": "#CE1126"
+    },
+    {
+     "t": "rect",
+     "x": 56,
+     "y": 38,
+     "w": 44,
+     "h": 28,
+     "c": "#002D62"
+    }
+   ]
+  },
+  "camisa": "#002D62",
+  "piel": "#A86B45",
+  "pelo": "#2A1B12",
+  "peinado": "rulos"
+ },
+ "PAN": {
+  "nombre": "Panamá",
+  "alias": [
+   "panama"
+  ],
+  "bandera": {
+   "franjas": [
+    "#FFFFFF"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "rect",
+     "x": 50,
+     "y": 0,
+     "w": 50,
+     "h": 33,
+     "c": "#DA121A"
+    },
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 33,
+     "w": 50,
+     "h": 33,
+     "c": "#072357"
+    },
+    {
+     "t": "star",
+     "x": 25,
+     "y": 16.5,
+     "r": 7,
+     "c": "#072357"
+    },
+    {
+     "t": "star",
+     "x": 75,
+     "y": 49.5,
+     "r": 7,
+     "c": "#DA121A"
+    }
+   ]
+  },
+  "camisa": "#DA121A",
+  "piel": "#B98058",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "CRI": {
+  "nombre": "Costa Rica",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#002B7F",
+    "#FFFFFF",
+    "#CE1126",
+    "#FFFFFF",
+    "#002B7F"
+   ],
+   "o": "h",
+   "pesos": [
+    1,
+    1,
+    2,
+    1,
+    1
+   ]
+  },
+  "camisa": "#002B7F",
+  "piel": "#D49A6A",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "GTM": {
+  "nombre": "Guatemala",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#4997D0",
+    "#FFFFFF",
+    "#4997D0"
+   ],
+   "o": "v"
+  },
+  "camisa": "#4997D0",
+  "piel": "#B47A50",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "HND": {
+  "nombre": "Honduras",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#0073CF",
+    "#FFFFFF",
+    "#0073CF"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "star",
+     "x": 50,
+     "y": 33,
+     "r": 4,
+     "c": "#0073CF"
+    }
+   ]
+  },
+  "camisa": "#0073CF",
+  "piel": "#B98058",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "SLV": {
+  "nombre": "El Salvador",
+  "alias": [
+   "salvador"
+  ],
+  "bandera": {
+   "franjas": [
+    "#0F47AF",
+    "#FFFFFF",
+    "#0F47AF"
+   ],
+   "o": "h"
+  },
+  "camisa": "#0F47AF",
+  "piel": "#B98058",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "NIC": {
+  "nombre": "Nicaragua",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#0067C6",
+    "#FFFFFF",
+    "#0067C6"
+   ],
+   "o": "h"
+  },
+  "camisa": "#0067C6",
+  "piel": "#B98058",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "PRI": {
+  "nombre": "Puerto Rico",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#ED0000",
+    "#FFFFFF",
+    "#ED0000",
+    "#FFFFFF",
+    "#ED0000"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "path",
+     "d": "M0 0 L45 33 L0 66 Z",
+     "c": "#0050F0"
+    },
+    {
+     "t": "star",
+     "x": 15,
+     "y": 33,
+     "r": 7,
+     "c": "#FFFFFF"
+    }
+   ]
+  },
+  "camisa": "#ED0000",
+  "piel": "#C08559",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "USA": {
+  "nombre": "Estados Unidos",
+  "alias": [
+   "united states",
+   "eeuu",
+   "ee. uu."
+  ],
+  "bandera": {
+   "franjas": [
+    "#B22234",
+    "#FFFFFF",
+    "#B22234",
+    "#FFFFFF",
+    "#B22234",
+    "#FFFFFF",
+    "#B22234"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 42,
+     "h": 38,
+     "c": "#3C3B6E"
+    }
+   ]
+  },
+  "camisa": "#3C3B6E",
+  "piel": "#E8B48A",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "CAN": {
+  "nombre": "Canadá",
+  "alias": [
+   "canada"
+  ],
+  "bandera": {
+   "franjas": [
+    "#D80621",
+    "#FFFFFF",
+    "#D80621"
+   ],
+   "o": "v",
+   "pesos": [
+    1,
+    2,
+    1
+   ],
+   "extras": [
+    {
+     "t": "star",
+     "x": 50,
+     "y": 33,
+     "r": 11,
+     "c": "#D80621"
+    }
+   ]
+  },
+  "camisa": "#D80621",
+  "piel": "#F0C8A4",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "PRT": {
+  "nombre": "Portugal",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#006600",
+    "#FF0000"
+   ],
+   "o": "v",
+   "pesos": [
+    2,
+    3
+   ],
+   "extras": [
+    {
+     "t": "circ",
+     "x": 40,
+     "y": 33,
+     "r": 10,
+     "c": "#FFCC00"
+    }
+   ]
+  },
+  "camisa": "#FF0000",
+  "piel": "#E8B48A",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "ITA": {
+  "nombre": "Italia",
+  "alias": [
+   "italy"
+  ],
+  "bandera": {
+   "franjas": [
+    "#009246",
+    "#FFFFFF",
+    "#CE2B37"
+   ],
+   "o": "v"
+  },
+  "camisa": "#009246",
+  "piel": "#EBC09A",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "FRA": {
+  "nombre": "Francia",
+  "alias": [
+   "france"
+  ],
+  "bandera": {
+   "franjas": [
+    "#0055A4",
+    "#FFFFFF",
+    "#EF4135"
+   ],
+   "o": "v"
+  },
+  "camisa": "#0055A4",
+  "piel": "#F0C8A4",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "DEU": {
+  "nombre": "Alemania",
+  "alias": [
+   "germany"
+  ],
+  "bandera": {
+   "franjas": [
+    "#000000",
+    "#DD0000",
+    "#FFCE00"
+   ],
+   "o": "h"
+  },
+  "camisa": "#DD0000",
+  "piel": "#F3CFB0",
+  "pelo": "#B8863B",
+  "peinado": "lacio"
+ },
+ "GBR": {
+  "nombre": "Reino Unido",
+  "alias": [
+   "united kingdom",
+   "uk"
+  ],
+  "bandera": {
+   "franjas": [
+    "#012169"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "path",
+     "d": "M0 0 L100 66 M100 0 L0 66",
+     "c": "stroke:#FFFFFF:12"
+    },
+    {
+     "t": "path",
+     "d": "M50 0 L50 66 M0 33 L100 33",
+     "c": "stroke:#FFFFFF:20"
+    },
+    {
+     "t": "path",
+     "d": "M50 0 L50 66 M0 33 L100 33",
+     "c": "stroke:#C8102E:12"
+    }
+   ]
+  },
+  "camisa": "#012169",
+  "piel": "#F3CFB0",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "IRL": {
+  "nombre": "Irlanda",
+  "alias": [
+   "ireland"
+  ],
+  "bandera": {
+   "franjas": [
+    "#169B62",
+    "#FFFFFF",
+    "#FF883E"
+   ],
+   "o": "v"
+  },
+  "camisa": "#169B62",
+  "piel": "#F5D3B8",
+  "pelo": "#A0522D",
+  "peinado": "lacio"
+ },
+ "NOR": {
+  "nombre": "Noruega",
+  "alias": [
+   "norway"
+  ],
+  "bandera": {
+   "franjas": [
+    "#BA0C2F"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "path",
+     "d": "M36 0 L36 66 M0 33 L100 33",
+     "c": "stroke:#FFFFFF:18"
+    },
+    {
+     "t": "path",
+     "d": "M36 0 L36 66 M0 33 L100 33",
+     "c": "stroke:#00205B:9"
+    }
+   ]
+  },
+  "camisa": "#BA0C2F",
+  "piel": "#F5D3B8",
+  "pelo": "#C9A15A",
+  "peinado": "lacio"
+ },
+ "CHE": {
+  "nombre": "Suiza",
+  "alias": [
+   "switzerland"
+  ],
+  "bandera": {
+   "franjas": [
+    "#DA291C"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "path",
+     "d": "M50 15 L50 51 M32 33 L68 33",
+     "c": "stroke:#FFFFFF:11"
+    }
+   ]
+  },
+  "camisa": "#DA291C",
+  "piel": "#F3CFB0",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "RUS": {
+  "nombre": "Rusia",
+  "alias": [
+   "russia"
+  ],
+  "bandera": {
+   "franjas": [
+    "#FFFFFF",
+    "#0039A6",
+    "#D52B1E"
+   ],
+   "o": "h"
+  },
+  "camisa": "#0039A6",
+  "piel": "#F3CFB0",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ },
+ "CHN": {
+  "nombre": "China",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#DE2910"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "star",
+     "x": 18,
+     "y": 18,
+     "r": 9,
+     "c": "#FFDE00"
+    }
+   ]
+  },
+  "camisa": "#DE2910",
+  "piel": "#EFC9A0",
+  "pelo": "#111111",
+  "peinado": "lacio"
+ },
+ "JPN": {
+  "nombre": "Japón",
+  "alias": [
+   "japan"
+  ],
+  "bandera": {
+   "franjas": [
+    "#FFFFFF"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "circ",
+     "x": 50,
+     "y": 33,
+     "r": 18,
+     "c": "#BC002D"
+    }
+   ]
+  },
+  "camisa": "#BC002D",
+  "piel": "#EFC9A0",
+  "pelo": "#111111",
+  "peinado": "lacio"
+ },
+ "KOR": {
+  "nombre": "Corea del Sur",
+  "alias": [
+   "south korea",
+   "corea",
+   "korea"
+  ],
+  "bandera": {
+   "franjas": [
+    "#FFFFFF"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "path",
+     "d": "M32 33 A18 18 0 0 1 68 33 Z",
+     "c": "#CD2E3A"
+    },
+    {
+     "t": "path",
+     "d": "M32 33 A18 18 0 0 0 68 33 Z",
+     "c": "#0047A0"
+    }
+   ]
+  },
+  "camisa": "#0047A0",
+  "piel": "#EFC9A0",
+  "pelo": "#111111",
+  "peinado": "lacio"
+ },
+ "IND": {
+  "nombre": "India",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#FF9933",
+    "#FFFFFF",
+    "#138808"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "circ",
+     "x": 50,
+     "y": 33,
+     "r": 6,
+     "c": "#000080"
+    }
+   ]
+  },
+  "camisa": "#FF9933",
+  "piel": "#A86B45",
+  "pelo": "#111111",
+  "peinado": "lacio"
+ },
+ "AUS": {
+  "nombre": "Australia",
+  "alias": [],
+  "bandera": {
+   "franjas": [
+    "#012169"
+   ],
+   "o": "h",
+   "extras": [
+    {
+     "t": "star",
+     "x": 25,
+     "y": 48,
+     "r": 8,
+     "c": "#FFFFFF"
+    },
+    {
+     "t": "star",
+     "x": 75,
+     "y": 18,
+     "r": 5,
+     "c": "#FFFFFF"
+    },
+    {
+     "t": "star",
+     "x": 82,
+     "y": 40,
+     "r": 5,
+     "c": "#FFFFFF"
+    },
+    {
+     "t": "star",
+     "x": 68,
+     "y": 52,
+     "r": 5,
+     "c": "#FFFFFF"
+    }
+   ]
+  },
+  "camisa": "#012169",
+  "piel": "#F0C8A4",
+  "pelo": "#2A1B12",
+  "peinado": "lacio"
+ }
+}

@@ -20,3 +20,8 @@ __pycache__/
 # Voces de referencia (sí se versionan)
 !voces/*.wav
 out/
+# Videos: se versiona guion, datos, escenas y tiempos; lo generado no
+videos/*/build.html
+videos/*/preview/
+data/cache/
+.venv/

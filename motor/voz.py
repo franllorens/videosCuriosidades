@@ -7,8 +7,8 @@ el corte de cada escena y los subtítulos se ubican después con los tiempos de 
 Después se rearman las pausas según la puntuación del guion; eso también borra ruidos o balbuceos que el
 modelo a veces mete entre frases. Cada recorte se verifica con Whisper y se descarta si tapa una palabra.
 
-Entrada: cartoon/guion.json (ver ese archivo). Salida: cartoon/voice.wav + cartoon/timings.json.
-Uso: python3 tts.py [voz] [guion.json]      voz = archivo en voces/ (por defecto: co_h1, la voz del canal)
+Entrada: videos/<slug>/guion.json. Salida: videos/<slug>/voice.wav + videos/<slug>/timings.json.
+Uso: python3 motor/voz.py videos/<slug> [voz]      voz = archivo en voces/ (por defecto: co_h1, la voz del canal)
 CPU: ~4-5 s de cómputo por segundo de audio. Con GPU NVIDIA usa CUDA solo.
 
 Consejos de guion (para que suene fluido):
@@ -23,8 +23,9 @@ import sys, json, re, difflib, unicodedata
 import numpy as np, soundfile as sf
 from num2words import num2words
 
-VOICE = sys.argv[1] if len(sys.argv) > 1 else "co_h1"
-GUION = sys.argv[2] if len(sys.argv) > 2 else _os.path.join(ROOT, "cartoon", "guion.json")
+VIDEO = _os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else None
+VOICE = sys.argv[2] if len(sys.argv) > 2 else "co_h1"
+GUION = _os.path.join(VIDEO, "guion.json") if VIDEO else None
 REF = _os.path.join(ROOT, "voces", f"{VOICE}.wav")
 LEAD_IN, TAIL, TAKE_GAP = 0.35, 1.6, 0.45
 EXAGGERATION, CFG = 0.6, 0.4     # algo más expresivo y ágil que el default (0.5 / 0.5)
@@ -239,6 +240,8 @@ def take(text, label):
 
 
 def main():
+    if not VIDEO:
+        sys.exit(__doc__)
     g = json.load(open(GUION))
     scenes = {sc["key"]: sc for sc in g["escenas"]}
     order = [sc["key"] for sc in g["escenas"]]
@@ -289,9 +292,9 @@ def main():
         tm["end"] = round(timings[i + 1]["start"] if i + 1 < len(timings) else total, 3)
     voice = np.concatenate(audio)
     voice = voice / max(1e-9, np.max(np.abs(voice))) * 0.9
-    sf.write(_os.path.join(ROOT, "cartoon", "voice.wav"), voice, SR)
+    sf.write(_os.path.join(VIDEO, "voice.wav"), voice, SR)
     json.dump({"total": round(total, 3), "voice": VOICE, "scenes": timings},
-              open(_os.path.join(ROOT, "cartoon", "timings.json"), "w"), ensure_ascii=False, indent=1)
+              open(_os.path.join(VIDEO, "timings.json"), "w"), ensure_ascii=False, indent=1)
     print(f"listo: {total:.1f}s, voz {VOICE}")
 
 
