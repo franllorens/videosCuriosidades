@@ -192,6 +192,16 @@ def is_silent(s, t, half=0.02):
     return a < b and float(fr[a:b].max()) < SIL_THR
 
 
+def clean_split(s, t, before, after, span=2.5):
+    """¿Cortar el audio en t deja palabras enteras? Whisper escucha por separado lo de antes y lo de después:
+    lo de antes tiene que terminar en `before` y lo de después empezar con `after`. Así se detecta un corte
+    adentro de una palabra aunque caiga en un silencio (el cierre de la p en "des|pués" dura más de 70 ms)."""
+    pad = np.zeros(SR // 2, np.float32)
+    b = [w[0] for w in transcribe(np.concatenate([pad, s[int(max(0, t - span) * SR):int(t * SR)], pad]))]
+    a = [w[0] for w in transcribe(np.concatenate([pad, s[int(t * SR):int((t + span) * SR)], pad]))]
+    return (before is None or (b and b[-1] == before)) and (after is None or (a and a[0] == after))
+
+
 def plan_pauses(s, words):
     """Lista de cambios de pausa: ("cut", a, b, silencio) reemplaza [a, b] por silencio; ("add", t, dur) inserta."""
     ops = []
@@ -203,22 +213,23 @@ def plan_pauses(s, words):
             a = quietest(s, w[2] - 0.15, w[2] + 0.25) + 0.03
             b = quietest(s, nxt[1] - 0.3, nxt[1] + 0.05) - 0.03
             # solo si los dos bordes caen en silencio de verdad: si no, el corte se come parte de una palabra
-            if b - a > 0.05 and is_silent(s, a) and is_silent(s, b):
+            if b - a > 0.05 and is_silent(s, a) and is_silent(s, b) and clean_split(s, a, w[0], None) and clean_split(s, b, None, nxt[0]):
                 ops.append(("cut", a, b, target))
         elif gap > max(target, 2 * KEEP) + 0.08 and w[0] not in NUM_WORDS and nxt[0] not in NUM_WORDS:
             # cortar donde de verdad termina/empieza el sonido (Whisper suele marcar el fin de palabra antes de tiempo)
             a = voiced_edge(s, w[2], min(nxt[1], w[2] + 0.45), forward=True) + KEEP
             b = voiced_edge(s, max(a, nxt[1] - 0.3), nxt[1], forward=False) - KEEP
-            if b - a > 0.05 and is_silent(s, a) and is_silent(s, b):
+            if b - a > 0.05 and is_silent(s, a) and is_silent(s, b) and clean_split(s, a, w[0], None) and clean_split(s, b, None, nxt[0]):
                 ops.append(("cut", a, b, max(0.0, target - 2 * KEEP)))
         elif w[3] in (".", "?", "!", ":", "...", "…") and gap < target - 0.08:
             # pausa corta para el signo: se estira en el medio del silencio más largo entre las dos palabras.
             # Whisper ubica mal los finales de palabra, así que solo vale un silencio real de 70 ms o más;
             # si no lo hay, no se toca (insertar en el cierre de una t, como en "Argenti|na", suena trabado)
-            runs = silent_runs(s, w[2] - 0.15, nxt[1] + 0.25)
-            if runs:
-                a, b = max(runs, key=lambda r: r[1] - r[0])
-                ops.append(("add", (a + b) / 2, target - gap))
+            # y además Whisper tiene que oír la palabra entera a cada lado del corte
+            for a, b in sorted(silent_runs(s, w[2] - 0.15, nxt[1] + 0.25), key=lambda r: r[0] - r[1]):
+                if clean_split(s, (a + b) / 2, w[0], nxt[0]):
+                    ops.append(("add", (a + b) / 2, target - gap))
+                    break
     return ops
 
 
@@ -257,6 +268,20 @@ def stutters(words, target):
     return out
 
 
+def broken_pauses(s, target, min_len=0.25, span=2.5):
+    """Revisión final de una toma: en cada pausa larga, Whisper escucha por separado lo de antes y lo de después.
+    Si de un lado queda un pedazo que no es una palabra del guion ("pues" de "des|pués"), la pausa partió una palabra."""
+    vocab, out, pad = set(target), [], np.zeros(SR // 2, np.float32)
+    for a, b in silent_runs(s, 0, len(s) / SR, min_len):
+        t = (a + b) / 2
+        bef = [w[0] for w in transcribe(np.concatenate([pad, s[int(max(0, t - span) * SR):int(t * SR)], pad]))]
+        aft = [w[0] for w in transcribe(np.concatenate([pad, s[int(t * SR):int((t + span) * SR)], pad]))]
+        bad = [x for x in (bef[-1:] + aft[:1]) if x not in vocab]
+        if bad:
+            out.append(f"{t:.1f}s: {' '.join(bef[-1:])} | {' '.join(aft[:1])}")
+    return out
+
+
 def take(text, label):
     import torch
     target = spoken_tokens(text)
@@ -286,7 +311,7 @@ def take(text, label):
                     kept, s2, w2 = kept + [op], ts, tw
             print(f"  (pausas: apliqué {len(kept)} de {len(ops)} cambios; el resto tapaba palabras)", flush=True)
         s = trim_edges(s2, w2); words = transcribe(s); score = sim(words)
-        st = stutters(words, target)
+        st = stutters(words, target) + broken_pauses(s, target)
         print(f"  toma {label} intento {attempt + 1}: {len(s) / SR:.1f}s, coincide {score:.0%}"
               + (f", TRABA: {', '.join(st)}" if st else ""), flush=True)
         if st:

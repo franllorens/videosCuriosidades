@@ -1,0 +1,254 @@
+{
+ "total": 42.73,
+ "voice": "co_h1",
+ "scenes": [
+  {
+   "key": "hook",
+   "start": 0.35,
+   "speech": 7.06,
+   "caption": "Según las proyecciones de la ONU, en 2100, Cuba tendría menos habitantes que en 1950. Y ya empezó a bajar.",
+   "caps": [
+    {
+     "text": "Según las proyecciones",
+     "a": 0.35,
+     "b": 1.35
+    },
+    {
+     "text": "de la ONU,",
+     "a": 1.35,
+     "b": 2.03
+    },
+    {
+     "text": "en 2100,",
+     "a": 2.03,
+     "b": 2.79
+    },
+    {
+     "text": "Cuba tendría menos",
+     "a": 2.79,
+     "b": 3.65
+    },
+    {
+     "text": "habitantes que en 1950.",
+     "a": 3.65,
+     "b": 5.23
+    },
+    {
+     "text": "Y ya empezó a bajar.",
+     "a": 5.23,
+     "b": 7.41
+    }
+   ],
+   "marks": {
+    "p1": 2.79,
+    "p2": 3.47
+   },
+   "match": 1.0,
+   "end": 7.41
+  },
+  {
+   "key": "grafico",
+   "start": 7.41,
+   "speech": 8.0,
+   "caption": "Y no es solo Cuba. Brasil llegaría a su máximo en 2042. México, en 2058. Y después, los dos bajan.",
+   "caps": [
+    {
+     "text": "Y no es solo Cuba.",
+     "a": 7.41,
+     "b": 8.19
+    },
+    {
+     "text": "Brasil llegaría a",
+     "a": 8.19,
+     "b": 9.45
+    },
+    {
+     "text": "su máximo en 2042.",
+     "a": 9.45,
+     "b": 10.99
+    },
+    {
+     "text": "México,",
+     "a": 10.99,
+     "b": 11.99
+    },
+    {
+     "text": "en 2058.",
+     "a": 11.99,
+     "b": 12.99
+    },
+    {
+     "text": "Y después,",
+     "a": 12.99,
+     "b": 13.85
+    },
+    {
+     "text": "los dos bajan.",
+     "a": 13.85,
+     "b": 15.41
+    }
+   ],
+   "marks": {
+    "pausa": 9.49
+   },
+   "match": 1.0,
+   "end": 16.14
+  },
+  {
+   "key": "cumbres",
+   "start": 16.14,
+   "speech": 7.94,
+   "caption": "De hecho, los 20 países de Latinoamérica llegarían a su máximo antes de 2100. El último sería Honduras, en 2090.",
+   "caps": [
+    {
+     "text": "De hecho,",
+     "a": 16.14,
+     "b": 16.6
+    },
+    {
+     "text": "los 20 países de Latinoamérica",
+     "a": 16.6,
+     "b": 18.42
+    },
+    {
+     "text": "llegarían a su máximo",
+     "a": 18.42,
+     "b": 19.42
+    },
+    {
+     "text": "antes de 2100.",
+     "a": 19.42,
+     "b": 20.5
+    },
+    {
+     "text": "El último sería Honduras,",
+     "a": 20.5,
+     "b": 22.18
+    },
+    {
+     "text": "en 2090.",
+     "a": 22.18,
+     "b": 24.08
+    }
+   ],
+   "marks": {
+    "fin": 23.34
+   },
+   "match": 0.962,
+   "end": 24.32
+  },
+  {
+   "key": "hijos",
+   "start": 24.32,
+   "speech": 7.84,
+   "caption": "¿La razón? Cada vez nacen menos niños. En 11 de estos 20 países, una mujer tiene, en promedio, menos de 2 hijos. En Chile, poco más de 1.",
+   "caps": [
+    {
+     "text": "¿La razón?",
+     "a": 24.32,
+     "b": 24.64
+    },
+    {
+     "text": "Cada vez nacen menos niños.",
+     "a": 24.64,
+     "b": 26.32
+    },
+    {
+     "text": "En 11 de estos 20 países,",
+     "a": 26.32,
+     "b": 28.02
+    },
+    {
+     "text": "una mujer tiene,",
+     "a": 28.02,
+     "b": 28.92
+    },
+    {
+     "text": "en promedio,",
+     "a": 28.92,
+     "b": 29.68
+    },
+    {
+     "text": "menos de 2 hijos.",
+     "a": 29.68,
+     "b": 30.58
+    },
+    {
+     "text": "En Chile,",
+     "a": 30.58,
+     "b": 31.34
+    },
+    {
+     "text": "poco más de 1.",
+     "a": 31.34,
+     "b": 32.16
+    }
+   ],
+   "marks": {
+    "menos": 26.86,
+    "resaltar": 31.12
+   },
+   "match": 0.962,
+   "end": 32.91
+  },
+  {
+   "key": "final",
+   "start": 32.91,
+   "speech": 7.88,
+   "caption": "Brasil, por ejemplo, perdería 1 de cada 4 habitantes. Son proyecciones, y pueden cambiar. ¿Crees que se van a cumplir? Escríbelo en los comentarios.",
+   "caps": [
+    {
+     "text": "Brasil,",
+     "a": 32.91,
+     "b": 33.31
+    },
+    {
+     "text": "por ejemplo,",
+     "a": 33.31,
+     "b": 33.83
+    },
+    {
+     "text": "perdería 1 de cada",
+     "a": 33.83,
+     "b": 34.93
+    },
+    {
+     "text": "4 habitantes.",
+     "a": 34.93,
+     "b": 35.79
+    },
+    {
+     "text": "Son proyecciones,",
+     "a": 35.79,
+     "b": 36.95
+    },
+    {
+     "text": "y pueden cambiar.",
+     "a": 36.95,
+     "b": 37.75
+    },
+    {
+     "text": "¿Crees que se van",
+     "a": 37.75,
+     "b": 38.87
+    },
+    {
+     "text": "a cumplir?",
+     "a": 38.87,
+     "b": 39.39
+    },
+    {
+     "text": "Escríbelo en los comentarios.",
+     "a": 39.39,
+     "b": 40.79
+    }
+   ],
+   "marks": {
+    "p1": 34.05,
+    "pregunta": 38.27
+   },
+   "match": 1.0,
+   "end": 42.73
+  }
+ ]
+}

@@ -9,7 +9,9 @@ S.pueblo = (lt, d, p) => {
   const P = p.puntos, vmax = Math.max(...P.map(q => q.valor));
   let v = P[0].valor, yr = P[0].año;
   for (let i = 1; i < P.length; i++) {
-    const ti = M("p" + i, i * 3), k = eio(prog(lt, ti, ti + 1.6));
+    // cada paso dura 1,6 s, o menos si la marca siguiente llega antes (así no salta)
+    const ti = M("p" + i, i * 3), tn = i + 1 < P.length ? M("p" + (i + 1), (i + 1) * 3) : 1e9;
+    const k = eio(prog(lt, ti, ti + Math.max(.4, Math.min(1.6, tn - ti - .05))));
     if (k > 0) { v = lerp(P[i - 1].valor, P[i].valor, k); yr = lerp(P[i - 1].año, P[i].año, k); }
   }
   const late = p.proyeccion && yr >= p.proyeccion;
