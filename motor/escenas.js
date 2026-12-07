@@ -130,7 +130,7 @@ S.cifra = (lt, d, p) => {
   if (lluvia) for (let i = 0; i < 40; i++) {
     const x = (i * 97) % 1080, y = ((lt * 900 + i * 173) % 1400) + 100;
     s += `<line x1="${x}" y1="${y}" x2="${x - 12}" y2="${y + 50}" stroke="#AFC6DD" stroke-width="4" opacity=".5"/>`;
-  } else s += `<circle cx="880" cy="300" r="${100 + 8 * Math.sin(lt * 3)}" fill="#FFE066"/>`;
+  } else s += `<circle cx="900" cy="980" r="${90 + 8 * Math.sin(lt * 3)}" fill="#FFE066"/>`;   // abajo a la derecha: no tapa textos
   if ((p.objeto || "ninguno") === "pozo") s += pumpJack(760, 1150, baja ? 22 : 16 * Math.sin(lt * 3), 0.8, baja);
   const b = M("cambio", M("caida", 3.6));
   const k = eio(prog(lt, b, Math.max(b + 1.5, d - 1.0)));

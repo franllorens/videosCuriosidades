@@ -1,0 +1,33 @@
+{
+ "titulo": "En 2003, el sueldo mínimo de Uruguay era de 42 dólares",
+ "descripcion": "En 2003 Uruguay tenía el sueldo mínimo en dólares más bajo entre Uruguay, Chile, Brasil, México, Colombia y Perú: 42 dólares por mes. En 2023 tenía el más alto: 574. México fue el último durante 17 años y desde 2018 casi lo triplicó. Argentina no está en la comparación: con inflación alta, pasar su sueldo de diciembre a dólares con el cambio promedio del año lo infla mucho y la comparación no sería justa.",
+ "hashtags": ["uruguay", "mexico", "sueldominimo", "latinoamerica", "datos", "shorts"],
+ "fuente_pantalla": "Fuente: OIT (ILOSTAT). Sueldo mínimo mensual en US$, al cambio oficial promedio del año",
+ "musica": {"animo": "curiosa"},
+ "escenas": [
+  {"key": "hook", "tipo": "billetes",
+   "params": {"pais": "URY", "año": 2003, "valor": 42, "billetes": 3, "titulo": "Sueldo mínimo en Uruguay", "etiqueta": "por mes"},
+   "voz": "En dos mil tres, el sueldo mínimo en Uruguay era de cuarenta y dos dólares por mes. El más bajo de estos seis países.",
+   "texto": "En 2003, el sueldo mínimo en Uruguay era de 42 dólares por mes. El más bajo de estos seis países.",
+   "marcas": {"cuenta": "sueldo"}},
+  {"key": "carrera", "tipo": "carrera",
+   "params": {"items": ["URY", "CHL", "BRA", "MEX", "COL", "PER"], "fuente": "sueldo_min_usd", "desde": 2003, "hasta": 2023,
+              "titulo": "Sueldo mínimo", "subtitulo": "Dólares por mes", "prefijo": "US$ ", "resaltar": "URY"},
+   "voz": "Pero mira lo que pasó en veinte años. Chile iba adelante casi siempre. Pero Uruguay subió, y subió... hasta quedar primero. Quinientos setenta y cuatro dólares.",
+   "texto": "Pero mira lo que pasó en veinte años. Chile iba adelante casi siempre. Pero Uruguay subió, y subió, hasta quedar primero. 574 dólares.",
+   "marcas": {"fin": "primero"}},
+  {"key": "mexico", "tipo": "cifra",
+   "params": {"pais": "MEX", "valor": 196, "sufijo": "%", "rango": "2018 → 2024", "etiqueta": "Sueldo mínimo de México en dólares",
+              "aviso": "17 años en el último lugar", "monedas": [3, 10]},
+   "voz": "México, en cambio, fue el último durante diecisiete años. Pero desde dos mil dieciocho, en dólares... casi lo triplicó.",
+   "texto": "México, en cambio, fue el último durante 17 años. Pero desde 2018, en dólares, casi lo triplicó.",
+   "marcas": {"cambio": "dieciocho"}},
+  {"key": "final", "tipo": "podio",
+   "params": {"titulo": "2023", "subtitulo": "Sueldo mínimo en dólares", "items": ["URY", "CHL", "MEX"],
+              "pregunta": "¿Y en tu país?"},
+   "voz": "En dos mil veintitrés, Uruguay quedó primero, Chile segundo... y México, tercero. ¿Cuánto es el sueldo mínimo en tu país? Escríbelo en los comentarios.",
+   "texto": "En 2023, Uruguay quedó primero, Chile segundo, y México, tercero. ¿Cuánto es el sueldo mínimo en tu país? Escríbelo en los comentarios.",
+   "marcas": {"pregunta": "cuánto"}}
+ ],
+ "tomas": [["hook", "carrera"], ["mexico", "final"]]
+}

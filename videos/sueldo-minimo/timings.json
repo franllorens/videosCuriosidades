@@ -1,0 +1,203 @@
+{
+ "total": 32.2,
+ "voice": "co_h1",
+ "scenes": [
+  {
+   "key": "hook",
+   "start": 0.35,
+   "speech": 5.64,
+   "caption": "En 2003, el sueldo mínimo en Uruguay era de 42 dólares por mes. El más bajo de estos seis países.",
+   "caps": [
+    {
+     "text": "En 2003,",
+     "a": 0.35,
+     "b": 1.01
+    },
+    {
+     "text": "el sueldo mínimo en",
+     "a": 1.01,
+     "b": 2.03
+    },
+    {
+     "text": "Uruguay era de 42",
+     "a": 2.03,
+     "b": 3.17
+    },
+    {
+     "text": "dólares por mes.",
+     "a": 3.17,
+     "b": 4.19
+    },
+    {
+     "text": "El más bajo de estos",
+     "a": 4.19,
+     "b": 5.41
+    },
+    {
+     "text": "seis países.",
+     "a": 5.41,
+     "b": 5.99
+    }
+   ],
+   "marks": {
+    "cuenta": 1.37
+   },
+   "match": 1.0,
+   "end": 6.39
+  },
+  {
+   "key": "carrera",
+   "start": 6.39,
+   "speech": 8.54,
+   "caption": "Pero mira lo que pasó en veinte años. Chile iba adelante casi siempre. Pero Uruguay subió, y subió, hasta quedar primero. 574 dólares.",
+   "caps": [
+    {
+     "text": "Pero mira lo que pasó",
+     "a": 6.39,
+     "b": 7.21
+    },
+    {
+     "text": "en veinte años.",
+     "a": 7.21,
+     "b": 7.93
+    },
+    {
+     "text": "Chile iba adelante",
+     "a": 7.93,
+     "b": 9.11
+    },
+    {
+     "text": "casi siempre.",
+     "a": 9.11,
+     "b": 9.77
+    },
+    {
+     "text": "Pero Uruguay subió,",
+     "a": 9.77,
+     "b": 11.23
+    },
+    {
+     "text": "y subió,",
+     "a": 11.23,
+     "b": 12.43
+    },
+    {
+     "text": "hasta quedar primero.",
+     "a": 12.43,
+     "b": 13.23
+    },
+    {
+     "text": "574 dólares.",
+     "a": 13.23,
+     "b": 14.93
+    }
+   ],
+   "marks": {
+    "fin": 12.91
+   },
+   "match": 1.0,
+   "end": 15.68
+  },
+  {
+   "key": "mexico",
+   "start": 15.68,
+   "speech": 6.2,
+   "caption": "México, en cambio, fue el último durante 17 años. Pero desde 2018, en dólares, casi lo triplicó.",
+   "caps": [
+    {
+     "text": "México,",
+     "a": 15.68,
+     "b": 16.1
+    },
+    {
+     "text": "en cambio,",
+     "a": 16.1,
+     "b": 16.48
+    },
+    {
+     "text": "fue el último durante",
+     "a": 16.48,
+     "b": 17.32
+    },
+    {
+     "text": "17 años.",
+     "a": 17.32,
+     "b": 18.28
+    },
+    {
+     "text": "Pero desde 2018,",
+     "a": 18.28,
+     "b": 19.66
+    },
+    {
+     "text": "en dólares,",
+     "a": 19.66,
+     "b": 20.38
+    },
+    {
+     "text": "casi lo triplicó.",
+     "a": 20.38,
+     "b": 21.88
+    }
+   ],
+   "marks": {
+    "cambio": 19.46
+   },
+   "match": 1.0,
+   "end": 22.22
+  },
+  {
+   "key": "final",
+   "start": 22.22,
+   "speech": 8.02,
+   "caption": "En 2023, Uruguay quedó primero, Chile segundo, y México, tercero. ¿Cuánto es el sueldo mínimo en tu país? Escríbelo en los comentarios.",
+   "caps": [
+    {
+     "text": "En 2023,",
+     "a": 22.22,
+     "b": 23.04
+    },
+    {
+     "text": "Uruguay quedó primero,",
+     "a": 23.04,
+     "b": 24.28
+    },
+    {
+     "text": "Chile segundo,",
+     "a": 24.28,
+     "b": 25.2
+    },
+    {
+     "text": "y México,",
+     "a": 25.2,
+     "b": 26.34
+    },
+    {
+     "text": "tercero.",
+     "a": 26.34,
+     "b": 26.96
+    },
+    {
+     "text": "¿Cuánto es el sueldo",
+     "a": 26.96,
+     "b": 28.4
+    },
+    {
+     "text": "mínimo en tu país?",
+     "a": 28.4,
+     "b": 29.1
+    },
+    {
+     "text": "Escríbelo en los comentarios.",
+     "a": 29.1,
+     "b": 30.24
+    }
+   ],
+   "marks": {
+    "pregunta": 27.6
+   },
+   "match": 1.0,
+   "end": 32.2
+  }
+ ]
+}

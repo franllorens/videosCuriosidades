@@ -46,6 +46,10 @@ $D serie    poblacion COL ARG --desde 1960 --video $V  # serie completa (para el
 Fuentes: `pib_pc` (Maddison 2023 vía OWID), `poblacion` (Banco Mundial), `owid:<slug-del-gráfico>` (cualquier
 gráfico de ourworldindata.org/grapher/…) y `wb:<código>` (cualquier indicador del Banco Mundial: esperanza de
 vida `wb:SP.DYN.LE00.IN`, exportaciones de combustibles `wb:TX.VAL.FUEL.ZS.UN`, etc.).
+`sueldo_min_usd` / `sueldo_min_local` / `sueldo_min_ppa` (sueldo mínimo mensual de la OIT) y `ilo:<dataset>[:<clasif>]`
+(cualquier dataset de ILOSTAT).
+- **Dólares y países con inflación alta:** la OIT pasa a US$ el sueldo de diciembre con el cambio **promedio del año**.
+  Con inflación alta (Argentina, Venezuela) eso lo infla mucho: no los compares en dólares; explicalo en la descripción.
 
 - **Verificá también las frases sin números** ("dependía del petróleo para casi todo") con un indicador.
 - Un hecho que no sale de una serie (fecha de un tratado, una reforma) va como nota, **solo después de

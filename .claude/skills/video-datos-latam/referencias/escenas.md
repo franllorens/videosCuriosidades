@@ -23,6 +23,13 @@ Países siempre por ISO3 (`motor/paises.json`).
 Los valores de `items`, `valores` y `valor` tienen que salir de `datos.json` (la validación lo controla).
 `grafico` lee las series directo de `datos.json` (corré `datos.py serie` o `cruces` para esos países).
 
+## Escenas propias ya hechas (copiables a otro video)
+
+`balanza`, `fabrica`, `torres`, `laboratorio` (videos/corea-argentina) · `tabla` (ranking en papel viejo), `canal`
+(videos/panama-argentina) · `familias` (hijos por mujer, videos/poblacion-colombia) · `billetes` (sueldo del mes),
+`carrera` (carrera de barras año a año desde una serie, videos/sueldo-minimo). Si una se repite mucho, pasala a la
+biblioteca, pero cambiale algo al reusarla para que los videos no se vean iguales.
+
 ## Escenas propias del video (`videos/<slug>/escenas.js`)
 
 Cada video tiene que tener al menos una escena dibujada para ese tema. Se escribe igual que las de la

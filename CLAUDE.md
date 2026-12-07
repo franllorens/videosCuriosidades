@@ -31,7 +31,7 @@ código; la voz se genera con TTS.
 **Para hacer un video, usar la skill `video-datos-latam`** (`.claude/skills/video-datos-latam/SKILL.md`):
 tema → datos verificados → guion → escenas → voz → MP4 + descripción.
 - `motor/` — el pipeline, común a todos los videos.
-  - `datos.py` — única fuente de cifras: baja Maddison/OWID y Banco Mundial (caché en `data/cache/`), calcula
+  - `datos.py` — única fuente de cifras: baja Maddison/OWID, Banco Mundial y OIT (ILOSTAT) (caché en `data/cache/`), calcula
     cruces, comparaciones, cambios, rankings y anota todo con su cita en `videos/<slug>/datos.json`.
   - `hacer_video.py` — valida (escenas, países, marcas y **cada cifra en pantalla contra datos.json**), genera la
     voz, renderiza y escribe `descripcion.txt` (fuentes + atribución de la voz).
@@ -66,6 +66,9 @@ tema → datos verificados → guion → escenas → voz → MP4 + descripción.
   más rica y Panamá era 13.º de 20 países latinoamericanos; en 2022 es 1.º (Puerto Rico, territorio de EE. UU., queda afuera).
   Argentina 2011→2022: −8,6 % (su máximo fue 2011).
 - Rep. Dominicana pasa a Brasil en **2016** (no 2017) y sigue arriba; en 1950 Brasil era 1,37× más rico, en 2022 RD es 1,21× más rica.
+- Sueldo mínimo en US$ (OIT, ILOSTAT; cambio oficial promedio del año), entre URY, CHL, BRA, MEX, COL y PER:
+  Uruguay último en 2002–2005 (2003: 42) y primero en 2023 (574, ×13,55). México último 2006–2022 (17 años);
+  2018→2024 +196 %. Argentina queda afuera: con inflación alta, la conversión de la OIT la infla.
 - Población (Banco Mundial): Colombia pasa a Argentina (1992) y a España (2014); Perú pasa a Venezuela (2016),
   Venezuela pierde habitantes desde 2016. España tenía 1,95× la población de Colombia en 1960; hijos por mujer
   1960 Colombia 6,74 vs España 2,86, 2024: 1,63 vs 1,10. Colombia es 2.º país de habla hispana en habitantes (2025).
@@ -78,7 +81,8 @@ con todo (Chatterbox fija su versión de torch; la primera corrida baja ~3 GB de
 1. ~~Voz natural gratis~~ (`motor/voz.py`) (hecho: Chatterbox + Whisper).
 2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). ~~Elegir voz del canal~~ (co_h1).
 3. ~~Convertir el pipeline en una skill~~ (hecho: `video-datos-latam`; Venezuela vs España migrado a `videos/`).
-4. ~~Videos de la prueba~~: Venezuela, Corea, Panamá y Población (`videos/poblacion-colombia`) hechos. Falta sueldo mínimo.
+4. ~~Videos de la prueba~~: Venezuela, Corea, Panamá, Población (`videos/poblacion-colombia`) y Sueldo mínimo
+   (`videos/sueldo-minimo`) hechos. Siguiente: la cola de ideas.
 
 ## Cola de ideas (lista de Francisco, 7 dic 2026)
 Antes de usar cualquier cifra de la lista, verificarla con `motor/datos.py`: varias venían de datos viejos.
@@ -91,10 +95,9 @@ Comparaciones (Maddison 2023):
 4. Rep. Dominicana vs Brasil: el cruce es **2016** (no 2017). Datos listos en Maddison; público del Caribe y Brasil.
 
 Dinero y bolsillo (falta fuente; hay que sumarla a `datos.py`):
-5. Horas de sueldo mínimo para comprar un iPhone por país. Sueldo mínimo: ILOSTAT. Precio del iPhone: tienda oficial
+5. Horas de sueldo mínimo para comprar un iPhone por país. Sueldo mínimo: `datos.py sueldo_min_local`. Precio del iPhone: tienda oficial
    de Apple donde exista; si no, no inventar (hace falta una fuente citable por país y fecha).
-6. Sueldo mínimo en dólares ARG/BRA/CHL/URY/MEX 2000→hoy como carrera de barras (ILOSTAT o fuentes oficiales +
-   tipo de cambio del Banco Mundial PA.NUS.FCRF). Requiere una escena nueva "carrera de barras".
+6. ~~Sueldo mínimo en dólares como carrera de barras~~ (hecho: `videos/sueldo-minimo`, sin Argentina; ver ganchos).
 7. Cuánto valen $100 de 1990 en cada país: inflación del Banco Mundial (FP.CPI.TOTL). Ojo con cambios de moneda
    (Argentina, Brasil, Venezuela, Perú): explicarlo o elegir países sin redenominación.
 8. Dólar blue vs oficial desde 2011: el blue no está en el Banco Mundial; fuente a decidir (p. ej. series

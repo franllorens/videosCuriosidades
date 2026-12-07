@@ -5,6 +5,9 @@ Fuentes (se bajan solas y quedan en data/cache/):
   poblacion    Población total, Banco Mundial (SP.POP.TOTL)
   owid:<slug>  cualquier gráfico de Our World in Data (el slug de ourworldindata.org/grapher/<slug>)
   wb:<código>  cualquier indicador del Banco Mundial (p. ej. wb:NY.GDP.PCAP.PP.KD, wb:SP.DYN.LE00.IN)
+  ilo:<dataset>[:<clasificación>]  cualquier dataset de ILOSTAT (OIT), p. ej. ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_USD
+  sueldo_min_usd / sueldo_min_local / sueldo_min_ppa
+               sueldo mínimo mensual (OIT, ILOSTAT, valor al 31 de diciembre) en US$, moneda local o PPA
 
 Países: código ISO3 (VEN, ESP, ARG...) o nombre en español/inglés que esté en motor/paises.json.
 
@@ -23,7 +26,9 @@ import os, sys, json, csv, io, re, argparse, urllib.request, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "data", "cache")
 PAISES = json.load(open(os.path.join(ROOT, "motor", "paises.json")))
-ALIAS = {"pib_pc": "owid:gdp-per-capita-maddison-project-database", "poblacion": "wb:SP.POP.TOTL"}
+ALIAS = {"pib_pc": "owid:gdp-per-capita-maddison-project-database", "poblacion": "wb:SP.POP.TOTL",
+         "sueldo_min_usd": "ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_USD", "sueldo_min_local": "ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_LCU",
+         "sueldo_min_ppa": "ilo:EAR_INEE_CUR_NB_A:CUR_TYPE_PPP"}
 
 
 def _norm(s):
@@ -85,6 +90,23 @@ def cargar(fuente):
         name = raw[1][0]["indicator"]["value"] if raw[1] else key
         info = {"fuente": fuente, "titulo": name, "unidad": "", "cita": f"Banco Mundial, World Development Indicators ({key})",
                 "url": f"https://data.worldbank.org/indicator/{key}"}
+        return data, info
+    if kind == "ilo":
+        ds, _, clas = key.partition(":")
+        url = f"https://rplumber.ilo.org/data/indicator/?id={ds}&format=.csv"
+        rows = list(csv.DictReader(open(_get(url, os.path.join(CACHE, f"ilo_{ds}.csv")), encoding="utf-8-sig")))
+        if clas:
+            rows = [r for r in rows if r.get("classif1") == clas]
+        # Algunos países mezclan series de fuentes distintas (p. ej. un año suelto en otra unidad):
+        # se usa una sola serie por país, la de la fuente con más años.
+        by = {}
+        for r in rows:
+            if r["obs_value"] not in ("", None):
+                by.setdefault(r["ref_area"], {}).setdefault(r["source"], {})[int(r["time"])] = float(r["obs_value"])
+        data = {c: max(srcs.values(), key=len) for c, srcs in by.items()}
+        info = {"fuente": fuente, "titulo": f"ILOSTAT {ds}" + (f" ({clas})" if clas else ""), "unidad": clas,
+                "cita": f"OIT, ILOSTAT ({ds}{', ' + clas if clas else ''})",
+                "url": f"https://rshiny.ilo.org/dataexplorer/?lang=es&id={ds}"}
         return data, info
     sys.exit(f"Fuente desconocida: {fuente}")
 

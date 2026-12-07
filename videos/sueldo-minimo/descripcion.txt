@@ -1,0 +1,12 @@
+En 2003, el sueldo mínimo de Uruguay era de 42 dólares
+
+En 2003 Uruguay tenía el sueldo mínimo en dólares más bajo entre Uruguay, Chile, Brasil, México, Colombia y Perú: 42 dólares por mes. En 2023 tenía el más alto: 574. México fue el último durante 17 años y desde 2018 casi lo triplicó. Argentina no está en la comparación: con inflación alta, pasar su sueldo de diciembre a dólares con el cambio promedio del año lo infla mucho y la comparación no sería justa.
+
+Fuentes:
+- OIT, ILOSTAT (EAR_INEE_CUR_NB_A, CUR_TYPE_USD) — https://rshiny.ilo.org/dataexplorer/?lang=es&id=EAR_INEE_CUR_NB_A
+- Conversión a dólares de la OIT: tipo de cambio oficial promedio del año (verificado contra Banco Mundial PA.NUS.FCRF): OIT, ILOSTAT (EAR_INEE_CUR_NB_A); Banco Mundial PA.NUS.FCRF
+- México tuvo el sueldo mínimo en dólares más bajo de los 6 países (URY, CHL, BRA, MEX, COL, PER) todos los años de 2006 a 2022: 17 años seguidos: OIT, ILOSTAT (EAR_INEE_CUR_NB_A, CUR_TYPE_USD), comprobado año por año
+
+Voz generada con Chatterbox (Resemble AI) a partir de grabaciones del "Crowdsourced high-quality Colombian Spanish speech data set" de Google (OpenSLR 72), licencia CC BY-SA 4.0.
+
+#uruguay #mexico #sueldominimo #latinoamerica #datos #shorts
