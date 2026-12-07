@@ -1,221 +1,251 @@
 {
- "total": 43.108,
- "voice": "pineda",
+ "total": 45.31,
+ "voice": "co_h1",
  "scenes": [
   {
    "key": "hook",
    "start": 0.35,
-   "speech": 4.421,
+   "speech": 4.58,
    "caption": "En 1970, un venezolano promedio era más rico que un español.",
-   "match": 0.96,
    "caps": [
     {
      "text": "En 1970,",
      "a": 0.35,
-     "b": 1.79
+     "b": 1.37
     },
     {
      "text": "un venezolano promedio",
-     "a": 1.79,
-     "b": 3.33
+     "a": 1.37,
+     "b": 3.03
     },
     {
      "text": "era más rico que un",
-     "a": 3.33,
-     "b": 4.29
+     "a": 3.03,
+     "b": 4.57
     },
     {
      "text": "español.",
-     "a": 4.29,
-     "b": 4.54
+     "a": 4.57,
+     "b": 4.93
     }
    ],
-   "end": 5.071
+   "marks": {},
+   "match": 1.0,
+   "end": 5.37
   },
   {
    "key": "petroleo",
-   "start": 5.071,
-   "speech": 6.196,
-   "caption": "¿El secreto? Petróleo. Venezuela le vendía petróleo al mundo, y cada barril era plata que entraba.",
-   "match": 0.968,
+   "start": 5.37,
+   "speech": 7.48,
+   "caption": "¿Cuál era el secreto? El petróleo. Venezuela le vendía petróleo al mundo entero, y cada barril era dinero que entraba al país.",
    "caps": [
     {
-     "text": "¿El secreto?",
-     "a": 5.071,
-     "b": 5.831
+     "text": "¿Cuál era el secreto?",
+     "a": 5.37,
+     "b": 6.43
     },
     {
-     "text": "Petróleo.",
-     "a": 5.831,
-     "b": 6.431
+     "text": "El petróleo.",
+     "a": 6.43,
+     "b": 7.47
     },
     {
      "text": "Venezuela le vendía",
-     "a": 6.431,
-     "b": 8.111
+     "a": 7.47,
+     "b": 9.53
     },
     {
-     "text": "petróleo al mundo,",
-     "a": 8.111,
-     "b": 9.111
+     "text": "petróleo al mundo entero,",
+     "a": 9.53,
+     "b": 10.85
     },
     {
      "text": "y cada barril era",
-     "a": 9.111,
-     "b": 10.271
+     "a": 10.85,
+     "b": 11.81
     },
     {
-     "text": "plata que entraba.",
-     "a": 10.271,
-     "b": 11.231
+     "text": "dinero que entraba",
+     "a": 11.81,
+     "b": 12.61
+    },
+    {
+     "text": "al país.",
+     "a": 12.61,
+     "b": 12.86
     }
    ],
-   "end": 11.567
+   "marks": {},
+   "match": 1.0,
+   "end": 13.6
   },
   {
    "key": "grafico",
-   "start": 11.567,
-   "speech": 5.158,
-   "caption": "Pero en 1983, España la pasó. Y nunca más la volvió a alcanzar.",
-   "match": 1.0,
+   "start": 13.6,
+   "speech": 5.84,
+   "caption": "Pero en 1983, España la superó. Y Venezuela nunca más la volvió a alcanzar.",
    "caps": [
     {
      "text": "Pero en 1983,",
-     "a": 11.567,
-     "b": 13.347
+     "a": 13.6,
+     "b": 15.04
     },
     {
-     "text": "España la pasó.",
-     "a": 13.347,
-     "b": 14.667
+     "text": "España la superó.",
+     "a": 15.04,
+     "b": 17.44
     },
     {
-     "text": "Y nunca más la volvió",
-     "a": 14.667,
-     "b": 16.067
+     "text": "Y Venezuela nunca",
+     "a": 17.44,
+     "b": 18.28
     },
     {
-     "text": "a alcanzar.",
-     "a": 16.067,
-     "b": 16.687
+     "text": "más la volvió a alcanzar.",
+     "a": 18.28,
+     "b": 19.44
     }
    ],
-   "end": 17.025
+   "marks": {},
+   "match": 1.0,
+   "end": 19.92
   },
   {
    "key": "europa",
-   "start": 17.025,
-   "speech": 6.145,
-   "caption": "España entró a la Comunidad Europea en 1986, y su economía siguió creciendo.",
-   "match": 1.0,
+   "start": 19.92,
+   "speech": 6.96,
+   "caption": "Tres años después, en 1986, España entró a la Comunidad Europea. Y su economía siguió creciendo.",
    "caps": [
     {
-     "text": "España entró a la",
-     "a": 17.025,
-     "b": 17.925
-    },
-    {
-     "text": "Comunidad Europea",
-     "a": 17.925,
-     "b": 19.225
+     "text": "Tres años después,",
+     "a": 19.92,
+     "b": 21.16
     },
     {
      "text": "en 1986,",
-     "a": 19.225,
-     "b": 20.545
+     "a": 21.16,
+     "b": 22.52
     },
     {
-     "text": "y su economía siguió",
-     "a": 20.545,
-     "b": 22.565
+     "text": "España entró a la",
+     "a": 22.52,
+     "b": 23.86
+    },
+    {
+     "text": "Comunidad Europea.",
+     "a": 23.86,
+     "b": 25.26
+    },
+    {
+     "text": "Y su economía siguió",
+     "a": 25.26,
+     "b": 26.42
     },
     {
      "text": "creciendo.",
-     "a": 22.565,
-     "b": 23.045
+     "a": 26.42,
+     "b": 26.88
     }
    ],
-   "end": 23.47
+   "marks": {},
+   "match": 1.0,
+   "end": 27.63
   },
   {
    "key": "caida",
-   "start": 23.47,
-   "speech": 9.453,
-   "caption": "Venezuela dependía del petróleo para casi todo lo que exportaba. Y desde 2013, el ingreso por persona cayó un 71%.",
-   "match": 1.0,
+   "start": 27.63,
+   "speech": 9.6,
+   "caption": "Mientras tanto, Venezuela dependía del petróleo para casi todo lo que exportaba. Y desde 2013, el ingreso por persona se desplomó: cayó un 71%.",
    "caps": [
     {
+     "text": "Mientras tanto,",
+     "a": 27.63,
+     "b": 28.29
+    },
+    {
      "text": "Venezuela dependía",
-     "a": 23.47,
-     "b": 24.61
+     "a": 28.29,
+     "b": 29.25
     },
     {
      "text": "del petróleo para",
-     "a": 24.61,
-     "b": 25.51
+     "a": 29.25,
+     "b": 30.09
     },
     {
      "text": "casi todo lo que exportaba.",
-     "a": 25.51,
-     "b": 27.03
+     "a": 30.09,
+     "b": 31.39
     },
     {
      "text": "Y desde 2013,",
-     "a": 27.03,
-     "b": 28.43
+     "a": 31.39,
+     "b": 33.17
     },
     {
      "text": "el ingreso por persona",
-     "a": 28.43,
-     "b": 29.93
+     "a": 33.17,
+     "b": 34.41
+    },
+    {
+     "text": "se desplomó:",
+     "a": 34.41,
+     "b": 35.13
     },
     {
      "text": "cayó un 71%.",
-     "a": 29.93,
-     "b": 31.53
+     "a": 35.13,
+     "b": 37.23
     }
    ],
-   "end": 33.223
+   "marks": {
+    "caida": 32.35
+   },
+   "match": 1.0,
+   "end": 37.23
   },
   {
    "key": "final",
-   "start": 33.223,
-   "speech": 7.985,
-   "caption": "Hoy, un español promedio es 6 veces más rico. ¿Cómo pudo pasar algo así? Te leo en los comentarios.",
-   "match": 1.0,
+   "start": 37.23,
+   "speech": 6.1,
+   "caption": "Hoy, un español promedio es 6 veces más rico que un venezolano. ¿Cómo pudo pasar algo así? Te leo en los comentarios.",
    "caps": [
     {
      "text": "Hoy,",
-     "a": 33.223,
-     "b": 33.473
+     "a": 37.23,
+     "b": 37.95
     },
     {
      "text": "un español promedio",
-     "a": 33.473,
-     "b": 34.703
+     "a": 37.95,
+     "b": 38.99
     },
     {
-     "text": "es 6 veces más rico.",
-     "a": 34.703,
-     "b": 35.943
+     "text": "es 6 veces más rico",
+     "a": 38.99,
+     "b": 39.83
     },
     {
-     "text": "¿Cómo pudo pasar algo",
-     "a": 35.943,
-     "b": 37.823
+     "text": "que un venezolano.",
+     "a": 39.83,
+     "b": 40.65
     },
     {
-     "text": "así?",
-     "a": 37.823,
-     "b": 38.073
+     "text": "¿Cómo pudo pasar algo así?",
+     "a": 40.65,
+     "b": 42.15
     },
     {
      "text": "Te leo en los comentarios.",
-     "a": 38.073,
-     "b": 39.503
+     "a": 42.15,
+     "b": 43.33
     }
    ],
-   "end": 43.108
+   "marks": {
+    "pregunta": 41.03
+   },
+   "match": 1.0,
+   "end": 45.31
   }
  ]
 }

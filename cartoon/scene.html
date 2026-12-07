@@ -137,6 +137,9 @@ const ground = (c, y = 1250) => `<rect x="0" y="${y}" width="1080" height="${192
 
 // ---------- scenes (lt = local time, d = duration) ----------
 const S = {};
+// M(nombre, porDefecto): segundo (en tiempo local de la escena) en que se dice la palabra marcada en guion.json
+let CUR = { marks: {}, st: 0 };
+const M = (name, dflt) => (CUR.marks && CUR.marks[name] != null) ? CUR.marks[name] - CUR.st : dflt;
 S.hook = (lt, d) => {
   const pop = eob(prog(lt, 0, .45));
   let s = bgGrad("gh", "#9AD8FF", "#E8F7FF") + `<circle cx="900" cy="330" r="${90 + 6 * Math.sin(lt * 3)}" fill="#FFE066"/>` + ground("#8BD17C");
@@ -228,14 +231,15 @@ S.caida = (lt, d) => {
     s += `<line x1="${x}" y1="${y}" x2="${x - 12}" y2="${y + 50}" stroke="#AFC6DD" stroke-width="4" opacity=".5"/>`;
   }
   s += pumpJack(760, 1150, 22, 0.8, true);
-  const k = eio(prog(lt, 3.6, d - 1.0));      // drop happens on "desde 2013..."
+  const b = M("caida", 3.6);                 // la caída arranca en "desde 2013..."
+  const k = eio(prog(lt, b, Math.max(b + 1.5, d - 1.0)));
   const n = Math.round(lerp(18, 5, k));
   s += coinStack(300, 1290, n, 1);
-  s += person(300, 1290 - n * 16 - 24, 0.8, { kind: "ve", mood: lt > 3.8 ? "sad" : "wow", armL: 120, armR: 60 });
-  s += g(txt(540, 330, "2013 → 2022", 90, "#fff", { stroke: OUT, sw: 12 }), "", prog(lt, 3.4, 3.8));
-  s += g(txt(540, 640, `−${Math.round(71 * k)}%`, 260, "#FF4D5E", { stroke: "#fff", sw: 16 }), `translate(540,560) scale(${0.8 + 0.2 * eob(prog(lt, 3.6, 4))}) translate(-540,-560)`, prog(lt, 3.6, 3.9));
-  s += g(txt(540, 740, "INGRESO POR PERSONA", 56, "#fff", { stroke: OUT, sw: 10 }), "", prog(lt, 3.8, 4.2));
-  s += g(txt(540, 330, "TODO DEPENDÍA DEL PETRÓLEO", 64, "#FFCC00", { stroke: OUT, sw: 12 }), "", prog(lt, 0.2, .5) * (1 - prog(lt, 3.2, 3.4)));
+  s += person(300, 1290 - n * 16 - 24, 0.8, { kind: "ve", mood: lt > b + .2 ? "sad" : "wow", armL: 120, armR: 60 });
+  s += g(txt(540, 330, "2013 → 2022", 90, "#fff", { stroke: OUT, sw: 12 }), "", prog(lt, b - .2, b + .2));
+  s += g(txt(540, 640, `−${Math.round(71 * k)}%`, 260, "#FF4D5E", { stroke: "#fff", sw: 16 }), `translate(540,560) scale(${0.8 + 0.2 * eob(prog(lt, b, b + .4))}) translate(-540,-560)`, prog(lt, b, b + .3));
+  s += g(txt(540, 740, "INGRESO POR PERSONA", 56, "#fff", { stroke: OUT, sw: 10 }), "", prog(lt, b + .2, b + .6));
+  s += g(txt(540, 330, "TODO DEPENDÍA DEL PETRÓLEO", 64, "#FFCC00", { stroke: OUT, sw: 12 }), "", prog(lt, 0.2, .5) * (1 - prog(lt, b - .4, b - .2)));
   return s;
 };
 S.final = (lt, d) => {
@@ -247,7 +251,7 @@ S.final = (lt, d) => {
   s += g(moneyBag(0, 0, .55), `translate(200,1290) scale(${eob(prog(lt, .5, .9))})`);
   s += person(200, 1180, 0.55, { kind: "ve", mood: "sad", armL: 120, armR: 60 });
   s += person(900, 1290, 0.55, { kind: "es", mood: "wow", bounce: Math.abs(Math.sin(lt * 5)) * 16, armL: 210, armR: -30 });
-  const ck = prog(lt, 2.3, 2.7);
+  const q = M("pregunta", 2.3), ck = prog(lt, q, q + .4);
   s += g(`<rect x="140" y="760" width="800" height="120" rx="30" fill="#1b1b2f"/>` + txt(540, 842, "¿CÓMO PUDO PASAR?", 70, "#FFCC00"), `translate(540,820) scale(${eob(ck)}) translate(-540,-820)`, ck > 0 ? 1 : 0);
   return s;
 };
@@ -278,6 +282,7 @@ window.renderFrame = function (t) {
   let i = sc.length - 1;
   for (let j = 0; j < sc.length; j++) { const st = j === 0 ? 0 : sc[j].start - 0.15; if (t >= st) i = j; }
   const cur = sc[i], st = i === 0 ? 0 : cur.start - 0.15, en = i === sc.length - 1 ? TIM.total : sc[i + 1].start - 0.15;
+  CUR = { marks: cur.marks || {}, st };
   let s = S[cur.key](t - st, en - st);
   // whip transition: white flash at each cut
   const since = t - st;

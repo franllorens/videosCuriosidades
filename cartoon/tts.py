@@ -1,150 +1,299 @@
-"""Narración 100 % local y gratis: Chatterbox Multilingual (Resemble AI, licencia MIT) clona la voz
-de referencia y Whisper (faster-whisper) verifica lo dicho y da los tiempos por palabra para los subtítulos.
-Escribe cartoon/voice.wav + cartoon/timings.json.
+"""Narración 100 % local y gratis.
 
-Uso: python3 tts.py [voz]      voz = nombre de archivo en voces/ (por defecto: pineda)
-Corre en CPU (~4-5 s de cómputo por segundo de audio); con GPU NVIDIA usa cuda solo.
+Chatterbox Multilingual (Resemble AI, licencia MIT) clona la voz de referencia; Whisper (faster-whisper)
+verifica que se dijo el guion y da el tiempo de cada palabra. Las escenas se generan agrupadas en "tomas"
+(varias escenas seguidas en una sola generación) para que la entonación y las pausas fluyan entre cortes;
+el corte de cada escena y los subtítulos se ubican después con los tiempos de Whisper.
+Después se rearman las pausas según la puntuación del guion; eso también borra ruidos o balbuceos que el
+modelo a veces mete entre frases. Cada recorte se verifica con Whisper y se descarta si tapa una palabra.
+
+Entrada: cartoon/guion.json (ver ese archivo). Salida: cartoon/voice.wav + cartoon/timings.json.
+Uso: python3 tts.py [voz] [guion.json]      voz = archivo en voces/ (por defecto: pineda)
+CPU: ~4-5 s de cómputo por segundo de audio. Con GPU NVIDIA usa CUDA solo.
+
+Consejos de guion (para que suene fluido):
+- Frases cortas, como se habla. Una idea por frase.
+- La puntuación manda las pausas: coma = respiro, punto = pausa, "..." = suspenso, "?" = cambio de tono.
+- Números escritos en palabras en "voz" ("mil novecientos setenta"); en "texto" (pantalla) van en cifras.
+- Vocabulario neutro (dinero, no plata/lana/pasta).
 """
 import os as _os
 ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import sys, json, re, difflib, unicodedata
-import numpy as np, soundfile as sf, torch, librosa
+import numpy as np, soundfile as sf
 from num2words import num2words
 
 VOICE = sys.argv[1] if len(sys.argv) > 1 else "pineda"
+GUION = sys.argv[2] if len(sys.argv) > 2 else _os.path.join(ROOT, "cartoon", "guion.json")
 REF = _os.path.join(ROOT, "voces", f"{VOICE}.wav")
-GAP, LEAD_IN, TAIL = 0.30, 0.35, 1.6
-EXAGGERATION, CFG = 0.55, 0.45   # más expresivo y algo más ágil que el default (0.5 / 0.5)
-MIN_MATCH, TRIES = 0.88, 4       # parecido mínimo guion vs. transcripción, reintentos por escena
-
-SCENES = [
-    ("hook", "En mil novecientos setenta, un venezolano promedio era más rico que un español."),
-    ("petroleo", "¿El secreto? Petróleo. Venezuela le vendía petróleo al mundo, y cada barril era plata que entraba."),
-    ("grafico", "Pero en mil novecientos ochenta y tres, España la pasó. Y nunca más la volvió a alcanzar."),
-    ("europa", "España entró a la Comunidad Europea en mil novecientos ochenta y seis, y su economía siguió creciendo."),
-    ("caida", "Venezuela dependía del petróleo para casi todo lo que exportaba. Y desde el dos mil trece, el ingreso por persona cayó un setenta y uno por ciento."),
-    ("final", "Hoy, un español promedio es seis veces más rico. ¿Cómo pudo pasar algo así? Te leo en los comentarios."),
-]
-# subtítulos en pantalla (con cifras en vez de palabras)
-CAPTIONS = {
-    "hook": "En 1970, un venezolano promedio era más rico que un español.",
-    "petroleo": "¿El secreto? Petróleo. Venezuela le vendía petróleo al mundo, y cada barril era plata que entraba.",
-    "grafico": "Pero en 1983, España la pasó. Y nunca más la volvió a alcanzar.",
-    "europa": "España entró a la Comunidad Europea en 1986, y su economía siguió creciendo.",
-    "caida": "Venezuela dependía del petróleo para casi todo lo que exportaba. Y desde 2013, el ingreso por persona cayó un 71%.",
-    "final": "Hoy, un español promedio es 6 veces más rico. ¿Cómo pudo pasar algo así? Te leo en los comentarios.",
-}
+LEAD_IN, TAIL, TAKE_GAP = 0.35, 1.6, 0.45
+EXAGGERATION, CFG = 0.6, 0.4     # algo más expresivo y ágil que el default (0.5 / 0.5)
+MIN_MATCH, TRIES = 0.9, 4        # parecido mínimo guion vs. transcripción, reintentos por toma
+SCENE_LEAD = 0.15                # scene.html cambia de escena 0,15 s antes de la primera palabra
 
 
 # ---------- texto -> palabras habladas normalizadas ----------
+def _num(m):
+    g = m.group()
+    v = float(g.replace(",", ".")) if re.search(r"[.,]", g) else int(g)
+    return " " + num2words(v, lang="es") + " "
+
+
 def spoken_tokens(text):
     text = re.sub(r"(\d+(?:[.,]\d+)?)\s*%", r"\1 por ciento", text)
-    text = re.sub(r"\d+(?:[.,]\d+)?", lambda m: " " + num2words(float(m.group().replace(",", ".")) if re.search(r"[.,]", m.group()) else int(m.group()), lang="es") + " ", text)
-    text = text.lower()
+    text = re.sub(r"\d+(?:[.,]\d+)?", _num, text).lower()
     text = "".join(c for c in unicodedata.normalize("NFD", text) if unicodedata.category(c) != "Mn")
     return re.findall(r"[a-zñ]+", text)
 
 
+def tokens_with_punct(text):
+    """Como spoken_tokens, pero cada token lleva la puntuación que lo sigue en el guion."""
+    out = []
+    for w in text.split():
+        toks = spoken_tokens(w)
+        m = re.search(r"(\.\.\.|…|[.?!:;,])\W*$", w)
+        out += [(t, m.group(1) if m and k == len(toks) - 1 else "") for k, t in enumerate(toks)]
+    return out
+
+
 def caption_chunks(caption):
-    """Mismo corte que usaba scene.html: >16 caracteres o puntuación."""
+    """Trozos de subtítulo: se corta al pasar 16 caracteres o en puntuación."""
     chunks, cur = [], []
     for w in caption.split(" "):
         cur.append(w)
-        if len(" ".join(cur)) > 16 or re.search(r"[.?!,]$", w):
+        if len(" ".join(cur)) > 16 or re.search(r"[.?!,:]$", w):
             chunks.append(" ".join(cur)); cur = []
     if cur:
         chunks.append(" ".join(cur))
-    return chunks
+    # no dejar una palabra corta sola ("así?"): se pega al trozo anterior si entra en pantalla
+    merged = []
+    for c in chunks:
+        if merged and len(c) <= 7 and " " not in c and not re.search(r"[.?!,:]$", merged[-1]) and len(merged[-1]) + len(c) < 28:
+            merged[-1] += " " + c
+        else:
+            merged.append(c)
+    return merged
+
+
+def align(tokens, words, t0=0.0, t1=None):
+    """Para cada token devuelve (inicio, fin) en segundos según las palabras de Whisper.
+    Los tokens que Whisper no reconoció se interpolan entre los vecinos reconocidos."""
+    if t1 is None:
+        t1 = words[-1][2] if words else t0
+    sm = difflib.SequenceMatcher(a=tokens, b=[w[0] for w in words], autojunk=False)
+    amap = {}
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            amap[blk.a + k] = words[blk.b + k][1:3]
+    known = sorted(amap)
+    out = []
+    for i in range(len(tokens)):
+        if i in amap:
+            out.append(amap[i]); continue
+        before = [a for a in known if a < i]; after = [a for a in known if a > i]
+        ta, ia = (amap[before[-1]][1], before[-1]) if before else (t0, -1)
+        tb, ib = (amap[after[0]][0], after[0]) if after else (t1, len(tokens))
+        step = (tb - ta) / (ib - ia)
+        out.append((ta + step * (i - ia - 1), ta + step * (i - ia)))
+    return out, sm.ratio()
 
 
 # ---------- modelos ----------
-dev = "cuda" if torch.cuda.is_available() else "cpu"
-torch.set_num_threads(max(1, _os.cpu_count() or 1))
-from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-from faster_whisper import WhisperModel
-tts = ChatterboxMultilingualTTS.from_pretrained(device=dev)
-tts.prepare_conditionals(REF, exaggeration=EXAGGERATION)
-asr = WhisperModel("small", device=dev, compute_type="int8" if dev == "cpu" else "float16")
-SR = tts.sr
+def load_models():
+    global tts, asr, SR
+    import torch
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    from faster_whisper import WhisperModel
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    torch.set_num_threads(max(1, _os.cpu_count() or 1))
+    tts = ChatterboxMultilingualTTS.from_pretrained(device=dev)
+    tts.prepare_conditionals(REF, exaggeration=EXAGGERATION)
+    asr = WhisperModel("small", device=dev, compute_type="int8" if dev == "cpu" else "float16")
+    SR = tts.sr
 
 
 def transcribe(s):
+    import librosa
     segs, _ = asr.transcribe(librosa.resample(s, orig_sr=SR, target_sr=16000), language="es", word_timestamps=True)
-    words = []  # (token, start, end) con números expandidos y tiempo repartido
+    words = []  # (token, inicio, fin, puntuación tras el token), con números expandidos y el tiempo repartido
     for seg in segs:
         for w in seg.words:
             toks = spoken_tokens(w.word)
+            punct = re.search(r"(\.\.\.|…|[.?!:;,])\W*$", w.word.strip())
             for k, tk in enumerate(toks):
-                a = w.start + (w.end - w.start) * k / len(toks)
-                words.append((tk, a, a + (w.end - w.start) / len(toks)))
+                dur = (w.end - w.start) / len(toks)
+                last = k == len(toks) - 1
+                words.append((tk, w.start + dur * k, w.start + dur * (k + 1), punct.group(1) if punct and last else ""))
     return words
 
 
-def say(key, text):
+# pausa (s) después de cada signo; también borra ruidos o balbuceos que el modelo mete entre frases
+PAUSE = {"...": 0.6, "…": 0.6, ".": 0.42, "?": 0.45, "!": 0.42, ":": 0.35, ";": 0.3, ",": 0.22, "": 0.12}
+KEEP = 0.1   # margen de audio que se conserva al final/inicio de cada palabra
+
+
+def voiced_edge(s, t0, t1, forward, thr=0.03, win=0.03):
+    """Recorre [t0, t1] y devuelve dónde se apaga (forward) o arranca (backward) el sonido."""
+    n = int(win * SR)
+    rng = np.arange(t0, t1, win) if forward else np.arange(t1, t0, -win)
+    peak = max(1e-6, float(np.max(np.abs(s))))
+    for t in rng:
+        seg = s[int(t * SR):int(t * SR) + n] if forward else s[max(0, int(t * SR) - n):int(t * SR)]
+        if len(seg) == 0 or np.sqrt(np.mean(seg ** 2)) / peak < thr:
+            return float(t)
+    return float(t1 if forward else t0)
+
+
+def quietest(s, t0, t1, win=0.03):
+    """Centro de la ventana de 30 ms con menos energía dentro de [t0, t1]."""
+    n = int(win * SR)
+    ts = np.arange(max(0.0, t0), max(t0 + win, t1), win / 2)
+    e = [float(np.mean(s[int(t * SR):int(t * SR) + n] ** 2)) if int(t * SR) + n <= len(s) else 1e9 for t in ts]
+    return float(ts[int(np.argmin(e))] + win / 2)
+
+
+def plan_pauses(s, words):
+    """Lista de cambios de pausa: ("cut", a, b, silencio) reemplaza [a, b] por silencio; ("add", t, dur) inserta."""
+    ops = []
+    for w, nxt in zip(words, words[1:]):
+        gap, target = nxt[1] - w[2], PAUSE.get(w[3], 0.12)
+        if gap > 1.0:
+            # hueco largo = casi siempre ruido o balbuceo del modelo pegado a la palabra: cortar en el punto
+            # más silencioso junto a cada palabra
+            a = quietest(s, w[2] - 0.15, w[2] + 0.25) + 0.03
+            b = quietest(s, nxt[1] - 0.3, nxt[1] + 0.05) - 0.03
+            if b - a > 0.05:
+                ops.append(("cut", a, b, target))
+        elif gap > max(target, 2 * KEEP) + 0.08:
+            # cortar donde de verdad termina/empieza el sonido (Whisper suele marcar el fin de palabra antes de tiempo)
+            a = voiced_edge(s, w[2], min(nxt[1], w[2] + 0.45), forward=True) + KEEP
+            b = voiced_edge(s, max(a, nxt[1] - 0.3), nxt[1], forward=False) - KEEP
+            if b - a > 0.05:
+                ops.append(("cut", a, b, max(0.0, target - 2 * KEEP)))
+        elif w[3] in (".", "?", "!", ":", "...", "…") and gap < target - 0.08:
+            ops.append(("add", w[2] + gap / 2, target - gap))   # pausa corta para el signo: se estira
+    return ops
+
+
+def apply_pauses(s, ops):
+    """Aplica los cambios y recorta los bordes de la toma."""
+    n = int(0.02 * SR)
+    fade_out, fade_in = np.linspace(1, 0, n, dtype=np.float32), np.linspace(0, 1, n, dtype=np.float32)
+    pieces, cursor = [], 0
+    for op in sorted(ops, key=lambda o: o[1]):
+        if op[0] == "cut":
+            a, b = int(op[1] * SR), int(op[2] * SR)
+            pieces += [s[cursor:a - n], s[a - n:a] * fade_out, np.zeros(int(op[3] * SR), np.float32), s[b:b + n] * fade_in]
+            cursor = b + n
+        else:
+            m = int(op[1] * SR)
+            pieces += [s[cursor:m], np.zeros(int(op[2] * SR), np.float32)]
+            cursor = m
+    pieces.append(s[cursor:])
+    return np.concatenate(pieces).astype(np.float32)
+
+
+def trim_edges(s, words):
+    a = max(0.0, words[0][1] - KEEP) if words else 0.0
+    b = min(len(s) / SR, words[-1][2] + 0.3) if words else len(s) / SR
+    return s[int(a * SR):int(b * SR)]
+
+
+def take(text, label):
+    import torch
     target = spoken_tokens(text)
     best = None
     for attempt in range(TRIES):
         torch.manual_seed(1234 + attempt)
         s = tts.generate(text, language_id="es", exaggeration=EXAGGERATION, cfg_weight=CFG).squeeze(0).cpu().numpy()
-        idx = np.where(np.abs(s) > 0.01)[0]
-        s = s[max(0, idx[0] - 200): idx[-1] + 1200]
         words = transcribe(s)
+        # las pausas salen de la puntuación del guion (Whisper casi no la detecta)
+        tp = tokens_with_punct(text)
+        sm = difflib.SequenceMatcher(a=[t for t, _ in tp], b=[w[0] for w in words], autojunk=False)
+        words = [(w[0], w[1], w[2], "") for w in words]
+        for blk in sm.get_matching_blocks():
+            for k in range(blk.size):
+                w = words[blk.b + k]; words[blk.b + k] = (w[0], w[1], w[2], tp[blk.a + k][1])
         score = difflib.SequenceMatcher(a=target, b=[w[0] for w in words], autojunk=False).ratio()
-        print(f"  {key} intento {attempt + 1}: {len(s) / SR:.1f}s, coincide {score:.0%}", flush=True)
+        # rearmar pausas y verificar de nuevo; si un recorte se come una palabra, se descarta solo ese recorte
+        sim = lambda ws: difflib.SequenceMatcher(a=target, b=[w[0] for w in ws], autojunk=False).ratio()
+        ops = plan_pauses(s, words)
+        s2 = apply_pauses(s, ops); w2 = transcribe(s2)
+        if ops and sim(w2) < score - 0.005:
+            # sumar los cambios de a uno (los recortes más grandes primero) y quedarse solo con los que no tapan palabras
+            kept, s2, w2 = [], s, words
+            for op in sorted(ops, key=lambda o: -(o[2] - o[1]) if o[0] == "cut" else 0):
+                ts = apply_pauses(s, kept + [op]); tw = transcribe(ts)
+                if sim(tw) >= score - 0.005:
+                    kept, s2, w2 = kept + [op], ts, tw
+            print(f"  (pausas: apliqué {len(kept)} de {len(ops)} cambios; el resto tapaba palabras)", flush=True)
+        s = trim_edges(s2, w2); words = transcribe(s); score = sim(words)
+        print(f"  toma {label} intento {attempt + 1}: {len(s) / SR:.1f}s, coincide {score:.0%}", flush=True)
         if best is None or score > best[0]:
             best = (score, s, words)
         if score >= MIN_MATCH:
             break
     if best[0] < MIN_MATCH:
-        print(f"  AVISO: {key} quedó en {best[0]:.0%}; revisar a oído", flush=True)
+        print(f"  AVISO: toma {label} quedó en {best[0]:.0%}; revisar a oído", flush=True)
     return best
 
 
-def timed_captions(caption, words, offset, speech):
-    """Ubica cada trozo de subtítulo en el tiempo real en que se dice."""
-    chunks = caption_chunks(caption)
-    cap_tok, bounds = [], []
-    for c in chunks:
-        cap_tok += spoken_tokens(c); bounds.append(len(cap_tok))
-    sm = difflib.SequenceMatcher(a=cap_tok, b=[w[0] for w in words], autojunk=False)
-    amap = {}
-    for blk in sm.get_matching_blocks():
-        for k in range(blk.size):
-            amap[blk.a + k] = blk.b + k
-    anchors = sorted(amap)
+def main():
+    g = json.load(open(GUION))
+    scenes = {sc["key"]: sc for sc in g["escenas"]}
+    order = [sc["key"] for sc in g["escenas"]]
+    tomas = g.get("tomas") or [[k] for k in order]
+    assert [k for tm in tomas for k in tm] == order, "las tomas tienen que cubrir las escenas en orden"
+    load_models()
 
-    def end_time(i):  # fin del token i del subtítulo
-        if i in amap:
-            return words[amap[i]][2]
-        before = [a for a in anchors if a < i]; after = [a for a in anchors if a > i]
-        t0 = words[amap[before[-1]]][2] if before else 0.0
-        t1 = words[amap[after[0]]][1] if after else speech
-        i0 = before[-1] if before else -1; i1 = after[0] if after else len(cap_tok)
-        return t0 + (t1 - t0) * (i - i0) / (i1 - i0)
+    audio, timings, t = [np.zeros(int(SR * LEAD_IN), np.float32)], [], LEAD_IN
+    for ti, keys in enumerate(tomas):
+        if ti:
+            audio.append(np.zeros(int(SR * TAKE_GAP), np.float32)); t += TAKE_GAP
+        text = " ".join(scenes[k]["voz"] for k in keys)
+        score, s, words = take(text, "+".join(keys))
+        dur = len(s) / SR
+        # dónde empieza y termina cada escena dentro de la toma
+        toks, ranges = [], []
+        for k in keys:
+            tk = spoken_tokens(scenes[k]["voz"]); ranges.append((len(toks), len(toks) + len(tk))); toks += tk
+        tt, _ = align(toks, words, 0.0, dur)
+        for k, (a, b) in zip(keys, ranges):
+            sc = scenes[k]
+            s0, s1 = tt[a][0], tt[b - 1][1]
+            sw = [w for w in words if w[1] >= s0 - 0.05 and w[2] <= s1 + 0.05]
+            # subtítulos con los tiempos reales
+            chunks, ctoks, bounds = caption_chunks(sc["texto"]), [], []
+            for c in chunks:
+                ctoks += spoken_tokens(c); bounds.append(len(ctoks))
+            ct, _ = align(ctoks, sw, s0, s1)
+            caps, prev = [], t + s0
+            for c, bd in zip(chunks, bounds):
+                e = max(prev + 0.25, t + min(s1, ct[bd - 1][1]))
+                caps.append({"text": c, "a": round(prev, 3), "b": round(e, 3)}); prev = e
+            # marcas: momento en que se dice una palabra (para sincronizar animaciones)
+            vt = tt[a:b]; vtok = toks[a:b]
+            marks = {}
+            for name, word in (sc.get("marcas") or {}).items():
+                w = spoken_tokens(word)[0]
+                if w in vtok:
+                    marks[name] = round(t + vt[vtok.index(w)][0], 3)
+                else:
+                    print(f"  AVISO: marca '{name}' ('{word}') no está en la voz de {k}")
+            timings.append({"key": k, "start": round(t + s0, 3), "speech": round(s1 - s0, 3),
+                            "caption": sc["texto"], "caps": caps, "marks": marks, "match": round(score, 3)})
+        audio.append(s.astype(np.float32)); t += dur
+    audio.append(np.zeros(int(SR * TAIL), np.float32))
+    total = t + TAIL
+    for i, tm in enumerate(timings):
+        tm["end"] = round(timings[i + 1]["start"] if i + 1 < len(timings) else total, 3)
+    voice = np.concatenate(audio)
+    voice = voice / max(1e-9, np.max(np.abs(voice))) * 0.9
+    sf.write(_os.path.join(ROOT, "cartoon", "voice.wav"), voice, SR)
+    json.dump({"total": round(total, 3), "voice": VOICE, "scenes": timings},
+              open(_os.path.join(ROOT, "cartoon", "timings.json"), "w"), ensure_ascii=False, indent=1)
+    print(f"listo: {total:.1f}s, voz {VOICE}")
 
-    out, t = [], offset
-    for c, b in zip(chunks, bounds):
-        e = offset + min(speech, end_time(b - 1))
-        out.append({"text": c, "a": round(t, 3), "b": round(max(e, t + 0.25), 3)})
-        t = out[-1]["b"]
-    return out
 
-
-chunks, timings, t = [np.zeros(int(SR * LEAD_IN), dtype=np.float32)], [], LEAD_IN
-for key, text in SCENES:
-    score, s, words = say(key, text)
-    d = len(s) / SR
-    timings.append({"key": key, "start": round(t, 3), "speech": round(d, 3), "caption": CAPTIONS[key],
-                    "match": round(score, 3), "caps": timed_captions(CAPTIONS[key], words, t, d)})
-    chunks += [s.astype(np.float32), np.zeros(int(SR * GAP), dtype=np.float32)]
-    t += d + GAP
-chunks.append(np.zeros(int(SR * TAIL), dtype=np.float32))
-total = t + TAIL
-for i, tm in enumerate(timings):
-    tm["end"] = round(timings[i + 1]["start"] if i + 1 < len(timings) else total, 3)
-voice = np.concatenate(chunks)
-voice = voice / max(1e-9, np.max(np.abs(voice))) * 0.9
-sf.write(_os.path.join(ROOT, "cartoon", "voice.wav"), voice, SR)
-json.dump({"total": round(total, 3), "voice": VOICE, "scenes": timings},
-          open(_os.path.join(ROOT, "cartoon", "timings.json"), "w"), ensure_ascii=False, indent=1)
-print(f"listo: {total:.1f}s, voz {VOICE}")
+if __name__ == "__main__":
+    main()

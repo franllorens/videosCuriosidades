@@ -27,9 +27,15 @@ código; la voz se genera con TTS.
 
 ## Estructura
 - `cartoon/` — formato animado con narración (el bueno).
-  - `tts.py` genera `voice.wav` + `timings.json` (inicio y duración de cada escena + subtítulos con tiempos reales
-    por palabra en `caps`). `python3 tts.py [voz]` (voz = archivo en `voces/`, por defecto `pineda`).
-    En CPU tarda ~4–5 s por segundo de audio (un Short ≈ 3–4 min); con GPU NVIDIA usa CUDA solo.
+  - `guion.json` — el guion del video: por escena `voz` (lo que se dice, números en palabras), `texto` (lo que se
+    ve, con cifras), `marcas` opcionales (palabra que dispara una animación; en `scene.html` se lee con
+    `M("nombre", segundosPorDefecto)`) y `tomas` (qué escenas se leen juntas en una sola generación).
+  - `tts.py` lee `guion.json` y genera `voice.wav` + `timings.json` (inicio de cada escena, subtítulos con tiempos
+    reales por palabra en `caps`, marcas). `python3 tts.py [voz] [guion.json]` (voz = archivo en `voces/`).
+    Genera por tomas de 2 escenas para que la entonación fluya entre cortes; Whisper ubica los cortes.
+    Después rearma las pausas según la puntuación del guion y borra ruidos/balbuceos que Chatterbox mete entre
+    frases (verificando con Whisper que ningún recorte se coma una palabra: los tiempos de Whisper fallan en números).
+    En CPU tarda ~4–5 s por segundo de audio (un Short ≈ 4–5 min); con GPU NVIDIA usa CUDA solo.
   - `scene.html` dibuja cada frame en SVG (`renderFrame(t)`): personajes, monedas, pozo petrolero,
     barriles, estrellas, edificios, gráfico. Las escenas están en el objeto `S` por clave.
   - `capture.py` abre `scene.html` con Playwright, saca un JPEG por frame, arma el MP4 con ffmpeg
@@ -39,6 +45,13 @@ código; la voz se genera con TTS.
   `python3 shorts.py venezuela|corea|panama|poblacion render`
 - `short1/` — el primer Short (PBI Argentina vs vecinos).
 - `data/` — CSVs (bajar con `setup.sh`).
+
+## Cómo escribir la `voz` para que suene fluida
+- Frases cortas, como se habla; una idea por frase. Tomas de ~10–18 s (2 escenas).
+- La puntuación manda las pausas: coma = respiro, punto = pausa, `...` = suspenso, `¿?` = cambio de tono.
+- Números en palabras ("mil novecientos setenta"); en `texto` van en cifras.
+- Vocabulario neutro latino: "dinero" (no plata/lana/pasta), "auto", evitar voseo y modismos.
+- Conectores que encadenan escenas: "Pero...", "Tres años después...", "Mientras tanto...".
 
 ## Ganchos verificados (Maddison Project Database 2023 vía Our World in Data, PBI per cápita PPP)
 - Argentina fue 1.ª entre Argentina, Uruguay, Chile, México y Brasil de forma continua 1955–1994; en 2022 es 3.ª.
