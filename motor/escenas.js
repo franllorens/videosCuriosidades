@@ -87,7 +87,7 @@ S.grafico = (lt, d, p) => {
   s += txt(540, 330, Math.floor(yr), 200, "#fff", { stroke: "#0E1A2B", sw: 1 });
   s += txt(540, 420, up(p.unidad || ""), 44, "#7D8BA3");
   const xs = heads.length === 2 ? [300, 780] : heads.map((_, i) => 180 + i * 720 / Math.max(1, heads.length - 1));
-  heads.forEach((h, i) => { s += txt(xs[i], 1400, up(nombrePais(h.code)) + " " + num(Math.round(h.v)), heads.length > 2 ? 40 : 52, h.col); });
+  heads.forEach((h, i) => { s += txt(xs[i], 1400, up(nombrePais(h.code)) + " " + (h.v >= 1e6 ? num(h.v / 1e6, 1) + " M" : num(Math.round(h.v))), heads.length > 2 ? 40 : 52, h.col); });
   return s;
 };
 

@@ -1,0 +1,219 @@
+{
+ "total": 36.55,
+ "voice": "co_h1",
+ "scenes": [
+  {
+   "key": "hook",
+   "start": 0.35,
+   "speech": 4.18,
+   "caption": "En 1960, España tenía casi el doble de habitantes que Colombia.",
+   "caps": [
+    {
+     "text": "En 1960,",
+     "a": 0.35,
+     "b": 1.49
+    },
+    {
+     "text": "España tenía casi",
+     "a": 1.49,
+     "b": 2.85
+    },
+    {
+     "text": "el doble de habitantes",
+     "a": 2.85,
+     "b": 3.91
+    },
+    {
+     "text": "que Colombia.",
+     "a": 3.91,
+     "b": 4.53
+    }
+   ],
+   "marks": {
+    "cuenta": 2.23
+   },
+   "match": 0.967,
+   "end": 4.93
+  },
+  {
+   "key": "hijos",
+   "start": 4.93,
+   "speech": 7.46,
+   "caption": "¿La razón? Los hijos. Una mujer colombiana tenía casi 7, en promedio. Una española, menos de 3.",
+   "caps": [
+    {
+     "text": "¿La razón?",
+     "a": 4.93,
+     "b": 5.45
+    },
+    {
+     "text": "Los hijos.",
+     "a": 5.45,
+     "b": 6.57
+    },
+    {
+     "text": "Una mujer colombiana",
+     "a": 6.57,
+     "b": 7.89
+    },
+    {
+     "text": "tenía casi 7,",
+     "a": 7.89,
+     "b": 8.81
+    },
+    {
+     "text": "en promedio.",
+     "a": 8.81,
+     "b": 9.51
+    },
+    {
+     "text": "Una española,",
+     "a": 9.51,
+     "b": 11.15
+    },
+    {
+     "text": "menos de 3.",
+     "a": 11.15,
+     "b": 12.39
+    }
+   ],
+   "marks": {
+    "colombiana": 7.39,
+    "española": 10.67
+   },
+   "match": 0.967,
+   "end": 13.14
+  },
+  {
+   "key": "grafico",
+   "start": 13.14,
+   "speech": 7.06,
+   "caption": "Colombia creció tan rápido, que en 1992 pasó a Argentina. Y en 2014, también a España.",
+   "caps": [
+    {
+     "text": "Colombia creció tan rápido,",
+     "a": 13.14,
+     "b": 14.58
+    },
+    {
+     "text": "que en 1992 pasó a",
+     "a": 14.58,
+     "b": 16.58
+    },
+    {
+     "text": "Argentina.",
+     "a": 16.58,
+     "b": 17.14
+    },
+    {
+     "text": "Y en 2014,",
+     "a": 17.14,
+     "b": 19.16
+    },
+    {
+     "text": "también a España.",
+     "a": 19.16,
+     "b": 20.2
+    }
+   ],
+   "marks": {
+    "pausa": 19.16
+   },
+   "match": 0.987,
+   "end": 20.9
+  },
+  {
+   "key": "ranking",
+   "start": 20.9,
+   "speech": 4.82,
+   "caption": "Hoy, Colombia es el segundo país de habla hispana con más habitantes. Solo México tiene más.",
+   "caps": [
+    {
+     "text": "Hoy,",
+     "a": 20.9,
+     "b": 21.36
+    },
+    {
+     "text": "Colombia es el segundo",
+     "a": 21.36,
+     "b": 22.26
+    },
+    {
+     "text": "país de habla hispana",
+     "a": 22.26,
+     "b": 23.3
+    },
+    {
+     "text": "con más habitantes.",
+     "a": 23.3,
+     "b": 24.26
+    },
+    {
+     "text": "Solo México tiene más.",
+     "a": 24.26,
+     "b": 25.72
+    }
+   ],
+   "marks": {
+    "resaltar": 22.02
+   },
+   "match": 0.987,
+   "end": 26.47
+  },
+  {
+   "key": "final",
+   "start": 26.47,
+   "speech": 8.18,
+   "caption": "Pero hoy, una colombiana tiene menos de 2 hijos. Y una española, poco más de 1. ¿Hasta cuándo crees que va a crecer Colombia? Escríbelo en los comentarios.",
+   "caps": [
+    {
+     "text": "Pero hoy,",
+     "a": 26.47,
+     "b": 26.95
+    },
+    {
+     "text": "una colombiana tiene",
+     "a": 26.95,
+     "b": 28.03
+    },
+    {
+     "text": "menos de 2 hijos.",
+     "a": 28.03,
+     "b": 28.77
+    },
+    {
+     "text": "Y una española,",
+     "a": 28.77,
+     "b": 29.99
+    },
+    {
+     "text": "poco más de 1.",
+     "a": 29.99,
+     "b": 30.87
+    },
+    {
+     "text": "¿Hasta cuándo crees",
+     "a": 30.87,
+     "b": 32.39
+    },
+    {
+     "text": "que va a crecer Colombia?",
+     "a": 32.39,
+     "b": 33.19
+    },
+    {
+     "text": "Escríbelo en los comentarios.",
+     "a": 33.19,
+     "b": 34.65
+    }
+   ],
+   "marks": {
+    "colombiana": 27.27,
+    "española": 29.51,
+    "pregunta": 31.97
+   },
+   "match": 1.0,
+   "end": 36.55
+  }
+ ]
+}

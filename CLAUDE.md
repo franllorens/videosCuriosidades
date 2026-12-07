@@ -65,9 +65,10 @@ tema → datos verificados → guion → escenas → voz → MP4 + descripción.
 - Panamá pasa a Argentina en **2014** (no 2016: Maddison 2023) y no vuelve a quedar atrás. En 1950 Argentina era 3,08×
   más rica y Panamá era 13.º de 20 países latinoamericanos; en 2022 es 1.º (Puerto Rico, territorio de EE. UU., queda afuera).
   Argentina 2011→2022: −8,6 % (su máximo fue 2011).
-- Rep. Dominicana pasa a Brasil en 2017.
+- Rep. Dominicana pasa a Brasil en **2016** (no 2017) y sigue arriba; en 1950 Brasil era 1,37× más rico, en 2022 RD es 1,21× más rica.
 - Población (Banco Mundial): Colombia pasa a Argentina (1992) y a España (2014); Perú pasa a Venezuela (2016),
-  Venezuela pierde habitantes desde 2016.
+  Venezuela pierde habitantes desde 2016. España tenía 1,95× la población de Colombia en 1960; hijos por mujer
+  1960 Colombia 6,74 vs España 2,86, 2024: 1,63 vs 1,10. Colombia es 2.º país de habla hispana en habitantes (2025).
 
 ## Requisitos
 Python 3.11+, ffmpeg, fuentes **Anton** y **Fira Sans** instaladas en el sistema. `bash setup.sh` crea `.venv`
@@ -77,5 +78,36 @@ con todo (Chatterbox fija su versión de torch; la primera corrida baja ~3 GB de
 1. ~~Voz natural gratis~~ (`motor/voz.py`) (hecho: Chatterbox + Whisper).
 2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). ~~Elegir voz del canal~~ (co_h1).
 3. ~~Convertir el pipeline en una skill~~ (hecho: `video-datos-latam`; Venezuela vs España migrado a `videos/`).
-4. Producir los demás videos de la prueba en el formato animado: ~~Corea~~ (`videos/corea-argentina`), ~~Panamá~~ (`videos/panama-argentina`),
-   Población, sueldo mínimo.
+4. ~~Videos de la prueba~~: Venezuela, Corea, Panamá y Población (`videos/poblacion-colombia`) hechos. Falta sueldo mínimo.
+
+## Cola de ideas (lista de Francisco, 7 dic 2026)
+Antes de usar cualquier cifra de la lista, verificarla con `motor/datos.py`: varias venían de datos viejos.
+En la voz, sin voseo ("Mirá" → "Mira", "necesitás" → "necesitas").
+
+Comparaciones (Maddison 2023):
+1. ~~Venezuela vs España~~ (hecho). Ojo: 1970 = 15.289 (no 14.400); 2022 = 5.267.
+2. ~~Argentina vs Corea~~ (hecho). Seguimiento posible: "Corea pasó a toda Latinoamérica" (Brasil 1983, México 1986, Argentina 1988).
+3. ~~Panamá vs Argentina~~ (hecho). El cruce es 2014, no 2016.
+4. Rep. Dominicana vs Brasil: el cruce es **2016** (no 2017). Datos listos en Maddison; público del Caribe y Brasil.
+
+Dinero y bolsillo (falta fuente; hay que sumarla a `datos.py`):
+5. Horas de sueldo mínimo para comprar un iPhone por país. Sueldo mínimo: ILOSTAT. Precio del iPhone: tienda oficial
+   de Apple donde exista; si no, no inventar (hace falta una fuente citable por país y fecha).
+6. Sueldo mínimo en dólares ARG/BRA/CHL/URY/MEX 2000→hoy como carrera de barras (ILOSTAT o fuentes oficiales +
+   tipo de cambio del Banco Mundial PA.NUS.FCRF). Requiere una escena nueva "carrera de barras".
+7. Cuánto valen $100 de 1990 en cada país: inflación del Banco Mundial (FP.CPI.TOTL). Ojo con cambios de moneda
+   (Argentina, Brasil, Venezuela, Perú): explicarlo o elegir países sin redenominación.
+8. Dólar blue vs oficial desde 2011: el blue no está en el Banco Mundial; fuente a decidir (p. ej. series
+   históricas de Ámbito o Bluelytics) y citarla en pantalla. Tema solo argentino.
+
+Gente y demografía (OWID / ONU, ya se pueden bajar con `datos.py owid:<slug>`):
+9. Países de Latinoamérica que pierden población antes de 2100 (ONU, World Population Prospects; son proyecciones:
+   decirlo en la voz).
+10. Esperanza de vida 1950→hoy: quién sube más rápido (OWID life-expectancy).
+11. Dónde nacieron los latinoamericanos que viven en España o EE. UU. (ONU, International Migrant Stock; INE para
+    España). Requiere una escena nueva de mapa con flujos.
+
+Fútbol y cultura (no son series de OWID/Banco Mundial: cargar como `nota` con fuente):
+12. Puntos acumulados en todos los Mundiales: Brasil, Argentina y Uruguay contra el resto (fuente: FIFA).
+13. Goles de Messi vs Pelé con la curva de la carrera. Cuidado: el total de Pelé cambia según se cuenten amistosos
+    (verificar ambas cifras en la fuente antes de usarlas), y Messi sigue jugando: decir la fecha del dato.
