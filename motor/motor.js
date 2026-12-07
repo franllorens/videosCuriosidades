@@ -170,6 +170,13 @@ const valorEn = (ser, yr) => { // interpolado
 };
 const nombrePais = c => (PAISES[c] || {}).nombre || c;
 const colorPais = c => (PAISES[c] || {}).camisa || "#FFCC00";
+// Color del país aclarado si es muy oscuro, para usar sobre fondos oscuros (gráficos, barras).
+const colorClaro = c => {
+  const h = colorPais(c).replace("#", ""), [r, gg, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+  if ((0.2126 * r + 0.7152 * gg + 0.0722 * b) / 255 > 0.3) return colorPais(c);
+  const m = v => Math.round(v + (255 - v) * 0.5).toString(16).padStart(2, "0");
+  return "#" + m(r) + m(gg) + m(b);
+};
 
 // ---------- escenas ----------
 // Cada escena: S.tipo = (lt, d, p) => svg. lt = tiempo local (s), d = duración, p = parámetros del guion.

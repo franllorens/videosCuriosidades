@@ -1,0 +1,219 @@
+{
+ "total": 39.85,
+ "voice": "co_h1",
+ "scenes": [
+  {
+   "key": "hook",
+   "start": 0.35,
+   "speech": 7.52,
+   "caption": "En 1950, un chileno vivía, en promedio, 53 años. Menos que un argentino, y que un uruguayo.",
+   "caps": [
+    {
+     "text": "En 1950,",
+     "a": 0.35,
+     "b": 1.43
+    },
+    {
+     "text": "un chileno vivía,",
+     "a": 1.43,
+     "b": 2.89
+    },
+    {
+     "text": "en promedio,",
+     "a": 2.89,
+     "b": 3.59
+    },
+    {
+     "text": "53 años.",
+     "a": 3.59,
+     "b": 4.87
+    },
+    {
+     "text": "Menos que un argentino,",
+     "a": 4.87,
+     "b": 6.39
+    },
+    {
+     "text": "y que un uruguayo.",
+     "a": 6.39,
+     "b": 7.87
+    }
+   ],
+   "marks": {},
+   "match": 0.955,
+   "end": 8.17
+  },
+  {
+   "key": "grafico",
+   "start": 8.17,
+   "speech": 7.7,
+   "caption": "Pero Chile no paró. En 1978, pasó a Argentina. Y en 1999, a Estados Unidos.",
+   "caps": [
+    {
+     "text": "Pero Chile no paró.",
+     "a": 8.17,
+     "b": 9.13
+    },
+    {
+     "text": "En 1978,",
+     "a": 9.13,
+     "b": 10.73
+    },
+    {
+     "text": "pasó a Argentina.",
+     "a": 10.73,
+     "b": 11.89
+    },
+    {
+     "text": "Y en 1999,",
+     "a": 11.89,
+     "b": 13.95
+    },
+    {
+     "text": "a Estados Unidos.",
+     "a": 13.95,
+     "b": 15.87
+    }
+   ],
+   "marks": {
+    "pausa": 15.27
+   },
+   "match": 0.955,
+   "end": 16.62
+  },
+  {
+   "key": "ninos",
+   "start": 16.62,
+   "speech": 8.28,
+   "caption": "Una de las razones: los niños. En 1950, casi 1 de cada 4 niños chilenos no llegaba a cumplir 5 años. Hoy, menos de 1 de cada 100.",
+   "caps": [
+    {
+     "text": "Una de las razones:",
+     "a": 16.62,
+     "b": 17.46
+    },
+    {
+     "text": "los niños.",
+     "a": 17.46,
+     "b": 18.22
+    },
+    {
+     "text": "En 1950,",
+     "a": 18.22,
+     "b": 19.62
+    },
+    {
+     "text": "casi 1 de cada 4 niños",
+     "a": 19.62,
+     "b": 21.48
+    },
+    {
+     "text": "chilenos no llegaba",
+     "a": 21.48,
+     "b": 22.4
+    },
+    {
+     "text": "a cumplir 5 años.",
+     "a": 22.4,
+     "b": 23.3
+    },
+    {
+     "text": "Hoy,",
+     "a": 23.3,
+     "b": 23.86
+    },
+    {
+     "text": "menos de 1 de cada 100.",
+     "a": 23.86,
+     "b": 24.9
+    }
+   ],
+   "marks": {
+    "hoy": 23.7
+   },
+   "match": 0.99,
+   "end": 25.3
+  },
+  {
+   "key": "ganador",
+   "start": 25.3,
+   "speech": 4.46,
+   "caption": "Pero el país que más años ganó no fue Chile. Fue Guatemala: casi 35 años más de vida.",
+   "caps": [
+    {
+     "text": "Pero el país que más",
+     "a": 25.3,
+     "b": 26.04
+    },
+    {
+     "text": "años ganó no fue Chile.",
+     "a": 26.04,
+     "b": 27.14
+    },
+    {
+     "text": "Fue Guatemala:",
+     "a": 27.14,
+     "b": 28.08
+    },
+    {
+     "text": "casi 35 años más de vida.",
+     "a": 28.08,
+     "b": 29.76
+    }
+   ],
+   "marks": {
+    "resaltar": 27.7
+   },
+   "match": 0.99,
+   "end": 30.53
+  },
+  {
+   "key": "final",
+   "start": 30.53,
+   "speech": 7.38,
+   "caption": "Hoy, un chileno vive en promedio 81 años. Más que un estadounidense. ¿Cuántos años crees que se vive en tu país? Escríbelo en los comentarios.",
+   "caps": [
+    {
+     "text": "Hoy,",
+     "a": 30.53,
+     "b": 30.83
+    },
+    {
+     "text": "un chileno vive en",
+     "a": 30.83,
+     "b": 31.77
+    },
+    {
+     "text": "promedio 81 años.",
+     "a": 31.77,
+     "b": 33.01
+    },
+    {
+     "text": "Más que un estadounidense.",
+     "a": 33.01,
+     "b": 34.53
+    },
+    {
+     "text": "¿Cuántos años crees",
+     "a": 34.53,
+     "b": 35.77
+    },
+    {
+     "text": "que se vive en tu país?",
+     "a": 35.77,
+     "b": 36.53
+    },
+    {
+     "text": "Escríbelo en los comentarios.",
+     "a": 36.53,
+     "b": 37.91
+    }
+   ],
+   "marks": {
+    "pregunta": 34.93
+   },
+   "match": 0.945,
+   "end": 39.85
+  }
+ ]
+}

@@ -27,7 +27,8 @@ Los valores de `items`, `valores` y `valor` tienen que salir de `datos.json` (la
 
 `balanza`, `fabrica`, `torres`, `laboratorio` (videos/corea-argentina) · `tabla` (ranking en papel viejo), `canal`
 (videos/panama-argentina) · `familias` (hijos por mujer, videos/poblacion-colombia) · `billetes` (sueldo del mes),
-`carrera` (carrera de barras año a año desde una serie, videos/sueldo-minimo). Si una se repite mucho, pasala a la
+`carrera` (carrera de barras año a año desde una serie, videos/sueldo-minimo) · `camino` (carriles con los años de
+vida sobre una regla), `cien` (grilla de 100 personas, antes y después; videos/esperanza-vida). Si una se repite mucho, pasala a la
 biblioteca, pero cambiale algo al reusarla para que los videos no se vean iguales.
 
 ## Escenas propias del video (`videos/<slug>/escenas.js`)
@@ -57,6 +58,7 @@ Herramientas disponibles (`motor/motor.js`):
 - Objetos: `person(x, y, escala, {pais, mood: happy|sad|wow|angry, bounce, armL, armR, glasses})` (origen en
   los pies; mide ~460 px a escala 1), `flag(ISO3, x, y, w, h)`, `coinStack(x, y, n, escala, aparición)`,
   `moneyBag(x, y, escala)`, `pumpJack(x, y, ángulo, escala, roto)`, `barrel(x, y, rot, escala)`.
+- Color: `colorPais(ISO3)`; `colorClaro(ISO3)` lo aclara si es muy oscuro (para fondos oscuros).
 - Datos: `SERIE(ISO3, fuente)` → `[[año, valor]…]`, `valorEn(serie, año)`, `nombrePais`, `colorPais`, `num(v, dec)`, `fmt`.
 - Estilo: contorno `OUT` (#1b1b2f) de 5–8 px en todo, colores planos y saturados, textos en Anton con borde.
   Todo se mueve un poco (rebote, balanceo): una escena quieta se siente muerta.

@@ -217,9 +217,10 @@ def main():
     elif a.cmd == "cambio":
         c = iso(a.args[1]); y1, y2 = int(a.args[2]), int(a.args[3])
         v1, v2 = data[c][y1], data[c][y2]
-        txt = f"{nombre(c)} {y1}→{y2}: {fmt(v1)} → {fmt(v2)} = {100 * (v2 / v1 - 1):+.1f} % (×{v2 / v1:.2f})"
+        txt = f"{nombre(c)} {y1}→{y2}: {fmt(v1)} → {fmt(v2)} = {100 * (v2 / v1 - 1):+.1f} % (×{v2 / v1:.2f}; diferencia {fmt(v2 - v1)})"
         print(txt)
-        guardar(V, hecho={"tipo": "cambio", "fuente": fuente, "texto": txt, "valores": [y1, y2, v1, v2, 100 * (v2 / v1 - 1), v2 / v1]})
+        guardar(V, hecho={"tipo": "cambio", "fuente": fuente, "texto": txt,
+                          "valores": [y1, y2, v1, v2, 100 * (v2 / v1 - 1), v2 / v1, v2 - v1]})
 
     elif a.cmd == "ranking":
         y = int(a.args[1]); cs = [iso(p) for p in a.args[2:]]

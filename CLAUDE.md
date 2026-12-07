@@ -69,6 +69,9 @@ tema → datos verificados → guion → escenas → voz → MP4 + descripción.
 - Sueldo mínimo en US$ (OIT, ILOSTAT; cambio oficial promedio del año), entre URY, CHL, BRA, MEX, COL y PER:
   Uruguay último en 2002–2005 (2003: 42) y primero en 2023 (574, ×13,55). México último 2006–2022 (17 años);
   2018→2024 +196 %. Argentina queda afuera: con inflación alta, la conversión de la OIT la infla.
+- Esperanza de vida (OWID: ONU WPP 2024): Chile 53,2 en 1950 (7.º de 20) → 81,2 en 2023 (1.º; Puerto Rico 81,7 queda
+  afuera). Pasa a Argentina (1978), Uruguay (1987) y EE. UU. (1999), y no vuelve a quedar atrás. Mortalidad antes de los 5
+  años en Chile: 23,8 de cada 100 (1950) → 0,69 (2023). Más años ganados 1950→2023: Guatemala +34,8, Nicaragua +34,3.
 - Población (Banco Mundial): Colombia pasa a Argentina (1992) y a España (2014); Perú pasa a Venezuela (2016),
   Venezuela pierde habitantes desde 2016. España tenía 1,95× la población de Colombia en 1960; hijos por mujer
   1960 Colombia 6,74 vs España 2,86, 2024: 1,63 vs 1,10. Colombia es 2.º país de habla hispana en habitantes (2025).
@@ -82,7 +85,7 @@ con todo (Chatterbox fija su versión de torch; la primera corrida baja ~3 GB de
 2. ~~Volver a renderizar "Venezuela vs España" con la voz nueva~~ (hecho). ~~Elegir voz del canal~~ (co_h1).
 3. ~~Convertir el pipeline en una skill~~ (hecho: `video-datos-latam`; Venezuela vs España migrado a `videos/`).
 4. ~~Videos de la prueba~~: Venezuela, Corea, Panamá, Población (`videos/poblacion-colombia`) y Sueldo mínimo
-   (`videos/sueldo-minimo`) hechos. Siguiente: la cola de ideas.
+   (`videos/sueldo-minimo`) hechos. Siguiente: la cola de ideas (Esperanza de vida hecho: `videos/esperanza-vida`).
 
 ## Cola de ideas (lista de Francisco, 7 dic 2026)
 Antes de usar cualquier cifra de la lista, verificarla con `motor/datos.py`: varias venían de datos viejos.
@@ -106,7 +109,7 @@ Dinero y bolsillo (falta fuente; hay que sumarla a `datos.py`):
 Gente y demografía (OWID / ONU, ya se pueden bajar con `datos.py owid:<slug>`):
 9. Países de Latinoamérica que pierden población antes de 2100 (ONU, World Population Prospects; son proyecciones:
    decirlo en la voz).
-10. Esperanza de vida 1950→hoy: quién sube más rápido (OWID life-expectancy).
+10. ~~Esperanza de vida~~ (hecho: `videos/esperanza-vida`).
 11. Dónde nacieron los latinoamericanos que viven en España o EE. UU. (ONU, International Migrant Stock; INE para
     España). Requiere una escena nueva de mapa con flujos.
 

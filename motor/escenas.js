@@ -69,7 +69,7 @@ S.grafico = (lt, d, p) => {
   const ystep = (hasta - desde) > 50 ? 20 : (hasta - desde) > 20 ? 10 : 5;
   for (let y = Math.ceil(desde / ystep) * ystep; y <= hasta; y += ystep) s += txt(px(y), Y0 + 50, y, 30, "#7D8BA3", { font: "Fira Sans" });
   const heads = ser.map((arr, k) => {
-    const col = colorPais(codes[k]);
+    const col = colorClaro(codes[k]);
     let path = "", last = null;
     for (const [y, v] of arr) { if (y > yr) break; path += `${path ? "L" : "M"}${px(y)} ${py(v)}`; last = [y, v]; }
     if (last && yr > last[0]) { const v = valorEn(arr, yr); path += `L${px(yr)} ${py(v)}`; last = [yr, v]; }
